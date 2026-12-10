@@ -5,8 +5,8 @@
   "visibility": "published_preview",
   "timezone": "Asia/Shanghai",
   "candidate_created_at": "2026-12-10T10:39:03.421+08:00",
-  "research_locked_at": "2026-12-10T10:50:12.716+08:00",
-  "content_locked_at": "2026-12-10T10:50:12.716+08:00",
+  "research_locked_at": "2026-12-10T10:57:27.035+08:00",
+  "content_locked_at": "2026-12-10T10:57:27.035+08:00",
   "status": "BLOCKED",
   "media_required": true,
   "contract": {
@@ -18,11 +18,11 @@
   "core_version": "v2",
   "content_lock": {
     "status": "locked",
-    "sha256": "f2798879a2499c042b910c1f63bbb01497157630e7d412201c51ddd44d7f6bbe",
-    "locked_at": "2026-12-10T10:50:12.716+08:00"
+    "sha256": "c8aac92cb5196b723f9720fe4d873c8fad619174a80c6e61e9c24feef931b52f",
+    "locked_at": "2026-12-10T10:57:27.035+08:00"
   },
   "source_hashes": {
-    "content_sha256": "f2798879a2499c042b910c1f63bbb01497157630e7d412201c51ddd44d7f6bbe",
+    "content_sha256": "c8aac92cb5196b723f9720fe4d873c8fad619174a80c6e61e9c24feef931b52f",
     "art_direction_sha256": "86d77bd85288b597c575dcb8b142b5ea7cfd94ef4ee411243847e3991a914396",
     "issue_style_sha256": "ed089ec9e2877dd687df534ec0249bd1a97e4c9c8a0885b2292bc548aad653e1"
   },
@@ -515,7 +515,7 @@
     },
     {
       "id": "verdy-dsm-holiday-image-between-wearable-and-space-2026",
-      "title": "VERDY × DSM 首批到店：迷彩钱包上的白色角色",
+      "title": "VERDY 和 DSM 把白色角色印上迷彩钱包",
       "level": "signal",
       "english": {
         "title": "VERDY’s first DSM drop puts white characters on a camouflage wallet",

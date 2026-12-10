@@ -80,29 +80,29 @@ Before the film come clothes, photographs and installations that recreate bedroo
 
 In Sisters, the exhibition's lead photograph, Jim Britt's daughters stick out their tongues at one another. He photographed them at home in Los Angeles in 1976. The series later appeared in a Comme des Garçons campaign. This frame became an exhibition image in both cities, where the two girls' playful defiance remains visible half a century later. When the last film starts, the people on screen can tell the parts that a photograph leaves outside the frame.
 
-## VERDY × DSM 首批到店：迷彩钱包上的白色角色
+## VERDY 和 DSM 把白色角色印上迷彩钱包
 
 ### 中文
 
-12 月 10 日，Dover Street Market 的洛杉矶和银座页面都把「Verdy Holidays at DSM」从预告换成了已经到店。银座同时把第一批做成可逐件查看的图册：CDG Wallet 的拉链钱包上，一群白色小角色穿过迷彩图案。Visty、Vick、Girls Don’t Cry 和 Wasted Youth 各有自己的商品图。洛杉矶还列出 Vans。两地公开名单有差别，第二批日期也还未公布。
+12 月 10 日，Dover Street Market 的洛杉矶和银座页面都把「Verdy Holidays at DSM」从预告换成了已经到店。银座同时放出了第一批的商品图册。翻到 CDG Wallet 的拉链钱包，一群白色小角色穿过迷彩图案。Visty、Vick、Girls Don’t Cry 和 Wasted Youth 各有自己的商品图。洛杉矶还列出 Vans。两地公开名单有差别，第二批日期也还未公布。
 
 图册让世界各地的人同时看到这些东西，去店里看和买仍取决于各店规则。银座事前的入店抽签已经截止。银座的线上商店也上了这批合作，店内和线上有各自的库存安排。
 
-VERDY 的起点并不是服装系列，而是音乐场景里的演出海报、场地日历和乐队图像。他在访问中把自己与裏原宿、朋克和滑板文化的连接讲得很具体。Wasted Youth 后来既是服饰项目，也是滑板团队；他解释过，组队是为了支持社区，而不是只开快闪店卖衣服。Girls Don’t Cry 则从送给妻子的 T 恤长成一个个人标志。Vogue Japan 的访谈还记录了他接合作的一个边界：即使对方是大品牌，如果不能直接见面谈想做什么，他也不接设计委托。
+VERDY 最早做的是演出海报、场地日历和乐队图像。他在访问中把自己与裏原宿、朋克和滑板文化的连接讲得很具体。Wasted Youth 后来有了服饰和一支滑板队。他说，组队给了他一种支持滑板社区的方式。Girls Don’t Cry 则从送给妻子的 T 恤长成一个个人标志。在 Vogue Japan 的访谈里，他说接设计委托前，要和对方当面谈清楚想做什么。大品牌也一样。
 
-图像后来不断换载体。2025年他在伦敦 Dover Street Market 做的 Gift Shop，不只是摆商品：i-D 记录了分周更新的服饰、配件、玩具和联名，也记录了他希望观众在一个空间里体验整个创作世界。2026年首尔 LOTTE Museum 个展则把平面图像继续做成立体作品、绘画和空间装置；WWD Japan 记录展览有一百多张画和一批大型立体作品，Aju Press 还报道了面向儿童的创作工作坊。展览已于7月结束，不能把它写成眼下仍在发生的活动。
+图像后来不断换载体。i-D 写过他 2025 年在伦敦 Dover Street Market 做的 Gift Shop。那里的服饰、配件、玩具和联名每周更新。他想让人走进一个房间，就能看到这些东西怎样放在一起。今年 7 月结束的首尔 LOTTE Museum 个展把平面图像做成了立体作品、绘画和装置。WWD Japan 记录了百余张画和一批大型立体作品，Aju Press 还报道了面向儿童的创作工作坊。
 
 在伦敦那间快闪店，玩具、衣服和装置可以组成一个要走进去才看得见的空间。到今天，第一批图册先让人看到角色如何被印在小物件上。下一批是否会对空间做出新的安排，DSM 还没有公布。
 
 ### English
 
-On 10 December, Dover Street Market’s Los Angeles and Ginza pages changed the status of Verdy Holidays at DSM from a preview to an arrival. Ginza posted a first-drop gallery: a CDG Wallet zip case carries small white characters across camouflage, alongside separate product photographs for Visty, Vick, Girls Don’t Cry and Wasted Youth. Los Angeles also lists Vans. The two pages show different assortments, and neither gives a date for the second drop.
+On 10 December, Dover Street Market’s Los Angeles and Ginza pages changed the status of Verdy Holidays at DSM from a preview to an arrival. Ginza posted a first-drop gallery. A CDG Wallet zip case carries small white characters across camouflage, alongside separate photographs for Visty, Vick, Girls Don’t Cry and Wasted Youth. Los Angeles also lists Vans. The two pages show different assortments, and neither gives a date for the second drop.
 
 The photos reach readers wherever they are. Seeing and buying the pieces in person still depend on local store rules. Ginza’s advance entry raffle closed before launch day. The collection is also listed on its online shop, with availability dependent on channel and stock.
 
-VERDY’s starting point was not a clothing collection but gig flyers, venue calendars and band graphics. In interviews, he has described his links to Ura-Harajuku, punk and skate culture in concrete terms. Wasted Youth later became both an apparel project and a skate team; he has said the team was a way to support a community, rather than simply opening pop-ups to sell clothes. Girls Don’t Cry grew from a T-shirt he gave his wife into a personal emblem. A Vogue Japan interview also records a boundary he sets for collaborations: even with a major brand, he will not accept a design commission if he cannot meet and discuss what the project is meant to do.
+VERDY started with gig flyers, venue calendars and band graphics. In interviews, he has described his links to Ura-Harajuku, punk and skate culture in concrete terms. Wasted Youth went on to include clothing and a skate team. He said the team gave him a way to support the skate community. Girls Don’t Cry grew from a T-shirt he gave his wife into a personal emblem. He told Vogue Japan that he accepts a commission after meeting the collaborator to talk through what they want to make. That applies to major brands too.
 
-The images have since travelled across different formats. At his 2025 Gift Shop at Dover Street Market in London, the presentation was more than a display of products: i-D documented weekly changes across apparel, accessories, toys and collaborations, as well as his wish for people to experience his creative world in one space. His 2026 solo exhibition at Seoul’s LOTTE Museum turned graphics into sculpture, drawings and spatial installations. WWD Japan recorded over 100 drawings and a set of large three-dimensional works, while Aju Press reported a children’s workshop connected to the show. The exhibition ended in July; it is not a current event.
+The images have since travelled across different formats. At his 2025 Gift Shop at Dover Street Market in London, i-D documented weekly changes to the apparel, accessories, toys and collaborations. He wanted visitors to see how those things fitted together in one space. His 2026 solo exhibition at Seoul’s LOTTE Museum turned graphics into sculpture, drawings and spatial installations. WWD Japan recorded over 100 drawings and a set of large three-dimensional works, while Aju Press reported a children’s workshop connected to the show. The exhibition ran through July.
 
 In London, the pop-up put toys, clothing and installations into a space that visitors could walk through. Today’s first-drop photographs show how the characters fit onto smaller objects. We will have to wait for the next announcement to see whether the second drop introduces a new use of the shop itself.
 
@@ -204,45 +204,45 @@ Matsumaru has worked with Dos Monos since a 2022 European tour. He played saxoph
 
 ### 中文
 
-12月11日，都灵市立中央图书馆将在瓦伦蒂诺公园内的 Torino Esposizioni 首次向公众开放。它占用的是 Pier Luigi Nervi 为汽车展览设计的展馆；11 日当地时间 11:30 剪彩，中午向公众开放。11 至 13 日安排朗读、声音装置、演出、展览和导览，14 日开始提供常规图书馆服务。
+12月11日，都灵市立中央图书馆将在瓦伦蒂诺公园内的 Torino Esposizioni 首次向公众开放。图书馆设在 Pier Luigi Nervi 为汽车展览设计的展馆。当地时间 11:30 剪彩，中午向公众开放。11 至 13 日安排朗读、声音装置、演出、展览和导览，14 日开始提供常规图书馆服务。
 
-Salone B 于1948年为都灵汽车展览建成，原委托方需要一个展示都灵汽车工业的场地。Nervi 将预制构件和 ferrocement 用在大跨度屋顶上，让结构本身成为空间最醒目的部分。展览和车展后来迁往 Lingotto，旧馆长期少用；2006年它又短暂作为冬奥会冰球场使用。展馆的身份几次改变，屋顶和跨度却一直留在现场。
+Salone B 于1948年为都灵汽车展览建成，原委托方需要一个展示都灵汽车工业的场地。Nervi 将预制构件和 ferrocement 用在大跨度屋顶上，让结构本身成为空间最醒目的部分。展览和车展后来迁往 Lingotto。旧馆长期少用，2006 年冬奥会期间曾作为冰球场。展馆的身份几次改变，屋顶和跨度却一直留在现场。
 
-这次改造并非只把新用途放进旧外壳。都灵理工大学团队在 Getty Foundation 的资助下，为展馆制定保护管理计划，结合档案、材料检测和结构分析，为后续修复提供依据。当前图书馆项目由 Rafael Moneo、Isolarchitetti 等团队设计，保留 Nervi 的主要结构，同时补入适应公共阅读、活动与通行的空间。市方把图书馆接入公园与城市的公共文化网络；具体使用效果还没有开馆后的记录。
+修复有一份保护管理计划作依据。都灵理工大学团队在 Getty Foundation 资助下查档案、测材料、做结构分析。当前图书馆项目由 Rafael Moneo、Isolarchitetti 等团队设计，保留 Nervi 的主要结构，同时补入适应公共阅读、活动与通行的空间。市方把图书馆接入公园与城市的公共文化网络。
 
-这里值得观察的变化，是一座曾把工业和商品展示给公众看的建筑，能否转成公众每天可以进入、停留和学习的地方。建筑的纪念性提供了很强的空间条件，却不能单独保证开放性。开馆三天的声音和阅读节目能展示计划中的用法；真正的检验，是图书馆日常开放后，不同读者是否愿意反复回来，以及保护结构与公共使用能否长期相容。
+这里值得观察的变化，是一座曾把工业和商品展示给公众看的建筑，能否转成公众每天可以进入、停留和学习的地方。开馆头三天可以先听朗读，跟着导览看看拱顶下增加了哪些空间。14 日进入常规服务，再看来读书的人会在哪里坐下，以及哪些结构需要在日常使用里继续维护。
 
 ### English
 
 On 11 December, Turin’s Central Public Library will open to the public for the first time inside Torino Esposizioni, in Valentino Park. It occupies a hall designed by Pier Luigi Nervi for exhibitions and the motor show. The ribbon-cutting is scheduled for 11:30 a.m. local time, with public entry from noon. Readings, sound installations, performances, exhibitions and guided visits run from 11 to 13 December. Regular library services start on 14 December.
 
-Hall B opened in 1948 as part of Turin’s exhibition centre to showcase Turin’s automobile industry. Nervi used prefabricated elements and ferrocement in its wide-span roof, making the structure itself a defining part of the room. Trade fairs later moved to Lingotto and the old complex saw little use; in 2006, it briefly hosted ice hockey for the Winter Olympics. Its purpose changed more than once, while the roof and span remained in place.
+Hall B opened in 1948 as part of Turin’s exhibition centre to showcase Turin’s automobile industry. Nervi used prefabricated elements and ferrocement in its wide-span roof, making the structure itself a defining part of the room. Trade fairs later moved to Lingotto and the old complex saw little use. In 2006, it hosted ice hockey during the Winter Olympics. Its purpose changed more than once, while the roof and span remained in place.
 
-This project is more than placing a new tenant inside an old shell. With a Getty Foundation grant, a Politecnico di Torino team prepared a conservation management plan combining archival research, material testing and structural analysis to guide later work. The current library project, designed by Rafael Moneo, Isolarchitetti and others, retains Nervi’s main structure while adding spaces for public reading, activities and access. The city presents the library as part of a public cultural network connecting the park and the city; there is no post-opening evidence yet about how that will work in practice.
+A conservation management plan guided the restoration. With a Getty Foundation grant, a Politecnico di Torino team combined archival research, material testing and structural analysis. The current library project, designed by Rafael Moneo, Isolarchitetti and others, retains Nervi’s main structure while adding spaces for public reading, activities and access. The city presents the library as part of a public cultural network connecting the park and the city.
 
-The change to watch is whether a building that once displayed industry and products to the public can become a place people enter, stay in and learn from every day. Its monumental architecture gives the project strong spatial conditions, but does not by itself guarantee an open public life. The three opening days’ sound and reading programme shows some planned uses. The real test will come after regular opening: whether different readers return, and whether public use can remain compatible with long-term care of the structure.
+The change to watch is whether a building that once displayed industry and products to the public can become a place people enter, stay in and learn from every day. During the first three days, try a reading or take a guided visit through the spaces added under the old roof. After regular library service starts on the 14th, notice where readers sit and which parts of the structure need care in daily use.
 
 ## 66°North 把冰岛的地形缩进一双鞋
 
 ### 中文
 
-66°North × HOKA 的 Tor Ultra Lo 联名鞋定于 12 月 11 日全球发售，正好落在这家冰岛户外品牌创立百年的一年。66°North 把它放进百年纪念系列；多家鞋履媒体称，这是品牌第一次推出鞋履合作。现在还没到发售日，能确认的是产品方案，不是上市反响。
+66°North × HOKA 的 Tor Ultra Lo 联名鞋定于 12 月 11 日全球发售，正好落在这家冰岛户外品牌创立百年的一年。66°North 把它放进百年纪念系列。多家鞋履媒体将这次合作称为品牌的首次鞋履联名。
 
-三种配色分别指向黑沙滩、冰川与火山土。品牌邀请制的现场报道还描述了马蹄启发的鞋面渐变、苏约雷里村的坐标，以及鞋垫上的冰岛地图。地理标记把品牌来处放进产品细节里；这些元素说明品牌希望传达什么，却不能替穿着者说明它们是否带来同样的地方感。
+三种配色分别指向黑沙滩、冰川与火山土。品牌邀请制的现场报道还描述了马蹄启发的鞋面渐变、苏约雷里村的坐标，以及鞋垫上的冰岛地图。把鞋垫抽出来，会看到联名方把自己的来处画在了平时贴着脚底的位置。
 
-HOKA 的新西兰联名款页面列出 GORE-TEX 内靴式结构和 Vibram Megagrip 外底。两家材料商介绍的是各自技术的一般用途，不能单独证明这双联名鞋的实际表现。Field Mag 与 Highsnobiety 都是在品牌组织的冰岛行程中体验这双鞋，并记录了短时间的湿地或冰雪使用；这是有明确关系的现场体验，不是长期或独立实验室测试。
+HOKA 的新西兰联名款页面列出 GORE-TEX 内靴式结构和 Vibram Megagrip 外底。材料商给出的资料介绍了各自技术的通用功能。Field Mag 和 Highsnobiety 走的是品牌安排的冰岛路线，各自记录了短时间的湿地或冰雪体验。读这些试穿记录，可以先看看他们去了哪里、穿了多久。
 
-这次合作做的是一件具体的事：一间百年冰岛户外服装公司借 HOKA 的徒步鞋型进入鞋履，把品牌来处写进产品。它可以作为单一产品信号来观察，还不能证明户外鞋正在普遍转向时装。等 12 月 11 日发售之后，鞋子离开品牌安排的场景会怎样被使用，才是这段故事的下一步。
+发售以后，可以留意它出现在怎样的路面上。鞋垫上的地图总会被脚盖住，鞋底要一路碰到地面。联名里讲到冰岛的这两处细节，会在完全不同的地方发挥作用。
 
 ### English
 
-The 66°North × HOKA Tor Ultra Lo is scheduled to launch worldwide on 11 December, during 66°North’s centenary year. 66°North places it within its anniversary collection; several footwear outlets describe it as the Icelandic outerwear brand’s first footwear collaboration. The release has not happened yet, so what is verified is the product plan, not its reception.
+The 66°North × HOKA Tor Ultra Lo is scheduled to launch worldwide on 11 December, during 66°North’s centenary year. 66°North places it within its anniversary collection. Several footwear outlets describe it as the Icelandic brand’s first footwear collaboration.
 
-The three colorways point to black-sand beaches, glaciers and volcanic soil. Brand-invited field reports also describe a horse-hoof-inspired gradient, coordinates for the village of Suðureyri and a map of Iceland on the insole. These details put the brand’s place of origin into the product; they show what the labels want to communicate, but cannot tell us whether wearers will feel the same sense of place.
+The three colorways point to black-sand beaches, glaciers and volcanic soil. Brand-invited field reports also describe a horse-hoof-inspired gradient, coordinates for the village of Suðureyri and a map of Iceland on the insole. Pull out the insole to see where the collaborators drew Iceland, right under the wearer’s foot.
 
-HOKA’s New Zealand listing for the collaboration specifies a GORE-TEX bootie and a Vibram Megagrip outsole. The two material makers describe their technologies in general terms; that alone does not establish this collaboration’s performance. Field Mag and Highsnobiety both report brief use during brand-organized trips in Iceland, including wet or icy conditions. Those are disclosed, short field experiences, not long-term or independent laboratory tests.
+HOKA’s New Zealand listing for the collaboration specifies a GORE-TEX bootie and a Vibram Megagrip outsole. The material makers describe the general functions of their technologies. Field Mag and Highsnobiety briefly tried the shoes in wet or icy conditions during brand-organized trips. Their reports give readers a chance to see where they went and how long they wore the shoes.
 
-This collaboration makes one specific move: a century-old Icelandic outdoor-clothing company uses HOKA’s hiking-shoe silhouette to enter footwear, placing its origin story in the object. It is a focused product signal, not evidence that outdoor footwear broadly is moving toward fashion. After the 11 December launch, how the shoe is used outside brand-organized settings will be the next part of the story.
+After launch, watch where people use the shoes. A foot covers the map on the insole while the rubber comes into contact with the ground. Two details tied to Iceland will serve different purposes once the shoes are out in the world.
 
 ## 继续看
 
