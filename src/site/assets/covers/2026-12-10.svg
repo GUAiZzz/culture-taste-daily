@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="把过程摆出来，原创编辑封面">
+<rect width="900" height="1200" fill="#ECE3F0"/>
+<g fill="#251F31" font-family="sans-serif">
+  <text x="68" y="110" font-size="26" letter-spacing="5">CULTURE &amp; TASTE</text>
+  <text x="68" y="156" font-size="21" letter-spacing="2">10 DECEMBER 2026</text>
+  <text x="66" y="348" font-size="113" font-weight="700">把过程</text>
+  <text x="66" y="482" font-size="113" font-weight="700">摆出来</text>
+  <text x="70" y="578" font-size="26" letter-spacing="3">PUTTING THE WORK ON DISPLAY</text>
+</g>
+<g fill="none" stroke="#842F48" stroke-width="3">
+  <path d="M68 712H811V782H68zM68 805H695V875H68zM68 898H581V968H68z"/>
+  <path d="M147 712V782M273 805V875M398 898V968" opacity=".55"/>
+</g>
+<text x="68" y="1105" fill="#251F31" font-family="sans-serif" font-size="18" letter-spacing="3">FASHION / MUSIC / OBJECTS / CITY</text>
+</svg>

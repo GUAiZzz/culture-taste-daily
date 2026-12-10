@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "coverage": {
+    "verified_at": "2026-12-10T10:57:27.035+08:00",
+    "regional_lanes_checked": [
+      "mainland_china_plus_hong_kong_or_taiwan",
+      "japan_or_korea",
+      "continental_europe_or_united_kingdom",
+      "united_states_or_canada",
+      "rotating_global_lane"
+    ],
+    "full_registry_daily_quick_scan": true,
+    "registry_subject_count": 99,
+    "registry_digest": "a87ba7eee008efdc8576da78c46d1cb663663d43cf7c4164c544cdae1311fc53",
+    "focus_cohort_id": "drop_streetwear",
+    "focus_subjects_checked": [
+      "Supreme",
+      "Stüssy",
+      "Palace",
+      "Brain Dead",
+      "Aimé Leon Dore",
+      "Noah",
+      "Corteiz",
+      "Denim Tears",
+      "Kith",
+      "CLOT",
+      "Gallery Dept.",
+      "Heron Preston",
+      "Praying",
+      "Youth of Paris",
+      "YZY",
+      "October's Very Own",
+      "Unavailable",
+      "Uniform Display",
+      "Unsound Rags",
+      "Prototypes"
+    ],
+    "standing_beats_checked": [
+      "supreme-thursday-drop",
+      "stussy-release-radar",
+      "luxury-runway-calendar",
+      "exhibition-and-cultural-programme-radar",
+      "small-breakout-object-radar"
+    ],
+    "deduplication_lookback_days": 2
+  },
+  "items": [
+    {
+      "id": "today-capcom-creation-sagawa-shiga-2026",
+      "category": "objects",
+      "included_story_id": "capcom-creation-sagawa-shiga-2026"
+    },
+    {
+      "id": "today-hao-liang-italian-journey-rome-2026",
+      "category": "objects",
+      "included_story_id": "hao-liang-italian-journey-rome-2026"
+    },
+    {
+      "id": "today-girls-fashion-rebellion-paris-2026",
+      "category": "fashion",
+      "included_story_id": "girls-fashion-rebellion-paris-2026"
+    },
+    {
+      "id": "today-verdy-dsm-holiday-image-between-wearable-and-space-2026",
+      "category": "fashion",
+      "included_story_id": "verdy-dsm-holiday-image-between-wearable-and-space-2026"
+    },
+    {
+      "id": "today-hokusai-mercer-labs-nyc-2026",
+      "category": "city",
+      "included_story_id": "hokusai-mercer-labs-nyc-2026"
+    },
+    {
+      "id": "today-bts-singapore-city-itinerary-2026",
+      "category": "music",
+      "included_story_id": "bts-singapore-city-itinerary-2026"
+    },
+    {
+      "id": "today-marshall-spread-shimokitazawa-2026-12-10",
+      "category": "music",
+      "included_story_id": "marshall-spread-shimokitazawa-2026-12-10"
+    },
+    {
+      "id": "today-torino-esposizioni-central-library-2026",
+      "category": "city",
+      "included_story_id": "torino-esposizioni-central-library-2026"
+    },
+    {
+      "id": "today-66north-hoka-tor-ultra-lo-2026",
+      "category": "fashion",
+      "included_story_id": "66north-hoka-tor-ultra-lo-2026"
+    },
+    {
+      "id": "jfdr-lachrimae-flow-my-tears-2026",
+      "category": "music",
+      "title": "JFDR 先放出《lachrimae》里的两首歌",
+      "deck": "三位朋友与 JFDR 一起唱和声。先听《flow my tears》和《clouds》，九首歌组成的专辑定在明年 2 月 19 日发行。",
+      "publisher": "JFDR / INNI",
+      "official_url": "https://jfdr.bandcamp.com/album/lachrimae",
+      "published_date": "2026-12-09",
+      "event_date": "2026-12-09",
+      "media": {
+        "url": "https://f4.bcbits.com/img/a2281653619_5.jpg",
+        "alt": "JFDR 专辑《lachrimae》的官方封面。",
+        "credit": "Photograph by Karolina Nocon, design by Janosch Kratz, via JFDR / INNI",
+        "kind": "image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "womb-about-us-wtw-2026-12-10",
+      "category": "music",
+      "title": "WOMB 的《About Us》今晚在涩谷开场",
+      "deck": "主办方排了 About Sofiya、Eugene、Lin 与 RÉ:ØN，场次从东京时间 23:00 开始。",
+      "publisher": "WOMB",
+      "official_url": "https://www.womb.co.jp/en/events/121026",
+      "published_date": null,
+      "event_date": "2026-12-10",
+      "media": {
+        "url": "https://www.womb.co.jp/_next/image?q=75&url=https%3A%2F%2Fimages.microcms-assets.io%2Fassets%2Fb898bb943976426d8860f3cf49a3be81%2F61331b49c2e648cb8e5b59b1107517e1%2F121026ABOUT%2520US.jpg&w=3840",
+        "alt": "涩谷 WOMB 的《About Us》活动海报。",
+        "credit": "WOMB event artwork",
+        "kind": "image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    }
+  ]
+}

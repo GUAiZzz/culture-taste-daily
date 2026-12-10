@@ -1,0 +1,1407 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-10",
+  "publication_date": "2026-12-10",
+  "visibility": "published_preview",
+  "timezone": "Asia/Shanghai",
+  "candidate_created_at": "2026-12-10T10:39:03.421+08:00",
+  "research_locked_at": "2026-12-10T10:57:27.035+08:00",
+  "content_locked_at": "2026-12-10T10:57:27.035+08:00",
+  "status": "BLOCKED",
+  "media_required": true,
+  "contract": {
+    "repository": "GUAiZzz/culture-taste-daily",
+    "path": "docs/PRODUCTION_CONTRACT_V3.md",
+    "commit": "83982d543bb845819b3412cd5b10b273ec3fcf25",
+    "activation_commit": "da3842bcd72b6966a35826a38b737f12c9042667"
+  },
+  "core_version": "v2",
+  "content_lock": {
+    "status": "locked",
+    "sha256": "c8aac92cb5196b723f9720fe4d873c8fad619174a80c6e61e9c24feef931b52f",
+    "locked_at": "2026-12-10T10:57:27.035+08:00"
+  },
+  "source_hashes": {
+    "content_sha256": "c8aac92cb5196b723f9720fe4d873c8fad619174a80c6e61e9c24feef931b52f",
+    "art_direction_sha256": "86d77bd85288b597c575dcb8b142b5ea7cfd94ef4ee411243847e3991a914396",
+    "issue_style_sha256": "ed089ec9e2877dd687df534ec0249bd1a97e4c9c8a0885b2292bc548aad653e1"
+  },
+  "harrytone": {
+    "repository": "GUAiZzz/harry-tone",
+    "branch": "main",
+    "commit": "13cd6b7046bd81be396810d2923f3a5dc818e93f",
+    "loaded_at": "2026-12-10T10:39:39+08:00"
+  },
+  "language_mode": "zh-CN_full__en_title_deck_abstract",
+  "editorial_position": "草图、裁片和老照片原本各有自己的去处。把它们摆到台前，观众就能看见一件东西是怎样做出来的，也能接着读下去。",
+  "art_direction": {
+    "dominant_mood": "浅灰紫纸面、深墨和暗莓红，保留手稿与照片本身的颜色。",
+    "background_logic": "浅纸底留给图像自然进入阅读，沿用共享阅读界面的三种外观。",
+    "palette_logic": "深墨保留长文对比，暗莓红用于少量版面标记和封面图形。",
+    "type_scale_logic": "沿用共享阅读系统的字级和行高，封面标题分两层落版。",
+    "image_behavior": "官方图像带回出处；现场图、作品照和相关视觉用图注明确。外链加载失败时提供文字与出处。",
+    "page_density_and_tempo": "从游戏草图、绢本绘画与历史相片开始，随后到服装、游戏空间和现场音乐。",
+    "core_visual_action": "三条像校样标记的横带从左边对齐，开口留给文字。",
+    "cover_composition": "浅灰紫纸面，左对齐的标题下逐层展开三条不同长度的深色长格。",
+    "desktop_interaction_mechanic": "沿用共享首页、整期和单篇的导航。",
+    "behance_viewing_arc": "用可辨认的物件引入，沿着图像与手艺展开，最后收在可以继续走进去的展厅和场地。",
+    "mobile_translation": "保留完整中英文、自然滚动、采用原始宽高比的图片和可触摸的阅读控件。",
+    "mobbin_usability_constraint": "保留无脚本阅读、键盘操作、可见焦点和减弱动态。",
+    "quiet_ending": "请读者在下一次打开作品时，顺手看看原稿和图注。",
+    "closing_quotation": {
+      "id": "ct-en-006",
+      "language": "en",
+      "text": "Culture lives where an object finds its public.",
+      "credit": "Culture & Taste Editorial"
+    },
+    "closing_palette": {
+      "background": "#ECE3F0",
+      "foreground": "#251F31",
+      "accent": "#842F48",
+      "rationale": "深墨正文在浅纸上保持对比，暗莓红像校样时留下的少量手写标记。"
+    }
+  },
+  "variation_review": {
+    "comparison_mode": "prior_issues",
+    "compared_issue_dates": [
+      "2026-11-27",
+      "2026-11-25",
+      "2026-11-24",
+      "2026-11-22",
+      "2026-11-18",
+      "2026-11-17",
+      "2026-11-16"
+    ],
+    "repeated_mechanisms": [
+      "Owner-approved shared reading system",
+      "Official image origin links and local text fallbacks"
+    ],
+    "exception_reason": "以横向校样线组分配封面的文字和留白，采用不同底色和阅读顺序。已复核近两期的事件与配图。"
+  },
+  "rights_summary": {
+    "required_assets": 12,
+    "unknown_required_assets": 12,
+    "status": "blocked"
+  },
+  "artifact_digests": {
+    "issue_payload_sha256": null
+  },
+  "evidence_refs": {
+    "technical": [],
+    "editorial_visual": [],
+    "gate": []
+  },
+  "qa": {
+    "html_parse": "unavailable",
+    "assets": "unavailable",
+    "internal_links": "unavailable",
+    "no_js_reading": "unavailable",
+    "desktop_render": "unavailable",
+    "mobile_render": "unavailable",
+    "reduced_motion": "unavailable"
+  },
+  "limitations": [
+    "Preview edition. Images link to first-party origin pages. Image reuse rights remain under review.",
+    "This edition follows developments since November 27. Event, reporting and scheduled openings use their actual dates."
+  ],
+  "stories": [
+    {
+      "id": "capcom-creation-sagawa-shiga-2026",
+      "title": "卡普空把两百多张游戏草图带到滋贺",
+      "level": "cover",
+      "english": {
+        "title": "Capcom brings more than 200 game sketches to Shiga",
+        "deck": "Shiga keeps the collection of rough sketches from Tokyo and adds four original Street Fighter drawings.",
+        "abstract": "Shiga keeps the collection of rough sketches from Tokyo and adds four original Street Fighter drawings."
+      },
+      "sources": [
+        {
+          "title": "Capcom confirms the Sagawa opening",
+          "publisher": "Capcom",
+          "url": "https://prtimes.jp/main/html/rd/p/000006204.000013450.html",
+          "published_date": null,
+          "event_date": "2026-12-08",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Capcom and The Yomiuri Shimbun — overview.html",
+          "publisher": "Capcom and The Yomiuri Shimbun",
+          "url": "https://daicapcomten.jp/en/overview.html",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Capcom and The Yomiuri Shimbun — highlight.html",
+          "publisher": "Capcom and The Yomiuri Shimbun",
+          "url": "https://daicapcomten.jp/highlight.html",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Capcom Creation at Creative Museum Tokyo — Internet Museum",
+          "publisher": "Internet Museum",
+          "url": "https://www.museum.or.jp/report/124076",
+          "published_date": "2026-01-08",
+          "event_date": null,
+          "relationship": "independent_reporting"
+        },
+        {
+          "title": "4Gamer — 20251219026",
+          "publisher": "4Gamer",
+          "url": "https://www.4gamer.net/games/991/G999111/20251219026/",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "independent_reporting"
+        },
+        {
+          "title": "Famitsu — 37109",
+          "publisher": "Famitsu",
+          "url": "https://www.famitsu.com/article/202503/37109",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "independent_reporting"
+        },
+        {
+          "title": "GameMakers — 2025 03 28 96407",
+          "publisher": "GameMakers",
+          "url": "https://gamemakers.jp/article/2025_03_28_96407/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nakanoshima Museum of Art, Osaka — capcom 2025",
+          "publisher": "Nakanoshima Museum of Art, Osaka",
+          "url": "https://nakka-art.jp/exhibition-post/capcom-2025/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Time Out Tokyo — capcoms creative legacy comes to life at the gaming giants tokyo exhibition 122425",
+          "publisher": "Time Out Tokyo",
+          "url": "https://www.timeout.com/tokyo/news/capcoms-creative-legacy-comes-to-life-at-the-gaming-giants-tokyo-exhibition-122425",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "independent_reporting"
+        },
+        {
+          "title": "Capcom Creation at the Sagawa Art Museum",
+          "publisher": "Sagawa Art Museum",
+          "url": "https://www.sagawa-artmuseum.or.jp/plan/2026/10/post-183.html",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        }
+      ],
+      "image_credit": "Capcom via PR TIMES",
+      "media": {
+        "asset": "assets/capcom-creation-sagawa-shiga-2026-fallback.svg",
+        "origin_url": "https://prtimes.jp/main/html/rd/p/000006204.000013450.html",
+        "external_image_url": "https://prcdn.freetls.fastly.net/release_image/13450/6204/13450-6204-10a579e6f3ae754538ce3fce467631c4-3900x2925.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+        "alt": "卡普空开幕公告里的佐川美术馆展厅照片。",
+        "caption": "卡普空开幕公告里的佐川美术馆展厅照片。",
+        "credit": "Capcom via PR TIMES",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "hao-liang-italian-journey-rome-2026",
+      "title": "郝量在罗马把奥菲欧画上绢",
+      "level": "major",
+      "english": {
+        "title": "Hao Liang puts Orpheus on silk in Rome",
+        "deck": "Fifteen works trace what the artist made after visiting Italy in 2024. One stage holds Orpheus and a reference to Chet Baker.",
+        "abstract": "Fifteen works trace what the artist made after visiting Italy in 2024. One stage holds Orpheus and a reference to Chet Baker."
+      },
+      "sources": [
+        {
+          "title": "Gagosian — Italian Journey exhibition and works",
+          "publisher": "gagosian.com",
+          "url": "https://gagosian.com/exhibitions/2026/hao-liang-italian-journey/",
+          "published_date": null,
+          "event_date": "2026-12-10",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Gagosian — Italian Journey press release",
+          "publisher": "gagosian.com",
+          "url": "https://gagosian.com/press/press-releases/download/2026/hao-liang-to-exhibit-new-and-recent-paintings-at-gagosian-rome-opening-december-10/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Il Giornale dell’Arte — Artist interview",
+          "publisher": "ilgiornaledellarte.com",
+          "url": "https://www.ilgiornaledellarte.com/Articolo/Hao-Liang-la-sapienza-della-seta-Spero-che-lumanesimo-mi-salvi-dal-senso-di-disperazione",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "UniversiNet — Rome exhibition and neighbourhood context",
+          "publisher": "universinet.it",
+          "url": "https://www.universinet.it/hao-liang-italian-journey-gagosian-roma-mostra/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "M+ — Eight Views of Xiaoxiang: Dazzle",
+          "publisher": "mplus.org.hk",
+          "url": "https://www.mplus.org.hk/en/collection/objects/eight-views-of-xiaoxiang-dazzle-2019510/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "UCCA — 郝量：潇湘八景",
+          "publisher": "ucca.org.cn",
+          "url": "https://ucca.org.cn/exhibition/eight-views-of-xiaoxiang-1/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Met — The Virtuous Being",
+          "publisher": "metmuseum.org",
+          "url": "https://www.metmuseum.org/art/collection/search/747860",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "QAGOMA — The Chase of Apollo in the APT10 catalogue",
+          "publisher": "books.qagoma.qld.gov.au",
+          "url": "https://books.qagoma.qld.gov.au/APT10/206-207/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Gagosian — Portraits and Wonders",
+          "publisher": "gagosian.com",
+          "url": "https://gagosian.com/exhibitions/2018/hao-liang-portraits-and-wonders/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The New York Times — Met landscape exhibition review",
+          "publisher": "gagosian.com",
+          "url": "https://gagosian.com/media/gallery/press/2017/Cotter_Holland._Chinese_Landscapes_at_the_September_13_2017.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Artnet News — Taylor Dafoe’s interview with Hao Liang, archived PDF",
+          "publisher": "gagosian.com",
+          "url": "https://gagosian.com/media/gallery/press/2018/artnet_News_Meet_Hao_Liang_by_Taylor_Dafoe.pdf",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "© Hao Liang. Courtesy Gagosian. Photo: Yang Hao.",
+      "media": {
+        "asset": "assets/hao-liang-italian-journey-rome-2026-fallback.svg",
+        "origin_url": "https://gagosian.com/exhibitions/2026/hao-liang-italian-journey/",
+        "external_image_url": "https://gagosian.com/media/images/exhibitions/2026/hao-liang-italian-journey/eKbydj1ABuFu_300x300.jpg",
+        "alt": "郝量绢本《奥菲欧的舞台》里，楼梯和圆灯叠成好几层。",
+        "caption": "郝量绢本《奥菲欧的舞台》里，楼梯和圆灯叠成好几层。",
+        "credit": "© Hao Liang. Courtesy Gagosian. Photo: Yang Hao.",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "memphis-hooks-brothers-museum-opening-2026",
+      "title": "孟菲斯新馆的第一批肖像，还有人在认人",
+      "level": "major",
+      "english": {
+        "title": "Memphis is still putting names to its new museum’s first portraits",
+        "deck": "A photograph in the new riverfront museum shows the Hooks brothers and people who have yet to be identified. The work of naming them continues.",
+        "abstract": "A photograph in the new riverfront museum shows the Hooks brothers and people who have yet to be identified. The work of naming them continues."
+      },
+      "sources": [
+        {
+          "title": "Making Beauty: Hooks Brothers Studio, 1907–1984",
+          "publisher": "Memphis Art Museum",
+          "url": "https://www.memphisartmuseum.org/exhibitions/making-beauty-hooks-brothers-studio-1907-1984",
+          "published_date": null,
+          "event_date": "2026-12-06",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Memphis Art Museum opening commemoration, adopted December 8, 2026",
+          "publisher": "Memphis City Council",
+          "url": "https://memphistn.gov/wp-content/uploads/2026/12/Regular-Agenda-Documents-12.8.26.pdf#page=2",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Memphis Art Museum Opens to the Public on Sunday, December 6",
+          "publisher": "Memphis Art Museum",
+          "url": "https://www.memphisartmuseum.org/press-releases/memphis-art-museum-opens-to-the-public-on-sunday-december-6",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Memphis Art Museum Unveils Inaugural Art Program",
+          "publisher": "Memphis Art Museum",
+          "url": "https://www.memphisartmuseum.org/press-releases/memphis-art-museum-unveils-inaugural-art-program-major-new-commissions-ahead-of-december-6-opening",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "This Photography Studio Captured the Beauty of Black Life in the South",
+          "publisher": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/smart-news/this-photography-studio-hooks-brothers-captured-the-beauty-of-black-life-in-the-south-soon-its-archive-once-hidden-away-will-have-a-new-museum-home-180988982/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "In Memphis, Herzog & de Meuron shows off what it does best: modesty",
+          "publisher": "Wallpaper*",
+          "url": "https://www.wallpaper.com/architecture/public-buildings/memphis-art-museum-herzog-de-meuron",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Memphis Art Museum opens downtown after more than a century in Overton Park",
+          "publisher": "WMC Action News 5",
+          "url": "https://www.actionnews5.com/2026/12/07/memphis-art-museum-opens-downtown-after-more-than-century-overton-park/?outputType=amp",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Black Memphis hangs on the walls of the city’s new art museum",
+          "publisher": "The Black Observer",
+          "url": "https://theblackobserver.com/black-memphis-hangs-on-the-walls-of-the-citys-new-art-museum-admission-is-free-to-shelby-county-forever/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Hooks Brothers Studio: A Career in Photography, 1907–1984",
+          "publisher": "National Endowment for the Humanities",
+          "url": "https://awardsearch.neh.gov/AwardDetail.aspx?gn=GE-310445-26",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "MSS0408. Hooks Brothers Photography Studio collection",
+          "publisher": "University of Memphis",
+          "url": "https://digitalcommons.memphis.edu/speccoll-findingaids/248/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Making Beauty: Hooks Brothers Studio, 1907–1984",
+          "publisher": "Yale University Press",
+          "url": "https://yalebooks.co.uk/book/9781917976237/making-beauty/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Hooks Brothers Studio, Fantastic Sounds (1978), The A. Nichelle Herenton and Rodney Herenton Collection. Image via Memphis Art Museum.",
+      "media": {
+        "asset": "assets/memphis-hooks-brothers-museum-opening-2026-fallback.svg",
+        "origin_url": "https://www.memphisartmuseum.org/exhibitions/making-beauty-hooks-brothers-studio-1907-1984",
+        "external_image_url": "https://memphis-art-museum.imgix.net/images/Artwork/Exhibitions/MAM-Inaugural-Exhibitions/HooksB2024B004-8895-A_uncropped-Large.jpeg?auto=format&crop=focalpoint&domain=memphis-art-museum.imgix.net&fit=crop&fp-x=0.5&fp-y=0.5&h=569&ixlib=php-3.3.1&q=60&w=576",
+        "alt": "孟菲斯艺术博物馆展出的 Hooks Brothers Studio 照片《Fantastic Sounds》，摄于 1978 年。",
+        "caption": "孟菲斯艺术博物馆展出的 Hooks Brothers Studio 照片《Fantastic Sounds》，摄于 1978 年。",
+        "credit": "Hooks Brothers Studio, Fantastic Sounds (1978), The A. Nichelle Herenton and Rodney Herenton Collection. Image via Memphis Art Museum.",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "girls-fashion-rebellion-paris-2026",
+      "title": "巴黎大皇宫把话筒交给少女",
+      "level": "major",
+      "english": {
+        "title": "Grand Palais gives girls the microphone",
+        "deck": "The Paris edition of Girls ends with a film that adds new voices to the exhibition first shown in Antwerp.",
+        "abstract": "The Paris edition of Girls ends with a film that adds new voices to the exhibition first shown in Antwerp."
+      },
+      "sources": [
+        {
+          "title": "Girls. Adolescence, Fashion, Rebellion",
+          "publisher": "Grand Palais",
+          "url": "https://www.grandpalais.fr/en/program/girls-adolescence-fashion-rebellion",
+          "published_date": null,
+          "event_date": "2026-12-09",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Girls visitor guide",
+          "publisher": "Grand Palais",
+          "url": "https://www.grandpalais.fr/sites/default/files/2026-11/document_guide_visite_exposition_girls_grandpalais_2026_0.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "GIRLS. On Boredom, Rebellion and Being In-Between",
+          "publisher": "MoMu",
+          "url": "https://www.momu.be/en/exhibitions/girls",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "GIRLS: Between Remembering and Imagining",
+          "publisher": "MoMu",
+          "url": "https://www.momu.be/en/magazine/girls-elisa-de-wyngaert",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A new show at MoMu explores the cultural weight of girlhood",
+          "publisher": "Wallpaper*",
+          "url": "https://www.wallpaper.com/art/exhibitions-shows/girls-boredom-rebellion-and-being-in-between-exhibition-momu",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A New Paris Exhibition Explores Girlhood, Fashion, and Rebellion",
+          "publisher": "ELLE",
+          "url": "https://www.elle.com/fashion/trend-reports/a74603465/girls-adolescence-fashion-rebellion-paris-exhibiton-2026/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Girlhood : l’adolescence au féminin sort de l’ombre",
+          "publisher": "Vogue France",
+          "url": "https://www.vogue.fr/article/girlhood-ladolescence-au-feminin-sort-de-lombre",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "What is girlhood? This exhibition seeks the answer",
+          "publisher": "British Journal of Photography / 1854",
+          "url": "https://www.1854.photography/2025/12/girls-momu-fashion-antwerp-exhibition-2025/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Entre mode, pop culture et rébellion, le Grand Palais consacre une grande expo aux adolescentes",
+          "publisher": "Time Out Paris",
+          "url": "https://www.timeout.fr/paris/actualites/entre-mode-pop-culture-et-rebellion-le-grand-palais-consacre-une-grande-expo-aux-adolescentes-120826",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Girls, adolescence, fashion and rebellion: the multifaceted exhibition at the Grand Palais revealed in images",
+          "publisher": "Sortiraparis",
+          "url": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/349332-girls-adolescence-fashion-and-rebellion-the-multifaceted-exhibition-at-the-grand-palais-revealed-in-pictures",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Adolescence, mode, rébellion : l'exposition Girls ouvre au Grand Palais",
+          "publisher": "Grand Palais",
+          "url": "https://www.grandpalais.fr/en/node/2693",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Jim Britt, Sisters (1976) © Jim Britt",
+      "media": {
+        "asset": "assets/girls-fashion-rebellion-paris-2026-fallback.svg",
+        "origin_url": "https://www.grandpalais.fr/en/program/girls-adolescence-fashion-rebellion",
+        "external_image_url": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-06/visuel_expo_girls-c-jim_britt.jpg?itok=LgZZLEzS",
+        "alt": "Jim Britt 的照片《Sisters》，两位女孩对着彼此做鬼脸。",
+        "caption": "Jim Britt 的照片《Sisters》，两位女孩对着彼此做鬼脸。",
+        "credit": "Jim Britt, Sisters (1976) © Jim Britt",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "verdy-dsm-holiday-image-between-wearable-and-space-2026",
+      "title": "VERDY 和 DSM 把白色角色印上迷彩钱包",
+      "level": "signal",
+      "english": {
+        "title": "VERDY’s first DSM drop puts white characters on a camouflage wallet",
+        "deck": "VERDY’s installation and illustration work gives some details to a first set of things you can carry.",
+        "abstract": "VERDY’s installation and illustration work gives some details to a first set of things you can carry."
+      },
+      "sources": [
+        {
+          "title": "Verdy Holidays at DSM",
+          "publisher": "Dover Street Market Ginza",
+          "url": "https://ginza.doverstreetmarket.com/pages/verdy-holidays-at-dsm",
+          "published_date": null,
+          "event_date": "2026-12-10",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Verdy Holidays at DSM",
+          "publisher": "Dover Street Market Los Angeles",
+          "url": "https://losangeles.doverstreetmarket.com/pages/verdy-holidays-at-dsm",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "VERDY: I want to be an artist who bridges Japan and overseas",
+          "publisher": "Vogue Japan",
+          "url": "https://www.vogue.co.jp/article/otw-2025-verdy",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Verdy Brings His World to London",
+          "publisher": "i-D",
+          "url": "https://i-d.co/article/verdy-gift-shop-interview-dover-street-market-london/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Verdy on the world built by believing in himself",
+          "publisher": "Hypebeast Korea",
+          "url": "https://hypebeast.kr/2026/6/verdy-interview-in-seoul",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Verdy Talks Origins of His Brands Girls Don't Cry and Wasted Youth",
+          "publisher": "Complex",
+          "url": "https://www.complex.com/style/a/aria-hughes/verdy-girls-dont-cry-wasted-youth-interview",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "VERDY to Debut First Solo Museum Exhibition at LOTTE Museum of Art",
+          "publisher": "Complex",
+          "url": "https://www.complex.com/style/a/andrew-white/verdy-i-believe-in-me-lotte-museum-seoul",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "At Verdy Day, Drop Culture Returns to Its Roots",
+          "publisher": "Highsnobiety",
+          "url": "https://www.highsnobiety.com/p/who-is-verdy/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "VERDY to Engage with Children on Final Day of Exhibition",
+          "publisher": "Aju Press",
+          "url": "https://www.ajupress.com/view/20260715094070621",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Interview: VERDY x WASTED YOUTH x PLATEAU",
+          "publisher": "PPAPER",
+          "url": "https://www.ppaper.net/verdy-wasted-youth-plateau/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "VERDY's first solo museum exhibition in Seoul",
+          "publisher": "WWD Japan",
+          "url": "https://www.wwdjapan.com/articles/2397675",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "VERDY on Tokyo as one source of ideas",
+          "publisher": "10 Magazine Japan",
+          "url": "https://japan.10magazine.com/graphic-artist-verdy-interview-tokyo/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Friends Over Money: Inside the World of Verdy",
+          "publisher": "SSENSE",
+          "url": "https://www.ssense.com/en-jp/editorial/fashion/friends-over-money-inside-the-world-of-verdy",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Dover Street Market Ginza; no photographer named for this product shot",
+      "media": {
+        "asset": "assets/verdy-dsm-holiday-image-between-wearable-and-space-2026-fallback.svg",
+        "origin_url": "https://ginza.doverstreetmarket.com/pages/verdy-holidays-at-dsm",
+        "external_image_url": "https://ginza.doverstreetmarket.com/cdn/shop/files/CDG_WALLET_VERDY_1500000128489_0493_fd65ddc0-ecd2-4f8d-94dc-85bc726b4f6c.jpg?v=1796840171&width=2000",
+        "alt": "银座 Dover Street Market 的迷彩拉链钱包产品图，白色小角色排在正面。",
+        "caption": "银座 Dover Street Market 的迷彩拉链钱包产品图，白色小角色排在正面。",
+        "credit": "Dover Street Market Ginza; no photographer named for this product shot",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "lemaire-topor-hannam-exhibition-2026",
+      "title": "Lemaire 在首尔把一只靴子做成沙发",
+      "level": "signal",
+      "english": {
+        "title": "Lemaire turns a boot into a sofa in Seoul",
+        "deck": "The Hannam shop gives Roland Topor’s shapes to textiles and furniture. Visitors can stay and write a dream on a postcard.",
+        "abstract": "The Hannam shop gives Roland Topor’s shapes to textiles and furniture. Visitors can stay and write a dream on a postcard."
+      },
+      "sources": [
+        {
+          "title": "Topor and Lemaire",
+          "publisher": "LEMAIRE",
+          "url": "https://www.lemaire.fr/pages/topor-and-lemaire",
+          "published_date": null,
+          "event_date": "2026-12-05",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "르메르 사라-린 트란 인터뷰: 롤랑 토포르 특별전",
+          "publisher": "W Korea",
+          "url": "https://www.wkorea.com/2026/12/08/%EB%A5%B4%EB%A9%94%EB%A5%B4%EA%B0%80-%EC%B4%88%EB%8C%80%ED%95%9C-%EB%A1%A4%EB%9E%91-%ED%86%A0%ED%8F%AC%EB%A5%B4%EC%9D%98-%EA%B8%B0%EB%AC%98%ED%95%9C-%EC%B9%A8%EC%8B%A4/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "르메르와 함께 서울에 상륙한 롤랑 토포르의 꿈",
+          "publisher": "Design+",
+          "url": "https://design.co.kr/article/184527/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Roland Topor — artist biography",
+          "publisher": "Galerie Anne Barrault",
+          "url": "https://galerieannebarrault.com/en/artiste/roland-topor/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Le Monde de Topor — press dossier",
+          "publisher": "Bibliothèque nationale de France",
+          "url": "https://www.bnf.fr/sites/default/files/2019-02/dp_monde_topor.pdf#page=3",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Roland Topor — biography",
+          "publisher": "Théâtre du Rond-Point",
+          "url": "https://www.theatredurondpoint.fr/fr/personnalites/roland-topor-topor-roland",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Many Muses",
+          "publisher": "The New Yorker",
+          "url": "https://www.newyorker.com/magazine/1997/05/19/many-muses",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "BFI Recommends: Fantastic Planet",
+          "publisher": "British Film Institute",
+          "url": "https://www.bfi.org.uk/features/bfi-recommends-fantastic-planet",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Que faire, que voir, où aller ? L'agenda culturel et lifestyle à partir du 24 octobre",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/m-styles/article/2026/10/24/que-faire-que-voir-ou-aller-l-agenda-culturel-et-lifestyle-a-partir-du-24-octobre_6799547_4497319.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Lemaire Seoul Hannam",
+          "publisher": "LEMAIRE",
+          "url": "https://www.lemaire.fr/fr/pages/location/seoul-hannam",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Lemaire s’expose en territoire onirique",
+          "publisher": "The Steidz",
+          "url": "https://thesteidz.com/2026/10/28/lemaire-exposition-paris-topor-art-mode/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Lemaire’s Best Design Might Be Its Art Shows",
+          "publisher": "Highsnobiety",
+          "url": "https://www.highsnobiety.com/p/lemaire-art-shows/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Flashback blanket skirt in dry silk",
+          "publisher": "Lemaire",
+          "url": "https://www.lemaire.fr/products/flashback-blanket-skirt-women-mu150-multicolor-lf1702-flashback-dry-silk-sk1075-lf1702-mu150",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "LEMAIRE",
+      "media": {
+        "asset": "assets/lemaire-topor-hannam-exhibition-2026-fallback.svg",
+        "origin_url": "https://www.lemaire.fr/pages/topor-and-lemaire",
+        "external_image_url": "https://www.lemaire.fr/cdn/shop/files/TOPOR_PAGE_PROJET_02.jpg?v=1796403054&width=800",
+        "alt": "Lemaire 官网《Je dors beaucoup》首尔汉南展览组图之一。",
+        "caption": "Lemaire 官网《Je dors beaucoup》首尔汉南展览组图之一。",
+        "credit": "LEMAIRE",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "hokusai-mercer-labs-nyc-2026",
+      "title": "北斋的浪在纽约有了四十英尺高",
+      "level": "signal",
+      "english": {
+        "title": "Hokusai’s wave rises forty feet in New York",
+        "deck": "A print held by the Met offers one size of the wave. A New York installation asks the body to look at it at another.",
+        "abstract": "A print held by the Met offers one size of the wave. A New York installation asks the body to look at it at another."
+      },
+      "sources": [
+        {
+          "title": "Mercer Labs — New York opening and installation",
+          "publisher": "mercerlabs.com",
+          "url": "https://mercerlabs.com/press/hokusai/",
+          "published_date": null,
+          "event_date": "2026-12-10",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Geek Pictures — New York and Shibuya production",
+          "publisher": "prtimes.jp",
+          "url": "https://prtimes.jp/main/html/rd/p/000000352.000046517.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Another Story — Tokyo room guide",
+          "publisher": "hokusai.anotherstory.world",
+          "url": "https://hokusai.anotherstory.world/en/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Forbes — Interview on the New York projection",
+          "publisher": "tollbit.forbes.com",
+          "url": "https://tollbit.forbes.com/sites/lesliekatz/2026/12/06/youve-seen-hokusais-great-wave-now-you-can-step-inside-it",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "CGWORLD — Interview with the Shibuya technical team",
+          "publisher": "cgworld.jp",
+          "url": "https://cgworld.jp/article/202504-cgw320-hokusai.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Life Land Shibuya — Producer and designer roundtable",
+          "publisher": "life-land-shibuya.com",
+          "url": "https://www.life-land-shibuya.com/article/hokusai-anotherstory",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Sony — Wind haptics at the Tokyo show",
+          "publisher": "note.com",
+          "url": "https://note.com/sonycorporation/n/na44363043469",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "inbetween — Great Wave visual-design case",
+          "publisher": "inbetween.jp",
+          "url": "https://www.inbetween.jp/jp/work/hokusai",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Met — Great Wave collection record",
+          "publisher": "metmuseum.org",
+          "url": "https://www.metmuseum.org/art/collection/search/39799",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Met — Material analysis of the Great Wave",
+          "publisher": "metmuseum.org",
+          "url": "https://www.metmuseum.org/ja/essays/hokusai-great-wave",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "British Museum — The making and evolution of Hokusai’s Great Wave",
+          "publisher": "britishmuseum.org",
+          "url": "https://www.britishmuseum.org/sites/default/files/2022-03/korenberg_article-for_hokusai%20_edited_volume_final-2020_accessible.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Country Life — Hokusai and the different faces of Mount Fuji",
+          "publisher": "countrylife.co.uk",
+          "url": "https://www.countrylife.co.uk/culture/art-exhibitions/the-life-and-times-of-the-artist-behind-one-of-the-most-reproduced-works-of-art",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Sony PCL — First-party Tokyo production and Active Slate notes",
+          "publisher": "sonypcl.jp",
+          "url": "https://www.sonypcl.jp/news/00168.html",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Courtesy of Mercer Labs Museum of Art and Technology",
+      "media": {
+        "asset": "assets/hokusai-mercer-labs-nyc-2026-fallback.svg",
+        "origin_url": "https://mercerlabs.com/press/hokusai/",
+        "external_image_url": "https://mercerlabs.com/_astro/hokusai-great-wave-installation_jgtjww_5tnXR.webp",
+        "alt": "一位观众抬头看 Mercer Labs 展厅的巨幅《神奈川冲浪里》投影。",
+        "caption": "一位观众抬头看 Mercer Labs 展厅的巨幅《神奈川冲浪里》投影。",
+        "credit": "Courtesy of Mercer Labs Museum of Art and Technology",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "lucy-chimpanzee-painting-warsaw-bestiary-2026",
+      "title": "Lucy 的画挂进华沙国家博物馆之后",
+      "level": "signal",
+      "english": {
+        "title": "After Lucy’s painting went up in the National Museum in Warsaw",
+        "deck": "A December interview recalls how a keeper passed a canvas to Lucy. The museum puts their account in reach of people looking at the work.",
+        "abstract": "A December interview recalls how a keeper passed a canvas to Lucy. The museum puts their account in reach of people looking at the work."
+      },
+      "sources": [
+        {
+          "title": "After Lucy’s painting went up in the National Museum in Warsaw — official image source",
+          "publisher": "Lucy, Butterfly in Flight (2016). Image via the National Museum in Warsaw.",
+          "url": "https://mnw.pl/en/audio-guides/collections/bestiary",
+          "published_date": null,
+          "event_date": "2026-11-20",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Poland’s National Museum displays a chimpanzee's painting in its ‘Bestiary’ exhibition",
+          "publisher": "Associated Press",
+          "url": "https://apnews.com/article/bf73192fbe1456806a4d3b06bde5889c",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Poland’s National Museum displays painting by chimpanzee from Warsaw Zoo",
+          "publisher": "Notes from Poland",
+          "url": "https://notesfrompoland.com/2026/12/01/polands-national-museum-displays-painting-by-chimpanzee-from-warsaw-zoo/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Bestiary",
+          "publisher": "National Museum in Warsaw",
+          "url": "https://mnw.pl/en/temporary-exhibitions/bestiary",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Bestiariusz — education programme",
+          "publisher": "National Museum in Warsaw",
+          "url": "https://mnw.pl/edukacja/programy-do-wystaw-czasowych-2/bestiariusz",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Szympansica z warszawskiego zoo namalowała obraz i trafiła do grona uznanych artystów",
+          "publisher": "Euronews",
+          "url": "https://pl.euronews.com/2026/12/02/szympansica-z-warszawskiego-zoo-namalowala-obraz-i-trafila-do-grona-uznanych-artystow",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Filling, color, and shape: individuality in chimpanzee drawings",
+          "publisher": "Primates",
+          "url": "https://link.springer.com/article/10.1007/s10329-026-01263-2",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Traces of Intentionality: Balance, Complexity, and Organization in Artworks by Humans and Apes",
+          "publisher": "Topics in Cognitive Science",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/tops.70022",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Archaeology of the Artistic Mind",
+          "publisher": "Psychologia / J-STAGE",
+          "url": "https://www.jstage.jst.go.jp/article/psysoc/63/2/63_2021-B018/_article/-char/ja",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Man Behind the Moderns: the Art Collection of Herbert Read",
+          "publisher": "University of Leeds",
+          "url": "https://spotlight.leeds.ac.uk/herbert-read/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Congo and the ‘Biology of Art’",
+          "publisher": "Zoological Society of London",
+          "url": "https://www.zsl.org/news-and-events/feature/congo-and-biology-art",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "How London Zoo’s ‘Curator of Mammals’ Stormed the Artworld",
+          "publisher": "ArtReview",
+          "url": "https://artreview.com/desmond-morris-from-london-zoo-to-the-ica/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Lucy, Butterfly in Flight (2016). Image via the National Museum in Warsaw.",
+      "media": {
+        "asset": "assets/lucy-chimpanzee-painting-warsaw-bestiary-2026-fallback.svg",
+        "origin_url": "https://mnw.pl/en/audio-guides/collections/bestiary",
+        "external_image_url": "https://mnw.pl/wp-content/uploads/2026/11/21.-Motyl-w-locie.jpg",
+        "alt": "Lucy 2016 年画的《Butterfly in Flight》，华沙国家博物馆第 22 段导览配图。",
+        "caption": "Lucy 2016 年画的《Butterfly in Flight》，华沙国家博物馆第 22 段导览配图。",
+        "credit": "Lucy, Butterfly in Flight (2016). Image via the National Museum in Warsaw.",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "bts-singapore-city-itinerary-2026",
+      "title": "新加坡亮起红灯，下一站是美术馆",
+      "level": "signal",
+      "english": {
+        "title": "Singapore lights up red, with the gallery next",
+        "deck": "The first light-up preceded the concerts. The art trail starts on December 11 and pairs tracks with 14 works.",
+        "abstract": "The first light-up preceded the concerts. The art trail starts on December 11 and pairs tracks with 14 works."
+      },
+      "sources": [
+        {
+          "title": "National Gallery Singapore — Programme and works",
+          "publisher": "nationalgallery.sg",
+          "url": "https://www.nationalgallery.sg/sg/en/about/media-centre/from-pop-art-to-pop-culture-national-gallery-singapore-unveils-bts-the-city-arirang.html",
+          "published_date": null,
+          "event_date": "2026-12-08",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "National Gallery Singapore — Programme and booking",
+          "publisher": "nationalgallery.sg",
+          "url": "https://www.nationalgallery.sg/BTSTHECITYARIRANG",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Singapore Tourism Board — City launch and concert dates",
+          "publisher": "stb.gov.sg",
+          "url": "https://www.stb.gov.sg/about-stb/media-publications/media-centre/singapore-to-host-southeast-asia-s-first-and-only--bts-the-city-arirang-/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Singapore Tourism Board — Full programme and partners",
+          "publisher": "stb.gov.sg",
+          "url": "https://www.stb.gov.sg/about-stb/media-publications/media-centre/-bts-the-city-arirang-singapore--expands-programme-and-welcomes-visa-as-official-partner-alongside-stb/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Sentosa Development Corporation — Precinct programme",
+          "publisher": "sentosa.gov.sg",
+          "url": "https://www.sentosa.gov.sg/resources/sentosa-island-transforms-into-largest-single-stop-for--bts-the-city-arirang-singapore--/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "HYBE via Weverse — Operational notice, updated December 9",
+          "publisher": "weverse.io",
+          "url": "https://weverse.io/bts/notice/40721",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "CNA — Local programme with December 9 field photography",
+          "publisher": "channelnewsasia.com",
+          "url": "https://www.channelnewsasia.com/lifestyle/entertainment/bts-city-arirang-singapore-2026-full-programme-events-6537896",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "CNA — June reporting on concert-week hotel bookings",
+          "publisher": "channelnewsasia.com",
+          "url": "https://www.channelnewsasia.com/singapore/kpop-bts-concert-tour-singapore-hotels-6202421",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Straits Times — Sentosa access and prices",
+          "publisher": "straitstimes.com",
+          "url": "https://www.straitstimes.com/life/entertainment/what-army-can-enjoy-at-sentosa-singapores-largest-bts-the-city-arirang-precinct-come-december",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Bakchormeeboy — December 7 Gallery preview",
+          "publisher": "bakchormeeboy.com",
+          "url": "https://bakchormeeboy.com/2026/12/07/art-national-gallery-singapore-gets-a-bts-the-city-arirang-takeover/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "HYBE via Weverse — Pop-up entry conditions",
+          "publisher": "weverse.io",
+          "url": "https://weverse.io/bts/notice/41295",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tatler Asia — December route and programme dates",
+          "publisher": "tatlerasia.com",
+          "url": "https://www.tatlerasia.com/lifestyle/entertainment/bts-the-city-arirang-singapore-guide",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "HYBE, via National Gallery Singapore",
+      "media": {
+        "asset": "assets/bts-singapore-city-itinerary-2026-fallback.svg",
+        "origin_url": "https://www.nationalgallery.sg/sg/en/about/media-centre/from-pop-art-to-pop-culture-national-gallery-singapore-unveils-bts-the-city-arirang.html",
+        "external_image_url": "https://www.nationalgallery.sg/content/dam/media-releases/from-pop-art-to-pop-culture/BTSthecityarirang.webp",
+        "alt": "HYBE 向新加坡国家美术馆提供的 BTS THE CITY ARIRANG 官方活动视觉。",
+        "caption": "HYBE 向新加坡国家美术馆提供的 BTS THE CITY ARIRANG 官方活动视觉。",
+        "credit": "HYBE, via National Gallery Singapore",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "marshall-spread-shimokitazawa-2026-12-10",
+      "title": "下北泽一晚免费，门口要出示关注页",
+      "level": "signal",
+      "english": {
+        "title": "A free Shimokitazawa gig asks for an Instagram follow",
+        "deck": "Dos Monos and Kei Matsumaru play a basement venue in a December series that links free shows and support for venues.",
+        "abstract": "Dos Monos and Kei Matsumaru play a basement venue in a December series that links free shows and support for venues."
+      },
+      "sources": [
+        {
+          "title": "Marshall Group — December Tokyo announcement",
+          "publisher": "prtimes.jp",
+          "url": "https://prtimes.jp/main/html/rd/p/000000046.000156717.html",
+          "published_date": null,
+          "event_date": "2026-12-10",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "SPREAD — December 10 official schedule",
+          "publisher": "spread.tokyo",
+          "url": "https://spread.tokyo/schedule.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "FTZ — Tokyo December calendar",
+          "publisher": "ftz.jp",
+          "url": "https://www.ftz.jp/en/post/marshall-keep-live-music-alive-december",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "QUI — Admission condition and programme",
+          "publisher": "qui.tokyo",
+          "url": "https://qui.tokyo/news/2612-marshall-keep-live-music-alive",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Marshall Group — Amplify launch",
+          "publisher": "group.marshall.com",
+          "url": "https://group.marshall.com/2026/03/03/marshall-launches-amplify-to-back-the-future-of-live-music/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Marshall Group — November Tokyo schedule",
+          "publisher": "prtimes.jp",
+          "url": "https://prtimes.jp/main/html/rd/p/000000042.000156717.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tokyo Experimental District — Interview with SPREAD’s operator",
+          "publisher": "jikkenku.tokyo",
+          "url": "https://jikkenku.tokyo/interview/3275/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Dos Monos — Dos Atomos credits",
+          "publisher": "dosmonos.bandcamp.com",
+          "url": "https://dosmonos.bandcamp.com/album/dos-atomos",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Kei Matsumaru — Artist account",
+          "publisher": "keimatsumaru.com",
+          "url": "https://www.keimatsumaru.com/about",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Shibuya WWW — February 2026 show archive",
+          "publisher": "www-shibuya.jp",
+          "url": "https://www-shibuya.jp/schedule/019417.php",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Real Sound — Kazuya Oi on the live band's arrangement",
+          "publisher": "realsound.jp",
+          "url": "https://realsound.jp/2026/05/post-2386399_3.html",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Marshall Group AB",
+      "media": {
+        "asset": "assets/marshall-spread-shimokitazawa-2026-12-10-fallback.svg",
+        "origin_url": "https://prtimes.jp/main/html/rd/p/000000046.000156717.html",
+        "external_image_url": "https://prcdn.freetls.fastly.net/release_image/156717/46/156717-46-3f6ee48e3e599ad56218e4e2aab45281-736x368.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85&width=1950",
+        "alt": "Marshall 东京十二月场地系列的官方配图。",
+        "caption": "Marshall 东京十二月场地系列的官方配图。",
+        "credit": "Marshall Group AB",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "torino-esposizioni-central-library-2026",
+      "title": "都灵把中央图书馆开在旧车展馆的拱顶下",
+      "level": "signal",
+      "english": {
+        "title": "Turin opens its central library under a former motor show roof",
+        "deck": "A protected vaulted exhibition hall receives readers on December 11, before regular library services begin on December 14.",
+        "abstract": "A protected vaulted exhibition hall receives readers on December 11, before regular library services begin on December 14."
+      },
+      "sources": [
+        {
+          "title": "A new life for Palazzo Nervi",
+          "publisher": "Politecnico di Torino",
+          "url": "https://www.polito.it/en/polito/communication-and-press-office/poliflash/a-new-life-for-palazzo-nervi",
+          "published_date": null,
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Apre la nuova biblioteca centrale al Valentino, tre giorni di festa dall’11 al 13 dicembre",
+          "publisher": "Città di Torino",
+          "url": "https://www.comune.torino.it/novita/comunicati/apre-nuova-biblioteca-centrale-al-valentino-tre-giorni-festa-dall11-al-13",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Visita al cantiere di Torino Esposizioni per le volontarie e i volontari del Servizio Civile",
+          "publisher": "Città di Torino",
+          "url": "https://www.comune.torino.it/novita/comunicati/visita-al-cantiere-torino-esposizioni-per-volontarie-volontari-servizio-civile",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nascita e sviluppo del complesso di Torino Esposizioni",
+          "publisher": "Biblioteche Civiche Torinesi",
+          "url": "https://bct.comune.torino.it/ufficio-studi-locali-e-digitalizzazione-conservativa/nascita-e-sviluppo-del-complesso-di-torino",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A Pier Luigi Nervi masterpiece gets a new lease of life as Turin’s Central Library",
+          "publisher": "Wallpaper*",
+          "url": "https://www.wallpaper.com/architecture/pier-luigi-nervi-torino-esposizioni-reopens-italy",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "La pavimentazione in calcestruzzo FRC su impianto radiante nel recupero di Torino Esposizioni",
+          "publisher": "Ingenio",
+          "url": "https://www.ingenio-web.it/articoli/torino-esposizioni-pavimento-calcestruzzo-frc-impianto-radiante/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Hall B, Turin Palace of Exhibitions, Turin, 1947–1954",
+          "publisher": "Laboratorio Pier Luigi Nervi, Politecnico di Milano",
+          "url": "https://www.laboratorionervi.polimi.it/en/portfolio/salone-b-palazzo-di-torino-esposizioni-torino-1947-1954/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Il capolavoro di Nervi diventa una biblioteca",
+          "publisher": "Elle Decor Italia",
+          "url": "https://www.elledecor.com/it/architettura/a74496913/la-nuova-biblioteca-civica-di-torino-di-rafael-moneo/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "L’11 dicembre apre la nuova Biblioteca civica centrale al parco del Valentino",
+          "publisher": "La Stampa",
+          "url": "https://www.lastampa.it/torino/2026/09/16/news/nuova_biblioteca_civica_centrale_inaugurazione_parco_valentino-15740542/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Biblioteca Centrale",
+          "publisher": "VALE Torino",
+          "url": "https://www.valetorino.it/biblioteca-centrale/",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Pubblicato il Piano di Conservazione per Torino Esposizioni",
+          "publisher": "Politecnico di Torino",
+          "url": "https://www.polito.it/ateneo/comunicazione-e-ufficio-stampa/comunicati-stampa/pubblicato-il-piano-di-conservazione-per-torino-esposizioni",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Torino Esposizioni: il progetto",
+          "publisher": "Isolarchitetti via INARCH Piemonte",
+          "url": "https://www.inarchpiemonte.it/torino-esposizioni-il-progetto/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A Torino la nuova Biblioteca Civica Centrale apre in un capolavoro di Nervi",
+          "publisher": "Artribune",
+          "url": "https://www.artribune.com/progettazione/architettura/2026/11/biblioteca-civica-centrale-torino/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Fabio Oggero via Politecnico di Torino",
+      "media": {
+        "asset": "assets/torino-esposizioni-central-library-2026-fallback.svg",
+        "origin_url": "https://www.polito.it/en/polito/communication-and-press-office/poliflash/a-new-life-for-palazzo-nervi",
+        "external_image_url": "https://www.polito.it/sites/default/files/styles/card_desktop/public/2024-09/TO_EXPO_SESS_01_02072024_%40fabiooggero_LOWDEF_031.jpg?itok=v6Z2oC3B",
+        "alt": "修缮阶段的都灵展览馆 B 厅，照片可见内尔维设计的放射状拱顶。",
+        "caption": "修缮阶段的都灵展览馆 B 厅，照片可见内尔维设计的放射状拱顶。",
+        "credit": "Fabio Oggero via Politecnico di Torino",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "66north-hoka-tor-ultra-lo-2026",
+      "title": "66°North 把冰岛的地形缩进一双鞋",
+      "level": "signal",
+      "english": {
+        "title": "An Icelandic landscape fits inside the 66°North and HOKA shoe",
+        "deck": "The December 11 release puts the label’s home on a trail shoe, down to the coordinates and map.",
+        "abstract": "The December 11 release puts the label’s home on a trail shoe, down to the coordinates and map."
+      },
+      "sources": [
+        {
+          "title": "66°North — 66 north x hoka",
+          "publisher": "66°North",
+          "url": "https://66north.com/blogs/66-blog/66-north-x-hoka",
+          "published_date": null,
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "66°North — about us",
+          "publisher": "66°North",
+          "url": "https://66north.com/pages/about-us",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "HOKA Japan — 1130310.html",
+          "publisher": "HOKA Japan",
+          "url": "https://hoka-jp-api.hoka.com/tor-ultra-lo/1130310.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "GORE-TEX — footwear",
+          "publisher": "GORE-TEX",
+          "url": "https://www.gore-tex.com/en_uk/technologies/footwear",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Vibram — TECH megagrip.html",
+          "publisher": "Vibram",
+          "url": "https://www.vibram.com/gr/TECH_megagrip.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Believe in the Run — hoka 66north collab tor ultra low",
+          "publisher": "Believe in the Run",
+          "url": "https://believeintherun.com/articles/hoka-66north-collab-tor-ultra-low/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "T3 — 66north hoka tor ultra lo launch 1226",
+          "publisher": "T3",
+          "url": "https://www.t3.com/active/hiking-walking/66north-hoka-tor-ultra-lo-launch-1226",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Gear Patrol — hoka tor ultra lo 66 north",
+          "publisher": "Gear Patrol",
+          "url": "https://www.gearpatrol.com/footwear/hoka-tor-ultra-lo-66-north/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Field Mag — hoka x 66north collaboration",
+          "publisher": "Field Mag",
+          "url": "https://www.fieldmag.com/articles/hoka-x-66north-collaboration",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Highsnobiety — 66north gives hokas hiking icon an icelandic makeover",
+          "publisher": "Highsnobiety",
+          "url": "https://www.highsnobiety.com/p/66north-gives-hokas-hiking-icon-an-icelandic-makeover/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tor Ultra Lo 66° North in Dark Grey",
+          "publisher": "HOKA New Zealand",
+          "url": "https://nz.hoka.com/products/tor-ultra-lo-66-north-1185593-dgry-dgry",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        }
+      ],
+      "image_credit": "66°North campaign; exact photographer unverified",
+      "media": {
+        "asset": "assets/66north-hoka-tor-ultra-lo-2026-fallback.svg",
+        "origin_url": "https://66north.com/blogs/66-blog/66-north-x-hoka",
+        "external_image_url": "https://cdn.shopify.com/s/files/1/0626/4645/2301/articles/66north-HOKA-AW26-fullres-16.jpg?v=1796826811",
+        "alt": "冰蓝色 Tor Ultra Lo 摆在深色冰岩地面上。",
+        "caption": "冰蓝色 Tor Ultra Lo 摆在深色冰岩地面上。",
+        "credit": "66°North campaign; exact photographer unverified",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    }
+  ]
+}
