@@ -1,0 +1,27 @@
+{
+  "dominant_mood": "浅灰紫纸面、深墨和暗莓红，保留手稿与照片本身的颜色。",
+  "background_logic": "浅纸底留给图像自然进入阅读，沿用共享阅读界面的三种外观。",
+  "palette_logic": "深墨保留长文对比，暗莓红用于少量版面标记和封面图形。",
+  "type_scale_logic": "沿用共享阅读系统的字级和行高，封面标题分两层落版。",
+  "image_behavior": "官方图像带回出处；现场图、作品照和相关视觉用图注明确。外链加载失败时提供文字与出处。",
+  "page_density_and_tempo": "从游戏草图、绢本绘画与历史相片开始，随后到服装、游戏空间和现场音乐。",
+  "core_visual_action": "三条像校样标记的横带从左边对齐，开口留给文字。",
+  "cover_composition": "浅灰紫纸面，左对齐的标题下逐层展开三条不同长度的深色长格。",
+  "desktop_interaction_mechanic": "沿用共享首页、整期和单篇的导航。",
+  "behance_viewing_arc": "用可辨认的物件引入，沿着图像与手艺展开，最后收在可以继续走进去的展厅和场地。",
+  "mobile_translation": "保留完整中英文、自然滚动、采用原始宽高比的图片和可触摸的阅读控件。",
+  "mobbin_usability_constraint": "保留无脚本阅读、键盘操作、可见焦点和减弱动态。",
+  "quiet_ending": "请读者在下一次打开作品时，顺手看看原稿和图注。",
+  "closing_quotation": {
+    "id": "ct-en-006",
+    "language": "en",
+    "text": "Culture lives where an object finds its public.",
+    "credit": "Culture & Taste Editorial"
+  },
+  "closing_palette": {
+    "background": "#ECE3F0",
+    "foreground": "#251F31",
+    "accent": "#842F48",
+    "rationale": "深墨正文在浅纸上保持对比，暗莓红像校样时留下的少量手写标记。"
+  }
+}
