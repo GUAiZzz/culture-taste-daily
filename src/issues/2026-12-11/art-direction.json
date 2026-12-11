@@ -1,0 +1,27 @@
+{
+  "dominant_mood": "暖灰绿纸面，深墨和松绿，安静衬出杂志、服装和展厅照片。",
+  "background_logic": "版面留白接近纸本目录，三种阅读外观沿用共享系统。",
+  "palette_logic": "深墨负责长文对比，松绿给图像边界和小面积导读。",
+  "type_scale_logic": "长文沿用共享字级。封面用两层短句，英文在两框之外独占一行。",
+  "image_behavior": "官方图片与来源页配对。文献图、往年作品和现场记录各自用图注交代时间和用途。",
+  "page_density_and_tempo": "在密集的档案和展陈细节之间留开段落，让封面先给一个阅读入口。",
+  "core_visual_action": "两个错开放置的方框把标题夹在展签和画面之间。",
+  "cover_composition": "封面采用两个偏移方框，绿色实块与浅纸形成错开的底层和前层。",
+  "desktop_interaction_mechanic": "沿用共享首页、整期和单篇导航。",
+  "behance_viewing_arc": "从档案的入口看到展品和使用者，最后回到文本或物件本身。",
+  "mobile_translation": "保留完整中英文、自然滚动、原始宽高比和触摸操作。",
+  "mobbin_usability_constraint": "保留无脚本阅读、键盘可达、可见焦点与减弱动态。",
+  "quiet_ending": "在一件展品前读完图注，再退两步。",
+  "closing_quotation": {
+    "id": "ct-en-008",
+    "language": "en",
+    "text": "An entrance is already an editorial decision.",
+    "credit": "Culture & Taste Editorial"
+  },
+  "closing_palette": {
+    "background": "#E8E4D4",
+    "foreground": "#202B24",
+    "accent": "#375D50",
+    "rationale": "暖灰绿纸底给展签留白，深墨用于通读，松绿用于边框和少量标记。"
+  }
+}
