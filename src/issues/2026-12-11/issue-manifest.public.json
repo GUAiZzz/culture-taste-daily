@@ -1,0 +1,1282 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-11",
+  "publication_date": "2026-12-11",
+  "visibility": "published_preview",
+  "timezone": "Asia/Shanghai",
+  "candidate_created_at": "2026-12-11T11:12:45.824+08:00",
+  "research_locked_at": "2026-12-11T15:24:08.767+08:00",
+  "content_locked_at": "2026-12-11T15:24:08.767+08:00",
+  "status": "BLOCKED",
+  "media_required": true,
+  "contract": {
+    "repository": "GUAiZzz/culture-taste-daily",
+    "path": "docs/PRODUCTION_CONTRACT_V3.md",
+    "commit": "83982d543bb845819b3412cd5b10b273ec3fcf25",
+    "activation_commit": "da3842bcd72b6966a35826a38b737f12c9042667"
+  },
+  "core_version": "v2",
+  "content_lock": {
+    "status": "locked",
+    "sha256": "22bbe80b63bc8cdbed30eb86ae3d088297de4ed995dd47f75882a00deb16a120",
+    "locked_at": "2026-12-11T15:24:08.767+08:00"
+  },
+  "source_hashes": {
+    "content_sha256": "22bbe80b63bc8cdbed30eb86ae3d088297de4ed995dd47f75882a00deb16a120",
+    "art_direction_sha256": "5504872ce049878ddcf7a5719e25f5fe6308f0be22499d085888a3f044244add",
+    "issue_style_sha256": "ed089ec9e2877dd687df534ec0249bd1a97e4c9c8a0885b2292bc548aad653e1"
+  },
+  "harrytone": {
+    "repository": "GUAiZzz/harry-tone",
+    "branch": "main",
+    "commit": "13cd6b7046bd81be396810d2923f3a5dc818e93f",
+    "loaded_at": "2026-12-11T15:08:39+08:00"
+  },
+  "language_mode": "zh-CN_full__en_title_deck_abstract",
+  "editorial_position": "作品进了展厅，标题、图注和可翻开的档案决定观众能从哪里开始看。",
+  "art_direction": {
+    "dominant_mood": "暖灰绿纸面，深墨和松绿，安静衬出杂志、服装和展厅照片。",
+    "background_logic": "版面留白接近纸本目录，三种阅读外观沿用共享系统。",
+    "palette_logic": "深墨负责长文对比，松绿给图像边界和小面积导读。",
+    "type_scale_logic": "长文沿用共享字级。封面用两层短句，英文在两框之外独占一行。",
+    "image_behavior": "官方图片与来源页配对。文献图、往年作品和现场记录各自用图注交代时间和用途。",
+    "page_density_and_tempo": "在密集的档案和展陈细节之间留开段落，让封面先给一个阅读入口。",
+    "core_visual_action": "两个错开放置的方框把标题夹在展签和画面之间。",
+    "cover_composition": "封面采用两个偏移方框，绿色实块与浅纸形成错开的底层和前层。",
+    "desktop_interaction_mechanic": "沿用共享首页、整期和单篇导航。",
+    "behance_viewing_arc": "从档案的入口看到展品和使用者，最后回到文本或物件本身。",
+    "mobile_translation": "保留完整中英文、自然滚动、原始宽高比和触摸操作。",
+    "mobbin_usability_constraint": "保留无脚本阅读、键盘可达、可见焦点与减弱动态。",
+    "quiet_ending": "在一件展品前读完图注，再退两步。",
+    "closing_quotation": {
+      "id": "ct-en-008",
+      "language": "en",
+      "text": "An entrance is already an editorial decision.",
+      "credit": "Culture & Taste Editorial"
+    },
+    "closing_palette": {
+      "background": "#E8E4D4",
+      "foreground": "#202B24",
+      "accent": "#375D50",
+      "rationale": "暖灰绿纸底给展签留白，深墨用于通读，松绿用于边框和少量标记。"
+    }
+  },
+  "variation_review": {
+    "comparison_mode": "prior_issues",
+    "compared_issue_dates": [
+      "2026-12-10",
+      "2026-11-27",
+      "2026-11-25",
+      "2026-11-24",
+      "2026-11-22",
+      "2026-11-18",
+      "2026-11-17"
+    ],
+    "repeated_mechanisms": [
+      "Owner-approved shared reading system",
+      "Official image origin links and local text fallbacks"
+    ],
+    "exception_reason": "封面以错位展签和双层方框组织留白，采用不同底色和阅读顺序。已复核近两期的事件与配图。"
+  },
+  "rights_summary": {
+    "required_assets": 10,
+    "unknown_required_assets": 9,
+    "status": "blocked"
+  },
+  "artifact_digests": {
+    "issue_payload_sha256": null
+  },
+  "evidence_refs": {
+    "technical": [],
+    "editorial_visual": [],
+    "gate": []
+  },
+  "qa": {
+    "html_parse": "unavailable",
+    "assets": "unavailable",
+    "internal_links": "unavailable",
+    "no_js_reading": "unavailable",
+    "desktop_render": "unavailable",
+    "mobile_render": "unavailable",
+    "reduced_motion": "unavailable"
+  },
+  "limitations": [
+    "Preview edition. External images link to first-party origin pages. Reuse rights for those images remain under review.",
+    "The dated catch-up covers additional events before the December 10 issue. Event, reporting and scheduled opening dates are given in the relevant entries."
+  ],
+  "stories": [
+    {
+      "id": "shueisha-fashion-magazines-gender-exhibition",
+      "title": "东京摆出一千张时装杂志封面，旧刊也能翻",
+      "level": "cover",
+      "english": {
+        "title": "Tokyo puts up a thousand fashion covers and lets visitors turn the pages",
+        "deck": "Shueisha opens six decades of fashion magazines in Shibuya. The sharpest comparisons start with two old issues and the advice inside them.",
+        "abstract": "Shueisha opens six decades of fashion magazines in Shibuya. The sharpest comparisons start with two old issues and the advice inside them."
+      },
+      "sources": [
+        {
+          "title": "Tokyo puts up a thousand fashion covers and lets visitors turn the pages — official image source",
+          "publisher": "100th-exhibition.shueisha.co.jp",
+          "url": "https://100th-exhibition.shueisha.co.jp/",
+          "published_date": null,
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Shueisha's 100th Anniversary Exhibition in Shibuya: Deciphering the Times and Gender Through Fashion Magazines",
+          "publisher": "Shibuya Culture Project",
+          "url": "https://biz.shibuyabunka.com/event/1142/?wovn=en",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Social History of Women’s Fashion Magazines in Japan: ‘Wakai Jyosei (Young Ladies)’ for Single Office Ladies",
+          "publisher": "Japan Society of Publishing Studies / J-STAGE",
+          "url": "https://www.jstage.jst.go.jp/article/jshuppan/44/0/44_73/_pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Emergence of Trendsetters for Fashions and Fads: Kogaru in 1990s Japan",
+          "publisher": "The Sociological Quarterly",
+          "url": "https://smg.media.mit.edu/library/suzukiBest.kogaru.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Japanese Women’s Magazines: Inspiration and Commodity",
+          "publisher": "Electronic Journal of Contemporary Japanese Studies",
+          "url": "https://www.japanesestudies.org.uk/discussionpapers/Assmann.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Rise and Decline of Postwar Women’s Fashion Magazines",
+          "publisher": "Japanese Society for the Science of Design / J-STAGE",
+          "url": "https://www.jstage.jst.go.jp/article/jssds/30/1/30_30_1_7/_pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Formation of a Technology-Based Fashion System, 1945–1990: The Sources of the Lost Competitiveness of Japanese Apparel Companies",
+          "publisher": "Enterprise & Society / Cambridge University Press",
+          "url": "https://www.cambridge.org/core/journals/enterprise-and-society/article/formation-of-a-technologybased-fashion-system-19451990-the-sources-of-the-lost-competitiveness-of-japanese-apparel-companies/083B0F626BA81F23804EE9DAC6A3A1E8",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Editorial Design of Women's Fashion Magazines: The Influence of 'Red-Letter Magazines' on Fashion",
+          "publisher": "Japanese Society for the Science of Design / J-STAGE",
+          "url": "https://www.jstage.jst.go.jp/article/jssds/16/1/16_KJ00005033849/_pdf/-char/ja",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "おしゃれするのは誰のため？展 ファッション雑誌が映し出す時代とジェンダー",
+          "publisher": "Time Out Tokyo",
+          "url": "https://www.timeout.jp/tokyo/ja/%E3%82%A2%E3%83%BC%E3%83%88/the-evolving-role-of-shueisha-fashion-magazines",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "ファッション誌の受容と青少年のアイデンティティ構成",
+          "publisher": "Kyushu University Institutional Repository",
+          "url": "https://catalog.lib.kyushu-u.ac.jp/opac_download_md/1029/KJ00000703255-00001.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "構造方程式モデリング手法を用いた女子学生のファッション行動と購読女性雑誌の検討",
+          "publisher": "Journal of Home Economics of Japan",
+          "url": "https://www.jstage.jst.go.jp/article/jhej/64/3/64_147/_pdf/-char/ja",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Haruka Saito / Shueisha",
+      "media": {
+        "asset": "assets/shueisha-fashion-magazines-gender-exhibition-fallback.svg",
+        "origin_url": "https://100th-exhibition.shueisha.co.jp/",
+        "external_image_url": "https://100th-exhibition.shueisha.co.jp/images/img_gender.jpg",
+        "alt": "集英社发布的第三部分展陈图，主题是时装杂志中的性别观。",
+        "caption": "集英社发布的第三部分展陈图，主题是时装杂志中的性别观。",
+        "credit": "Haruka Saito / Shueisha",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "virgil-abloh-the-codes-new-york",
+      "title": "Virgil Abloh 的设计文件，进了纽约的展厅",
+      "level": "major",
+      "english": {
+        "title": "Virgil Abloh’s design files enter a gallery in New York",
+        "deck": "The Shed puts design prototypes and finished work next to a media lab. Look for the version and origin of a single file.",
+        "abstract": "The Shed puts design prototypes and finished work next to a media lab. Look for the version and origin of a single file."
+      },
+      "sources": [
+        {
+          "title": "Nike Honors Virgil Abloh’s Creative Legacy at The Codes Exhibit in New York City",
+          "publisher": "Nike",
+          "url": "https://about.nike.com/en/newsroom/releases/nike-honors-virgil-abloh-creative-legacy-at-the-codes-exhibit-in-new-york-city",
+          "published_date": "2026-10-19",
+          "event_date": "2026-12-10",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Virgil Abloh: The Codes",
+          "publisher": "Virgil Abloh Foundation",
+          "url": "https://virgilablohfoundation.com/the-codes",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Virgil Abloh’s infinite universe gets decoded in New York",
+          "publisher": "Wallpaper*",
+          "url": "https://www.wallpaper.com/design-interiors/design-events/virgil-abloh-the-codes-new-york-review",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Virgil Abloh: The Codes Opens in New York",
+          "publisher": "Vogue",
+          "url": "https://www.vogue.com/article/virgil-abloh-the-codes-opens-in-new-york",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Fashion icon Virgil Abloh is getting a massive exhibition in NYC this December, with nearly 1,000 objects on view",
+          "publisher": "Time Out New York",
+          "url": "https://www.timeout.com/newyork/news/fashion-icon-virgil-abloh-is-getting-a-massive-exhibition-in-nyc-this-december-with-nearly-1-000-objects-on-view-102626",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Virgil Abloh: The Codes review — archive show sews up status as his generation’s leading designer",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/artanddesign/2025/oct/02/virgil-abloh-the-codes-review-grand-palais-paris",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Exhibition Review, Virgil Abloh: The Codes, Grand Palais, Paris, September 30–October 9, 2025",
+          "publisher": "Journal of Asia-Pacific Pop Culture",
+          "url": "https://www.academia.edu/170931406/Exhibition_Review_Virgil_Abloh_The_Codes_Grand_Palais_Paris_September_30_October_9_2025",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Virgil Abloh: The Codes Opens All Doors at the Grand Palais",
+          "publisher": "Fédération de la Haute Couture et de la Mode",
+          "url": "https://www.fhcm.paris/en/news/virgil-abloh-the-codes-opens-all-doors-at-the-grand-palais",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Q&A: Pulitzer Prize winner Robin Givhan chronicles Virgil Abloh’s rise to fashion fame",
+          "publisher": "Associated Press",
+          "url": "https://apnews.com/article/virgil-abloh-book-robin-givhan-5bac765cbde3bb74f7a8b95382c80a16",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Virgil Abloh: The Codes",
+          "publisher": "Grand Palais",
+          "url": "https://www.grandpalais.fr/en/program/virgil-abloh-codes",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "'Virgil Abloh: The Codes' Retrospective Exhibition Officially Opens in New York",
+          "publisher": "Hypebeast",
+          "url": "https://hypebeast.com/2026/12/virgil-abloh-the-codes-retrospective-exhibition-officially-opens-in-new-york-inside-look",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Nike / Virgil Abloh Foundation",
+      "media": {
+        "asset": "assets/virgil-abloh-the-codes-new-york-fallback.svg",
+        "origin_url": "https://about.nike.com/en/newsroom/releases/nike-honors-virgil-abloh-creative-legacy-at-the-codes-exhibit-in-new-york-city",
+        "external_image_url": "https://nmp.about.nike.com/about/prod/c86a437b-097f-4986-b438-a5810ebe9bfb/virgil-abloh-hero.jpg?m=eyJlZGl0cyI6eyJqcGVnIjp7InF1YWxpdHkiOjEwMH0sIndlYnAiOnsicXVhbGl0eSI6MTAwfSwiZXh0cmFjdCI6eyJsZWZ0IjowLCJ0b3AiOjAsIndpZHRoIjoxMjk3LCJoZWlnaHQiOjg2NX0sInJlc2l6ZSI6eyJ3aWR0aCI6Mzg0MH19fQ%3D%3D&s=6c4d30726a11cd5780d476f704f3f573036f43cf39b7bb440d92cb254416cdd2",
+        "alt": "Nike 为纽约《Virgil Abloh: The Codes》发布的媒体照片。",
+        "caption": "Nike 为纽约《Virgil Abloh: The Codes》发布的媒体照片。",
+        "credit": "Nike / Virgil Abloh Foundation",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "nao-yoshioka-shelter-acoustic-tokyo-2026",
+      "title": "Nao Yoshioka 把巡演的最后一首歌重唱了一遍",
+      "level": "major",
+      "english": {
+        "title": "Nao Yoshioka sings her tour’s last song again",
+        "deck": "The song that closed self now starts an acoustic EP. Nao Yoshioka and guitarist Kazuki Isogai release it on December 11 and play Tokyo that evening.",
+        "abstract": "The song that closed self now starts an acoustic EP. Nao Yoshioka and guitarist Kazuki Isogai release it on December 11 and play Tokyo that evening."
+      },
+      "sources": [
+        {
+          "title": "The Orchard Japan — December 11 single announcement and artist comments",
+          "publisher": "The Orchard Japan",
+          "url": "https://prtimes.jp/main/html/rd/p/000002021.000055377.html",
+          "published_date": null,
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Nao Yoshioka on Bandcamp — ‘Shelter (Acoustic)’",
+          "publisher": "Nao Yoshioka",
+          "url": "https://naoyoshioka.bandcamp.com/track/shelter-acoustic",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "OPRCT — Tokyo performance details",
+          "publisher": "OPRCT",
+          "url": "https://www.oprct.com/event-calendar/2026/12/11/naoyoshioka-kazukiisogai",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "SWEET SOUL RECORDS — organizer’s Japanese and English show schedule",
+          "publisher": "SWEET SOUL RECORDS",
+          "url": "https://sweetsoulrecords.com/live/2026/11/30/nao-yoshioka-self-acoustic-live-with-kazuki-isogai/",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "eplus — Tokyo performance booking details",
+          "publisher": "eplus",
+          "url": "https://eplus.jp/sf/detail/4638260001-P0030001",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "FTZ — December duo shows and arrangements",
+          "publisher": "FTZ",
+          "url": "https://www.ftz.jp/en/post/nao-yoshioka-kazuki-isogai-self-acoustic-live",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Real Sound — Tokyo and Sapporo acoustic dates",
+          "publisher": "Real Sound",
+          "url": "https://realsound.jp/2026/11/post-2583475.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nao Yoshioka on Bandcamp — original self album",
+          "publisher": "Nao Yoshioka",
+          "url": "https://naoyoshioka.bandcamp.com/album/self",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Nao Yoshioka — official Flow (Acoustic) discography",
+          "publisher": "Nao Yoshioka",
+          "url": "https://www.naoyoshioka.com/discography/",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Billboard Japan — self release and Japanese world-tour dates",
+          "publisher": "Billboard Japan",
+          "url": "https://www.billboard-japan.com/d_news/detail/161887/2",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "radiko — July interview with Nao Yoshioka",
+          "publisher": "radiko / taste the sky",
+          "url": "https://radiko.jp/podcast/episodes/66b84c2d-2125-495f-92c2-64a730ee64ca?play=auto",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Single cover via The Orchard Japan / SWEET SOUL RECORDS",
+      "media": {
+        "asset": "assets/nao-yoshioka-shelter-acoustic-tokyo-2026-fallback.svg",
+        "origin_url": "https://prtimes.jp/main/html/rd/p/000002021.000055377.html",
+        "external_image_url": "https://prcdn.freetls.fastly.net/release_image/55377/2021/55377-2021-236700d24d2a4d5e27a908288d080dd1-2000x2000.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+        "alt": "Nao Yoshioka 和 Kazuki Isogai 的《Shelter (Acoustic)》官方单曲封面。",
+        "caption": "12 月 11 日发行的《Shelter (Acoustic)》封面。",
+        "credit": "Single cover via The Orchard Japan / SWEET SOUL RECORDS",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "justice-gtavi-adaptive-score-album-2026",
+      "title": "Justice 把《GTA VI》的任务配乐剪成一张唱片",
+      "level": "major",
+      "english": {
+        "title": "Justice edits GTA VI’s mission music into an album",
+        "deck": "One player could finish a mission in a minute. Another might take 25. Justice has turned music written for both into a record you can play straight through.",
+        "abstract": "One player could finish a mission in a minute. Another might take 25. Justice has turned music written for both into a record you can play straight through."
+      },
+      "sources": [
+        {
+          "title": "Justice on Bandcamp — album, track credits and December 11 release",
+          "publisher": "Justice / Because Music",
+          "url": "https://etjusticepourtous.bandcamp.com/album/grand-theft-auto-vi-original-score-by-justice",
+          "published_date": null,
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Justice on Bandcamp — December 11 listening party",
+          "publisher": "Justice / Because Music",
+          "url": "https://etjusticepourtous.bandcamp.com/merch/grand-theft-auto-vi-original-score-by-justice-listening-party",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Rockstar Games — score and radio music",
+          "publisher": "Rockstar Games",
+          "url": "https://www.rockstargames.com/VI/music",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "GQ — interview with Justice",
+          "publisher": "GQ",
+          "url": "https://www.gq.com/story/justice-gta-6-hype",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tsugi — interview with Xavier de Rosnay",
+          "publisher": "Tsugi",
+          "url": "https://www.tsugi.fr/xavier-de-rosnay-justice-le-score-de-gta-vi-est-un-album-de-justice-et-meme-plus-que-ca/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Guitar World — interview with Stu Mackenzie",
+          "publisher": "Guitar World",
+          "url": "https://www.guitarworld.com/artists/music-releases/king-gizzard-flower-in-a-hurricane-gta-6",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Pitchfork — the two instrumental previews",
+          "publisher": "Pitchfork",
+          "url": "https://pitchfork.com/story/justice-drop-two-more-gta-vi-songs/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Radio Nova — the French release broadcast",
+          "publisher": "Radio Nova",
+          "url": "https://www.nova.fr/news/release-party-de-justice-sur-nova-jeudi-soir-a-minuit-28947-09-12-2026?reading_theme=all",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Stereogum — listening notes on ‘Starting From Zero’",
+          "publisher": "Stereogum",
+          "url": "https://stereogum.com/2525424/the-5-best-songs-of-the-week-654/lists/the-5-best-songs-of-the-week",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Billboard — interviews with Justice and Rockstar",
+          "publisher": "Billboard",
+          "url": "https://ca.billboard.com/music/features/gta-6-radio-songs-soundtrack-justice-billboard-cover-1236386805/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Fun Radio — Justice’s Motorbass interview",
+          "publisher": "Fun Radio",
+          "url": "https://www.funradio.fr/actu/musique/on-n-etait-pas-surs-d-etre-forcement-les-bonnes-personnes-comment-justice-a-accepte-le-defi-de-gta-6-7900700002",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Official score cover via Justice / Because Music",
+      "media": {
+        "asset": "assets/justice-gtavi-adaptive-score-album-2026-fallback.svg",
+        "origin_url": "https://etjusticepourtous.bandcamp.com/album/grand-theft-auto-vi-original-score-by-justice",
+        "external_image_url": "https://f4.bcbits.com/img/a2068031160_5.jpg",
+        "alt": "《Grand Theft Auto VI: Original Score by Justice》的官方唱片封面。",
+        "caption": "12 月 11 日发行的 Justice 原创配乐专辑封面。",
+        "credit": "Official score cover via Justice / Because Music",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "hkpm-silk-roads-labels",
+      "title": "香港故宫的丝路展，每件借展品都要说清来处",
+      "level": "signal",
+      "english": {
+        "title": "The Silk Roads exhibition in Hong Kong puts origins on the label",
+        "deck": "The Palace Museum’s exhibition brings together loans from several regions. Start with a provenance, a date and a collection number.",
+        "abstract": "The Palace Museum’s exhibition brings together loans from several regions. Start with a provenance, a date and a collection number."
+      },
+      "sources": [
+        {
+          "title": "GS Charity Foundation Presents: Cultural Exchange and Buddhist Art along the Silk Roads",
+          "publisher": "Hong Kong Palace Museum",
+          "url": "https://www.hkpm.org.hk/en/exhibition/gs-charity-foundation-presents-cultural-exchange-and-buddhist-art-along-the-silk-roads",
+          "published_date": null,
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Paris Museum to Lend Works to Hong Kong amid Tibet Dispute",
+          "publisher": "The Art Journal",
+          "url": "https://www.theartjournal.com/articles/paris-museum-to-lend-works-to-hong-kong-amid-tibet-dispute",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Hong Kong to Display Controversial Tibet Collection Amid Cultural Identity Debate in Paris",
+          "publisher": "Voice of Tibet",
+          "url": "https://voiceoftibet.org/articles/hong-kong-to-display-controversial-tibet-collection-amid-cultural-identity-debate-in-paris",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Hong Kong to exhibit Tibet-disputed Paris museum’s collection",
+          "publisher": "Tibetan Review",
+          "url": "https://www.tibetanreview.net/hong-kong-to-exhibit-tibet-disputed-paris-museums-collection/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Paris museum accused of 'erasing' Tibet under pressure from China",
+          "publisher": "Radio France Internationale",
+          "url": "https://www.modernghana.com/news/1369403/e.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "FAQ sur nos collections",
+          "publisher": "Musée Guimet",
+          "url": "https://www.guimet.fr/fr/faq-sur-nos-collections",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Question 5029: Place of Tibet in Guimet Museum Studies",
+          "publisher": "French National Assembly",
+          "url": "https://questions.assemblee-nationale.fr/q17/17-5029QE.htm",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Four associations take Guimet Museum to court over use of the word Tibet",
+          "publisher": "Le Parisien",
+          "url": "https://www.leparisien.fr/paris-75/paris-quatre-associations-sen-remettent-a-la-justice-pour-que-le-musee-guimet-reutilise-le-mot-tibet-02-07-2025-DW4XGCV4CZAEHLKTLSIZMHFAJI.php",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Has the word Tibet become taboo at the Guimet Museum?",
+          "publisher": "Télérama",
+          "url": "https://www.telerama.fr/arts-expositions/le-mot-tibet-est-il-devenu-tabou-au-musee-guimet-7025040.php",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Paris museums’ explanations and corrections",
+          "publisher": "Le Journal des Arts",
+          "url": "https://www.lejournaldesarts.fr/patrimoine/les-explications-et-rectifications-des-musees-parisiens-concernes-173834",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Special-procedures communication AL CHN 19/2025",
+          "publisher": "Office of the UN High Commissioner for Human Rights",
+          "url": "https://spcommreports.ohchr.org/TMResultsBase/DownLoadPublicCommunicationFile?gId=30239",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Did the Guimet Museum erase Tibet to please Beijing?",
+          "publisher": "Le Point",
+          "url": "https://www.lepoint.fr/societe/le-musee-guimet-a-t-il-efface-le-tibet-pour-complaire-a-pekin-05-08-2025-2595744_23.php",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Guimet Museum accused by four associations of erasing Tibet",
+          "publisher": "Le Figaro",
+          "url": "https://www.lefigaro.fr/culture/le-musee-guimet-a-paris-accuse-par-quatre-associations-de-vouloir-effacer-l-existence-du-tibet-20250702",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Paris museums under fire for changing their wording describing works from Tibet",
+          "publisher": "WUSF / NPR",
+          "url": "https://www.wusf.org/2024-10-02/paris-museums-under-fire-for-changing-their-wording-describing-works-from-tibet",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Cultural Exchange and Buddhist Art along the Silk Roads — object audio guide",
+          "publisher": "Hong Kong Palace Museum",
+          "url": "https://www.hkpm.org.hk/en/visit/audio-guide/g8-buddhist-art",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        }
+      ],
+      "image_credit": "Hong Kong Palace Museum",
+      "media": {
+        "asset": "assets/hkpm-silk-roads-labels-fallback.svg",
+        "origin_url": "https://www.hkpm.org.hk/en/exhibition/gs-charity-foundation-presents-cultural-exchange-and-buddhist-art-along-the-silk-roads",
+        "external_image_url": "https://www.hkpm.org.hk/files/record/exhibition/67/G8_Silk-Roads_KV_Website--1795662617.jpg",
+        "alt": "香港故宫文化博物馆的《云光万里》展览视觉。",
+        "caption": "香港故宫文化博物馆的《云光万里》展览视觉。",
+        "credit": "Hong Kong Palace Museum",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "guggenheim-abu-dhabi-opens",
+      "title": "阿布扎比古根海姆开门，先看三位抽象艺术家怎么摆",
+      "level": "signal",
+      "english": {
+        "title": "Three artists offer a way into Guggenheim Abu Dhabi",
+        "deck": "The museum links artists across places and generations. A room on abstraction offers a place to test that approach.",
+        "abstract": "The museum links artists across places and generations. A room on abstraction offers a place to test that approach."
+      },
+      "sources": [
+        {
+          "title": "Guggenheim Abu Dhabi — design and façade lighting",
+          "publisher": "L’Observatoire International",
+          "url": "https://lobsintl.com/project/guggenheim-abu-dhabi/",
+          "published_date": null,
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Guggenheim Abu Dhabi to open on 11 December 2026",
+          "publisher": "Guggenheim Abu Dhabi",
+          "url": "https://www.guggenheimabudhabi.ae/en/press/opening-date",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Abdullah bin Zayed, Theyab bin Mohamed bin Zayed visit Guggenheim Abu Dhabi",
+          "publisher": "UAE Ministry of Foreign Affairs",
+          "url": "https://www.mofa.gov.ae/en/MediaHub/News/2026/12/10/bin-Zayed-Guggenheim-Abu-Dhabi",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "After 20 years in the making, Guggenheim Abu Dhabi aims to change art history’s canon",
+          "publisher": "The Art Newspaper",
+          "url": "https://www.theartnewspaper.com/2026/12/07/after-20-years-in-the-making-guggenheim-abu-dhabi-aims-to-change-art-historys-canon",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Abre el colosal Guggenheim Abu Dabi: obra póstuma de Gehry, faro del arte en el golfo Pérsico y fin de un modelo",
+          "publisher": "El País",
+          "url": "https://elpais.com/cultura/2026-12-10/abre-el-colosal-guggenheim-abu-dabi-obra-postuma-de-gehry-faro-del-arte-en-el-golfo-persico-y-fin-de-un-modelo.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "‘From the UAE to the world’: How Guggenheim Abu Dhabi will change the story of art",
+          "publisher": "The National",
+          "url": "https://www.thenationalnews.com/arts-culture/art-design/2026/12/10/from-the-uae-to-the-world-how-guggenheim-abu-dhabi-will-change-the-story-of-art/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "At ADFW, Guggenheim CEO says a major museum 'will cost you a lot' ahead of grand opening",
+          "publisher": "Gulf News",
+          "url": "https://gulfnews.com/uae/abu-dhabi/at-adfw-guggenheim-ceo-says-a-major-museum-will-cost-you-a-lot-ahead-of-grand-opening-1.500775265",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Guggenheim Abu Dhabi reveals inaugural art collection",
+          "publisher": "What's On UAE",
+          "url": "https://whatson.ae/2026/12/guggenheim-abu-dhabi-reveals-inaugural-art-collection/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "What artwork will be on show at Frank Gehry's Guggenheim Abu Dhabi?",
+          "publisher": "Wallpaper*",
+          "url": "https://www.wallpaper.com/art/guggenheim-abu-dhabi-art-collection",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Gulf Art War",
+          "publisher": "The New Yorker",
+          "url": "https://www.newyorker.com/magazine/2016/12/19/the-gulf-art-war",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Site Unseen",
+          "publisher": "Architectural Record",
+          "url": "https://www.architecturalrecord.com/articles/5868-site-unseen",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Migrant Workers’ Rights on Saadiyat Island in the United Arab Emirates: 2015 Progress Report",
+          "publisher": "Human Rights Watch",
+          "url": "https://www.hrw.org/report/2015/02/10/migrant-workers-rights-saadiyat-island-united-arab-emirates/2015-progress-report",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "NYU 'will investigate' reports of Abu Dhabi campus worker mistreatment",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/world/2014/may/19/nyu-abu-dhabi-investigate-worker-mistreatment",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Grim Conditions for Construction Workers at NYU Abu Dhabi",
+          "publisher": "Inside Higher Ed",
+          "url": "https://www.insidehighered.com/quicktakes/2014/05/20/grim-conditions-construction-workers-nyu-abu-dhabi",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Artists in Guggenheim Show Urge Museum to Resume Talks on Migrant Rights in Abu Dhabi",
+          "publisher": "Hyperallergic",
+          "url": "https://hyperallergic.com/artists-in-guggenheim-show-urge-museum-to-resume-talks-on-migrant-rights-in-abu-dhabi/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Guggenheim Abu Dhabi opens today with artist commissions, exhibitions and public programming",
+          "publisher": "Guggenheim Abu Dhabi, via PR Newswire",
+          "url": "https://www.prnewswire.com/apac/news-releases/guggenheim-abu-dhabi-opens-today-with-artist-commissions-exhibitions-and-public-programming-302963858.html",
+          "published_date": "2026-12-11",
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Guggenheim Abu Dhabi Reveals New Details of Its Collection and Curatorial Vision",
+          "publisher": "Solomon R. Guggenheim Foundation",
+          "url": "https://www.guggenheim.org/press-release/guggenheim-abu-dhabi-reveals-new-details-of-its-collection-and-curatorial-vision",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        }
+      ],
+      "image_credit": "L’Observatoire International, project portfolio",
+      "media": {
+        "asset": "assets/guggenheim-abu-dhabi-opens-fallback.svg",
+        "origin_url": "https://lobsintl.com/project/guggenheim-abu-dhabi/",
+        "external_image_url": "https://images.ctfassets.net/7mbidstwva6z/7haFu3W3hFJnIa29nZeHJg/34579eea2179a25ba28eb3d231351190/gad_ren_001.jpg?fl=progressive&fm=jpg&h=1972&q=50&w=3524",
+        "alt": "阿布扎比古根海姆建筑设计阶段的外观效果图，前景可见暖色灯光。",
+        "caption": "阿布扎比古根海姆建筑设计阶段的外观效果图，前景可见暖色灯光。",
+        "credit": "L’Observatoire International, project portfolio",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "kang-seung-lee-weeds-of-cultivation-london",
+      "title": "从花园到旧病房，Kang Seung Lee 在英国的首个个展",
+      "level": "signal",
+      "english": {
+        "title": "From gardens to a hospital ward, Kang Seung Lee’s first UK solo show",
+        "deck": "Two London galleries connect embroidery and found objects with photographs, gardens and the memory of an AIDS ward.",
+        "abstract": "Two London galleries connect embroidery and found objects with photographs, gardens and the memory of an AIDS ward."
+      },
+      "sources": [
+        {
+          "title": "Kang Seung Lee: Weeds of Cultivation",
+          "publisher": "South London Gallery",
+          "url": "https://www.southlondongallery.org/exhibitions/kang-seung-lee-weeds-of-cultivation/",
+          "published_date": null,
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Kang Seung Lee’s first UK show brings Derek Jarman’s garden and London’s AIDS history to Peckham",
+          "publisher": "Flicker Magazine",
+          "url": "https://www.flickermagazine.art/post/kang-seung-lee-weeds-of-cultivation-south-london-gallery",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Foraged from Derek Jarman’s garden and Hampstead Heath: Kang Seung Lee’s free show at the South London Gallery",
+          "publisher": "London x London",
+          "url": "https://www.londonxlondon.com/kang-seung-lee-south-london-gallery/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Kang Seung Lee Interview",
+          "publisher": "Foundwork Dialogues",
+          "url": "https://foundwork.art/dialogues/kang-seung-lee",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Kang Seung Lee — Biennale Arte 2024",
+          "publisher": "La Biennale di Venezia",
+          "url": "https://www.labiennale.org/en/art/2024/nucleo-contemporaneo/kang-seung-lee",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Video Room: Kang Seung Lee",
+          "publisher": "Museu de Arte de São Paulo Assis Chateaubriand",
+          "url": "https://www.masp.org.br/en/exhibitions/video-room-kang-seung-lee",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Former ward sister Jane Bruton on The Ward by Gideon Mendel",
+          "publisher": "Wellcome Collection",
+          "url": "https://wellcomecollection.org/guides/exhibitions/tenderness-and-rage/bsl/3",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Ward",
+          "publisher": "Photo London",
+          "url": "https://photolondon.org/book-club/the-ward/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Photographing love and loss in the UK’s first AIDS ward",
+          "publisher": "i-D",
+          "url": "https://i-d.co/article/the-ward-revisited-gideon-mendel-photography/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Gideon Mendel’s Love-Filled Portraits From the UK’s First Aids Ward",
+          "publisher": "AnOther Magazine",
+          "url": "https://origin.anothermag.com/art-photography/14617/gideon-mendel-the-ward-aids-hiv-middlesex-hospital-london",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Kang Seung Lee in Made in L.A. 2023",
+          "publisher": "Hammer Museum",
+          "url": "https://hammer.ucla.edu/made-la-2023-acts-living/kang-seung-lee",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Kang Seung Lee: Body of Memory",
+          "publisher": "Alexander Gray Associates",
+          "url": "https://www.alexandergray.com/exhibitions/841-kang-seung-lee-body-of-memory/",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        }
+      ],
+      "image_credit": "Kang Seung Lee. Photo Mark Blower via South London Gallery.",
+      "media": {
+        "asset": "assets/kang-seung-lee-weeds-of-cultivation-london-fallback.svg",
+        "origin_url": "https://www.southlondongallery.org/exhibitions/kang-seung-lee-weeds-of-cultivation/",
+        "external_image_url": "https://www.southlondongallery.org/wp-content/uploads/2026/12/8_KSL%40SLG-1-1440x960.jpg",
+        "alt": "Kang Seung Lee《Untitled (Constellation)》在 2024 年威尼斯双年展的布置。",
+        "caption": "Kang Seung Lee《Untitled (Constellation)》在 2024 年威尼斯双年展的布置。",
+        "credit": "Kang Seung Lee. Photo Mark Blower via South London Gallery.",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "tony-lewis-shorthand-drawing-chicago",
+      "title": "Tony Lewis 把速记写成了慢工",
+      "level": "signal",
+      "english": {
+        "title": "Tony Lewis makes slow work out of shorthand",
+        "deck": "A Chicago exhibition follows what happens when a rapid recording system is drawn, rubbed and revised with graphite.",
+        "abstract": "A Chicago exhibition follows what happens when a rapid recording system is drawn, rubbed and revised with graphite."
+      },
+      "sources": [
+        {
+          "title": "Tony Lewis: The Long and Short of It",
+          "publisher": "The Renaissance Society",
+          "url": "https://renaissancesociety.org/exhibitions/565/the-long-and-short-of-it/",
+          "published_date": null,
+          "event_date": "2026-12-12",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "For Tony Lewis, All the Drawing Is Lowercase",
+          "publisher": "Newcity Art",
+          "url": "https://art.newcity.com/2026/12/04/for-tony-lewis-all-the-drawing-is-lowercase/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tony Lewis",
+          "publisher": "Whitney Museum of American Art",
+          "url": "https://whitney.org/exhibitions/2014-biennial/Tony-Lewis",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Site-Specific Drawings in New Museum Show Stretch Language",
+          "publisher": "Bowdoin College",
+          "url": "https://www.bowdoin.edu/news/2018/04/site-specific-drawings-in-new-museum-show-stretch-language.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tony Lewis interview: 'The dangers as far as I can see'",
+          "publisher": "Studio International",
+          "url": "https://www.studiointernational.com/tony-lewis-interview-the-dangers-as-far-as-i-can-see-massimo-de-carlo-milan/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Studio Visit: Artist Tony Lewis on the Comforting Sounds of Chicago Traffic and the Postcards He's Been Mailing to Friends",
+          "publisher": "Artnet News",
+          "url": "https://news.artnet.com/art-world/studio-visit-tony-lewis-1910147",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tony Lewis",
+          "publisher": "Meer",
+          "url": "https://www.meer.com/en/41080-tony-lewis",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "WORKS BY: Tony Lewis with Bethany Collins, Devin T. Mays & Ellen Rothenberg",
+          "publisher": "Neubauer Collegium for Culture and Society, University of Chicago",
+          "url": "https://neubauercollegium.uchicago.edu/uploads/common/Exhibitions/works-by-tony-lewis-with-bethany-collins-devin-t-mays-ellen-rothenberg/WORKS-BY-PR.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tony Lewis: free movement power nomenclature pressure weight",
+          "publisher": "Rose Bouthillier",
+          "url": "https://www.rosebouthillier.com/tony-lewis-publication",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tony Lewis",
+          "publisher": "Olney Gleason",
+          "url": "https://www.olneygleason.com/artists/563-tony-lewis/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tony Lewis: Plunder",
+          "publisher": "Rose Art Museum, Brandeis University",
+          "url": "https://www.brandeis.edu/rose/exhibitions/2017/plunder.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Long Dream: Label Writing Project",
+          "publisher": "Museum of Contemporary Art Chicago",
+          "url": "https://mcachicago.org/the-long-dream-label-writing-project/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "RETROaction (part two), exhibition checklist: Tony Lewis, Untitled 6",
+          "publisher": "Hauser & Wirth",
+          "url": "https://assets.ctfassets.net/y3wgx2ncas6t/7cX8fJul1Q8r9SL4kq9y1G/f0db52d4721aeb75f2664e90cb06b471/2024-02_HWLADT_RETROaction_Checklist_03.pdf",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Tony Lewis / The Renaissance Society",
+      "media": {
+        "asset": "assets/tony-lewis-shorthand-drawing-chicago-fallback.svg",
+        "origin_url": "https://renaissancesociety.org/exhibitions/565/the-long-and-short-of-it/",
+        "external_image_url": "https://renaissancesociety.org/media/files/tonylewis_plunder_20171015_2265-copy.jpg",
+        "alt": "Tony Lewis 2017 年绘画《Plunder》局部，芝加哥展览所用的作品图。",
+        "caption": "Tony Lewis 2017 年绘画《Plunder》局部，芝加哥展览所用的作品图。",
+        "credit": "Tony Lewis / The Renaissance Society",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "met-costume-institute-extraordinary-2027",
+      "title": "Met 明年办日常衣物展，从牛仔裤和风衣看起",
+      "level": "signal",
+      "english": {
+        "title": "The Met starts its next everyday-fashion show with jeans and trench coats",
+        "deck": "The Costume Institute is gathering familiar clothes and materials. Their earlier uses are part of what the museum wants visitors to see.",
+        "abstract": "The Costume Institute is gathering familiar clothes and materials. Their earlier uses are part of what the museum wants visitors to see."
+      },
+      "sources": [
+        {
+          "title": "Apron, 1799–1821 — collection object C.I.39.13.122",
+          "publisher": "The Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/art/collection/search/122057",
+          "published_date": null,
+          "event_date": "2026-12-10",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "The Met Announces The Costume Institute’s Spring 2027 Exhibition, extraORDINARY: Fashion and the Poetics of the Everyday",
+          "publisher": "The Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/press-releases/extraordinary",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "extraORDINARY: Fashion and the Poetics of the Everyday",
+          "publisher": "The Metropolitan Museum of Art",
+          "url": "https://www.metmuseum.org/exhibitions/extraordinary-fashion-and-the-poetics-of-the-everyday",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Met Gala taps Margot Robbie, Magic Johnson, Jacob Elordi, Audra McDonald",
+          "publisher": "The Associated Press",
+          "url": "https://apnews.com/article/met-gala-hosts-margot-robbie-magic-johnson-6c66251b3a05fabc58910eab6c5c6bbe",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The 2027 Met Gala Co-Chairs—and the Dress Code—Have Been Announced",
+          "publisher": "Vogue",
+          "url": "https://www.vogue.com/article/2027-met-gala-co-chairs-announcement",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Margot Robbie and Jacob Elordi Among 2027 Met Gala Co-Chairs",
+          "publisher": "The Business of Fashion",
+          "url": "https://businessoffashion-businessoffashion-prod.web.arc-cdn.net/news/media/margot-robbie-jacob-elordi-met-gala-co-chairs/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Jacob Elordi, Margot Robbie to Co-Chair 2027 Met Gala",
+          "publisher": "Variety",
+          "url": "https://au.variety.com/2026/more/global/met-gala-2027-co-chairs-jacob-elordi-margot-robbie-43532/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The 2027 Met Gala Theme Is All About Everyday Fashion—Everything to Know",
+          "publisher": "W Magazine",
+          "url": "https://www.wmagazine.com/fashion/met-gala-2027-extraordinary-theme-date-hosts-dress-code",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Met Gala 2027: Jacob Elordi, Margot Robbie & More Named Co-Chairs",
+          "publisher": "E! News",
+          "url": "https://www.eonline.com/news/1438745/met-gala-2027-jacob-elordi-margot-robbie-more-named-co-chairs",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "2027 Met Gala co-chairs announced: What to know about the event",
+          "publisher": "ABC News",
+          "url": "https://abcnews.com/culture/story/met-gala-2027-what-to-know/?id=138815993",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Margot Robbie And Jacob Elordi Are Co-Chairing The 2027 Met Gala",
+          "publisher": "ELLE Australia",
+          "url": "https://www.elle.com.au/fashion/met-gala-2027-co-chairs-dress-code-details/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Jacob Elordi, Margot Robbie, Magic Johnson y Audra McDonald son elegidos los coanfitriones de la gala del Met 2027",
+          "publisher": "EL PAÍS",
+          "url": "https://elpais.com/gente/2026-12-10/jacob-elordi-margot-robbie-magic-johnson-y-audra-mcdonald-son-elegidos-los-coanfitriones-de-la-gala-del-met-2027.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Met Gala 2027: qué significa el dress code 'Simplemente extraordinario', quiénes son los anfitriones y cuándo es",
+          "publisher": "LOS40",
+          "url": "https://los40.com/2026/12/10/met-gala-2027-que-significa-el-dress-code-simplemente-extraordinario-quienes-son-los-anfitriones-y-cuando-es/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "The Metropolitan Museum of Art, Gift of Mr. Lee Simonson, 1939. Public domain (CC0).",
+      "media": {
+        "asset": "assets/met-costume-institute-apron-cc0.jpg",
+        "origin_url": "https://www.metmuseum.org/art/collection/search/122057",
+        "external_image_url": "https://images.metmuseum.org/CRDImages/ci/web-large/CI39.13.122.jpg",
+        "alt": "背景藏品，大都会艺术博物馆时装学院藏 1799 至 1821 年欧洲棉围裙。",
+        "caption": "背景藏品，大都会艺术博物馆时装学院藏 1799 至 1821 年欧洲棉围裙。",
+        "credit": "The Metropolitan Museum of Art, Gift of Mr. Lee Simonson, 1939. Public domain (CC0).",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "zeitz-mocaa-afmac-turning-towards-the-sun",
+      "title": "五场工作坊之后，开普敦把影像带进展厅",
+      "level": "signal",
+      "english": {
+        "title": "Cape Town brings films from a five-city project into the gallery",
+        "deck": "Two screens, amphitheatre seating and VR shape how visitors watch. The organisers also plan an online archive for artists.",
+        "abstract": "Two screens, amphitheatre seating and VR shape how visitors watch. The organisers also plan an online archive for artists."
+      },
+      "sources": [
+        {
+          "title": "Turning Towards the Sun",
+          "publisher": "Zeitz MOCAA",
+          "url": "https://zeitzmocaa.museum/exhibition/turning-towards-the-sun/",
+          "published_date": null,
+          "event_date": "2026-12-12",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "About AFMAC",
+          "publisher": "African Film and Media Arts Collective (AFMAC)",
+          "url": "https://afmac.institute/about/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Turning Towards the Sun: Artwork Descriptions",
+          "publisher": "Zeitz MOCAA media toolkit",
+          "url": "https://drive.google.com/file/d/1TpoqElpZhNrZvy1gymtx-LusexXY2tDt/view?usp=drivesdk",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Meet Jim: Biography",
+          "publisher": "Jim Chuchu",
+          "url": "https://www.jimchuchu.com/about/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Nest Collective (2012–2021)",
+          "publisher": "The Nest Collective",
+          "url": "https://www.jimchuchu.com/thenestcollective",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "About The Otolith Group",
+          "publisher": "The Otolith Group",
+          "url": "https://otolithgroup.org/about/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mati Diop: 'I wanted to question the meaning of the word restitution'",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/en/culture/article/2024/03/14/mati-diop-i-wanted-to-question-the-meaning-of-the-word-restitution_6619887_30.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mati Diop on Dahomey and Decolonial Documentary",
+          "publisher": "POV Magazine",
+          "url": "https://povmagazine.com/mati-diop-on-dahomey-and-decolonial-documentary/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Robin Coste Lewis: Archive of Desire",
+          "publisher": "Milkweed Editions",
+          "url": "https://milkweed.org/between-the-covers/robin-coste-lewis-archive-of-desire",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Otolith Group",
+          "publisher": "Irish Museum of Modern Art",
+          "url": "https://imma.ie/artists/the-otolith-group/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Otolith Group in Conversation with Gil Leung",
+          "publisher": "LUX",
+          "url": "https://lux.org.uk/form-abstraction-take-now-otolith-group-conversation-gil-leung-part-1-3/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Q&A: Kenyan director Wanuri Kahiu on her once-banned film Rafiki",
+          "publisher": "Los Angeles Times",
+          "url": "https://www.latimes.com/entertainment/movies/la-et-mn-rafiki-wanuri-kahiu-afi-fest-20181110-story.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Contemporary African Arts Report: Wanuri Kahiu interview",
+          "publisher": "British Council",
+          "url": "https://www.britishcouncil.org/sites/default/files/contemporary_african_arts_report_2019-compressed_1.pdf#page=92",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "‘I felt this film was my duty’: director Mati Diop on Dahomey",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/film/2024/oct/19/mati-diop-dahomey-atlantics-beyonce",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mati Diop and the Cinema of Impossible Returns",
+          "publisher": "The New Yorker",
+          "url": "https://www.newyorker.com/magazine/2024/11/04/mati-diop-profile-filmmaker-dahomey",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Turning Towards the Sun at Zeitz MOCAA",
+          "publisher": "BMW Group",
+          "url": "https://newsroom.bmwgroup.com/global/afmac-turning-towards-the-sun-at-zeitz-mocaa/",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        }
+      ],
+      "image_credit": "Zeitz Museum of Contemporary Art Africa",
+      "media": {
+        "asset": "assets/zeitz-mocaa-afmac-turning-towards-the-sun-fallback.svg",
+        "origin_url": "https://zeitzmocaa.museum/exhibition/turning-towards-the-sun/",
+        "external_image_url": "https://zeitzmocaa.museum/wp-content/uploads/2026/10/PACIFIC_ZEITZMOCAA_WEB-BANNER_1500X560_111326_1-scaled.jpg",
+        "alt": "Zeitz MOCAA 展览主视觉，黄色标题沿着酒红底色上的网格排列。",
+        "caption": "Zeitz MOCAA 展览主视觉，黄色标题沿着酒红底色上的网格排列。",
+        "credit": "Zeitz Museum of Contemporary Art Africa",
+        "kind": "source_image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    }
+  ]
+}

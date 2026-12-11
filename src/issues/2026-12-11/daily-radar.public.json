@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "coverage": {
+    "verified_at": "2026-12-11T15:24:08.767+08:00",
+    "regional_lanes_checked": [
+      "mainland_china_plus_hong_kong_or_taiwan",
+      "japan_or_korea",
+      "continental_europe_or_united_kingdom",
+      "united_states_or_canada",
+      "rotating_global_lane"
+    ],
+    "full_registry_daily_quick_scan": true,
+    "registry_subject_count": 99,
+    "registry_digest": "a87ba7eee008efdc8576da78c46d1cb663663d43cf7c4164c544cdae1311fc53",
+    "focus_cohort_id": "luxury_runway",
+    "focus_subjects_checked": [
+      "Balenciaga",
+      "Bode",
+      "Cartier",
+      "Casablanca",
+      "Chanel",
+      "Chrome Hearts",
+      "Givenchy",
+      "Goyard",
+      "Kenzo",
+      "Loro Piana",
+      "Marni",
+      "Bottega Veneta",
+      "Prada",
+      "Tiffany & Co.",
+      "Loewe",
+      "Miu Miu",
+      "Rick Owens",
+      "SKIMS",
+      "HOMME PLISSÉ ISSEY MIYAKE",
+      "Entire Studios"
+    ],
+    "standing_beats_checked": [
+      "stussy-release-radar",
+      "luxury-runway-calendar",
+      "exhibition-and-cultural-programme-radar",
+      "small-breakout-object-radar"
+    ],
+    "deduplication_lookback_days": 2
+  },
+  "items": [
+    {
+      "id": "today-shueisha-fashion-magazines-gender-exhibition",
+      "category": "fashion",
+      "included_story_id": "shueisha-fashion-magazines-gender-exhibition"
+    },
+    {
+      "id": "today-virgil-abloh-the-codes-new-york",
+      "category": "fashion",
+      "included_story_id": "virgil-abloh-the-codes-new-york"
+    },
+    {
+      "id": "today-nao-yoshioka-shelter-acoustic-tokyo-2026",
+      "category": "music",
+      "included_story_id": "nao-yoshioka-shelter-acoustic-tokyo-2026"
+    },
+    {
+      "id": "today-justice-gtavi-adaptive-score-album-2026",
+      "category": "music",
+      "included_story_id": "justice-gtavi-adaptive-score-album-2026"
+    },
+    {
+      "id": "today-hkpm-silk-roads-labels",
+      "category": "city",
+      "included_story_id": "hkpm-silk-roads-labels"
+    },
+    {
+      "id": "today-guggenheim-abu-dhabi-opens",
+      "category": "city",
+      "included_story_id": "guggenheim-abu-dhabi-opens"
+    },
+    {
+      "id": "today-kang-seung-lee-weeds-of-cultivation-london",
+      "category": "city",
+      "included_story_id": "kang-seung-lee-weeds-of-cultivation-london"
+    },
+    {
+      "id": "today-tony-lewis-shorthand-drawing-chicago",
+      "category": "objects",
+      "included_story_id": "tony-lewis-shorthand-drawing-chicago"
+    },
+    {
+      "id": "arca-xxxxx-black-vinyl-2026-12-11",
+      "category": "music",
+      "title": "Arca 的《XXXXX》黑胶进入发货窗口",
+      "deck": "艺人的官方 Bandcamp 将标准黑胶标为 12 月 11 日前后发货。专辑原版于 7 月 31 日发行，共收录 16 首。",
+      "publisher": "Arca / XL Recordings",
+      "official_url": "https://arca1000000.bandcamp.com/album/xxxxx",
+      "published_date": "2026-07-31",
+      "event_date": "2026-12-11",
+      "media": {
+        "url": "https://f4.bcbits.com/img/a1120373068_5.jpg",
+        "alt": "Arca 的《XXXXX》官方专辑封面。",
+        "credit": "Album cover via Arca / XL Recordings",
+        "kind": "image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "zenrin-47palette-map-blanket-2026-12-11",
+      "category": "objects",
+      "title": "日本 47 个都道府县被画进一条毛毯",
+      "deck": "做地图的 Zenrin 按各地的特产或地方特色为轮廓上色，保留了地名。这条约一米宽的 47palette 毛毯随 12 月 11 日开卖的新年套装推出。",
+      "publisher": "Zenrin / Map Design GALLERY",
+      "official_url": "https://www.mapdesigngallery.com/blogs/pickup/luckybag2027",
+      "published_date": null,
+      "event_date": "2026-12-11",
+      "media": {
+        "url": "https://cdn.shopify.com/s/files/1/0550/3893/5201/files/luckybag2027_blanket1.jpg?v=1796092696&width=2048",
+        "alt": "Zenrin 47palette 毛毯的官方照片，毯面排列着日本都道府县的彩色轮廓。",
+        "credit": "Zenrin / Map Design GALLERY",
+        "kind": "image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "shikohinten-yokohama-frosted-glass-2026-12-11",
+      "category": "objects",
+      "title": "横滨旧银行里，一只玻璃杯上的霜花",
+      "deck": "横滨嗜好品店 12 月 11 日开场。静冈制作者結霜月華用复原的大正玻璃技法做出不重复的纹样，周五日本时间 17:00 起对公众开放。",
+      "publisher": "Blue Marble / Diamond Head",
+      "official_url": "https://prtimes.jp/main/html/rd/p/000000038.000093045.html",
+      "published_date": "2026-11-19",
+      "event_date": "2026-12-11",
+      "media": {
+        "url": "https://prcdn.freetls.fastly.net/release_image/93045/38/93045-38-a65c6af40bbbb7a8940796159eb686ee-896x896.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C75&width=1950",
+        "alt": "横滨嗜好品店主办方发布的結霜月華纹样玻璃作品。",
+        "credit": "結霜月華 glasswork via Blue Marble / Diamond Head",
+        "kind": "image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "kapital-taisyo-denim-dudeism-lookbook-2027",
+      "category": "fashion",
+      "title": "KAPITAL 放出大正主题春夏图册",
+      "deck": "12 月 11 日官网公开《TAISYO 大正 DENIM DUDEISM》，分初春和初夏，男装和女装各自成册。",
+      "publisher": "KAPITAL",
+      "official_url": "https://www.kapital.jp/info/detail/3344",
+      "published_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "media": {
+        "url": "https://www.kapital.jp/cache/thumb/640w/29/29169.jpg",
+        "alt": "KAPITAL《TAISYO 大正 DENIM DUDEISM》官网图册的发布图片。",
+        "credit": "KAPITAL",
+        "kind": "image",
+        "origin_authority": "first_party_official",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    }
+  ]
+}
