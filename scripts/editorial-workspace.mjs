@@ -7,6 +7,7 @@ import {
 } from './lib/editorial-workspace.mjs';
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
+  owner: { type: 'string' },
   workspace: { type: 'string' }, date: { type: 'string' }, input: { type: 'string' }, output: { type: 'string' },
 } });
 const action = positionals[0] ?? 'status';
@@ -21,7 +22,7 @@ try {
     if (!values.input) throw new Error('PRIVATE_OPERATION_INPUT_REQUIRED');
     const source = await externalWorkspacePath(repoRoot, values.input);
     const input = JSON.parse(await readFile(source, 'utf8'));
-    current = await mutateEditorialWorkspace({ repoRoot, workspace: values.workspace, input, action });
+    current = await mutateEditorialWorkspace({ repoRoot, workspace: values.workspace, input, action, owner: values.owner });
   } else if (action === 'export') {
     if (!values.output) throw new Error('PRIVATE_EXPORT_OUTPUT_REQUIRED');
     console.log(JSON.stringify({ status: 'PRIVATE_LEDGER_EXPORTED', ...await exportEditorialResearch({ repoRoot, workspace: values.workspace, output: values.output }) }, null, 2));

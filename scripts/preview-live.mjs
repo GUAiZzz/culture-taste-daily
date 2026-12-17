@@ -1,5 +1,6 @@
 import { parseArgs } from 'node:util';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
+import { saveReleaseReceipt } from './lib/preview-handoff.mjs';
 import { createHash } from 'node:crypto';
 import { REPOSITORY, SHA, DIGEST } from './lib/preview-policy.mjs';
 import { digestMap } from './lib/files.mjs';
@@ -36,6 +37,9 @@ const receipt = { state: 'PREVIEW_DEPLOYED', production_eligible: false, source_
   verified_at: new Date().toISOString(), routes: targets, origin,
   transport_fallbacks: transport.events };
 await mkdir('.stage4/operations', { recursive: true });
-await writeFile('.stage4/operations/live.json', JSON.stringify(receipt, null, 2)+'\n');
+await saveReleaseReceipt('.stage4/operations/live.json',receipt);
+if (values.date && stamp.latest_issue_status === 'formal' && stamp.latest_formal_issue === date) {
+  await saveReleaseReceipt('.stage4/operations/last-formal.json', receipt);
+}
 console.log(JSON.stringify(receipt, null, 2));
 } finally { await transport.close(); }

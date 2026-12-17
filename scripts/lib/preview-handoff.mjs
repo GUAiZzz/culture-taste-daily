@@ -1,4 +1,4 @@
-import { readFile, writeFile, rename, open, unlink } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rename, open, unlink } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { sha256 } from './files.mjs';
@@ -68,7 +68,34 @@ export function displayReleaseReceipt(receipt) {
   return display;
 }
 
+export function releaseDestination(file, receipt) {
+  return receipt.execution_authorized || receipt.merge_requested_at ? file : file.replace(/\.json$/, '.preflight.json');
+}
+
+export async function recordVerifiedRelease(file, receipt, live, run) {
+  if (live.state !== 'PREVIEW_DEPLOYED' || live.source_commit !== receipt.merge_commit || live.date !== receipt.date
+      || (!receipt.historical_supplement && (live.latest_issue_status !== 'formal' || live.latest_formal_issue !== receipt.date
+        || live.latest_issue !== receipt.date || live.routes?.length !== receipt.validated_runtime.formal_story_count + 3))) {
+    throw new Error('LIVE_RELEASE_IDENTITY_MISMATCH');
+  }
+  const { source_commit: live_source_commit, artifact_digest: live_artifact_digest, ...facts } = live;
+  Object.assign(receipt, facts, { deploy_run: run, live_source_commit, live_artifact_digest });
+  delete receipt.reason;
+  await saveReleaseReceipt(file, receipt);
+}
+
 export async function saveReleaseReceipt(file, receipt) {
+  if (receipt.kind === 'preview_release_receipt') {
+    const previous = await readFile(file, 'utf8').then(JSON.parse).catch(e => { if (e.code !== 'ENOENT') throw e; });
+    if (previous?.execution_authorized && (!receipt.execution_authorized || previous.source_commit !== receipt.source_commit
+        || previous.merge_requested_at !== receipt.merge_requested_at)) throw new Error('EXECUTION_RECEIPT_EXISTS');
+    const history = file + '.history';
+    await mkdir(history, { recursive: true, mode: 0o700 });
+    const data = JSON.stringify(receipt, null, 2) + '\n';
+    await writeFile(path.join(history, sha256(data) + '.json'), data, { flag: 'wx', mode: 0o600, flush: true })
+      .catch(e => { if (e.code !== 'EEXIST') throw e; });
+    if (previous?.state === 'PREVIEW_DEPLOYED' && receipt.state !== 'PREVIEW_DEPLOYED') return;
+  }
   const temporary = path.join(path.dirname(file), `.receipt-${randomUUID()}.tmp`);
   try {
     await writeFile(temporary, JSON.stringify(receipt, null, 2) + '\n', { flag: 'wx', mode: 0o600, flush: true });

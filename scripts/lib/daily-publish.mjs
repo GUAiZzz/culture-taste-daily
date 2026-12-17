@@ -1,0 +1,202 @@
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import { setTimeout as wait } from 'node:timers/promises';
+import { git, gh, assertRepository } from './github-scope.mjs';
+import { readJson, sha256, sha256File } from './files.mjs';
+import { exportEditorialResearch, workspaceTimestamp } from './editorial-workspace.mjs';
+import { saveReleaseReceipt as persist } from './preview-handoff.mjs';
+import { observe, eligibleDelivery } from './daily-recovery.mjs';
+import { optional } from './daily-session.mjs';
+import { REPOSITORY, RESEARCH_CHECKS, PREVIEW_BASE, shanghaiDate, policyDigest } from './preview-policy.mjs';
+
+export const branchFor = date => 'automation/culture-taste-' + date;
+const repo = ['--repo', REPOSITORY];
+const operations = '.stage4/operations/';
+export const script = (name, ...args) => execFileSync(process.execPath, ['scripts/' + name + '.mjs',...args],
+  { encoding: 'utf8', stdio: 'inherit', timeout: 2000000 });
+const npm = (...args) => execFileSync('npm', args, { stdio: 'inherit', timeout: 1800000 });
+function requireToday(date) {
+  if (date !== shanghaiDate() || workspaceTimestamp().slice(11,16) >= '18:00') throw new Error('PUBLICATION_WINDOW_CLOSED');
+}
+async function get(args) {
+  const check = await observe(() => JSON.parse(gh(args)));
+  if (check.status !== 'OK') throw new Error(check.code);
+  return check.value;
+}
+
+export async function prepareBranch(date, online) {
+  const branch = branchFor(date);
+  const current = assertRepository();
+  if (current.dirty) {
+    if (current.branch !== branch) throw new Error('PROTECT_DIRTY_WORKTREE');
+    return;
+  }
+  const fetched = await observe(() => git(['fetch','origin',PREVIEW_BASE]));
+  if (fetched.status !== 'OK' || git(['rev-parse','origin/' + PREVIEW_BASE]) !== online.base_commit) throw new Error('BASE_SYNC_FAILED');
+  if (current.branch !== branch) {
+    const exists = git(['branch','--list',branch]);
+    if (exists) git(['switch',branch]);
+    else {
+      const remote = git(['ls-remote','--heads','origin','refs/heads/' + branch]).split(/\s/)[0];
+      const pr = online.prs.find(row => row.state === 'OPEN');
+      if (pr && pr.headRefOid !== remote) throw new Error('DATED_REMOTE_DRIFT');
+      if (remote) git(['fetch','origin',branch]);
+      git(['switch','--no-track','-c',branch,remote || online.base_commit]);
+    }
+  }
+  const fork = git(['merge-base',online.base_commit,'HEAD']);
+  if (fork !== online.base_commit) {
+    if (fork === git(['rev-parse','HEAD'])) git(['merge','--ff-only',online.base_commit]);
+    else throw new Error('BASE_CHANGED_REVALIDATE');
+  }
+}
+
+export function validateReview(review, manifest, digest, tone) {
+  if (review.workspace_digest !== digest || review.target_date !== manifest.publication_date
+    || review.harrytone_commit !== tone || manifest.harrytone?.commit !== tone
+    || !RESEARCH_CHECKS.every(key => typeof review.checks?.[key] === 'string' && review.checks[key].trim()))
+    throw new Error('EDITORIAL_REVIEW_REQUIRED');
+  for (const story of manifest.stories) {
+    const item = review.media.find(row => row.story_id === story.id);
+    if (!item || item.origin_url !== story.media.origin_url || item.external_image_url !== story.media.external_image_url
+      || item.credit !== story.media.credit || !story.sources.some(source => source.url === item.origin_url))
+      throw new Error('MEDIA_BINDING_FAILED');
+  }
+}
+
+export function attestHealth(report, review) {
+  if (report.scope !== 'daily' || report.issue_dates.length !== 1 || report.issue_dates[0] !== review.target_date
+    || report.failures.length || !report.checks.length) throw new Error('HEALTH_BLOCKED');
+  const source_pages = [], media = [];
+  for (const { url, expect, status } of report.checks) {
+    if (expect === 'page') {
+      const browser_verified_at = review.browser_checks?.find(row => row.url === url && row.observation?.trim())?.verified_at;
+      if (status !== 'PASS' && (status !== 'REVIEW_REQUIRED' || !browser_verified_at?.startsWith(review.target_date)
+          || !/\+08:00$/.test(browser_verified_at) || !(Date.parse(browser_verified_at) <= Date.now()))) throw new Error('SOURCE_REVIEW_REQUIRED');
+      source_pages.push({ url, status, ...(browser_verified_at && { browser_verified_at }) });
+    } else {
+      const item = review.media.find(row => row.external_image_url === url);
+      if (status !== 'PASS' || !item?.fallback_verified || !item.health_verified || !item.visual_description
+        || !item.provenance_verified_at?.startsWith(review.target_date) || !item.origin_url) throw new Error('MEDIA_REVIEW_REQUIRED');
+      media.push({ url, status, provenance_verified_at: item.provenance_verified_at, production_rights: item.production_rights,
+        linked_origin: true, fallback_verified: item.fallback_verified });
+    }
+  }
+  return { source_pages, media };
+}
+
+export async function verifyDelivery(date, online, execute) {
+  const receipt = operations + date + '.json';
+  const merged = online.prs.find(pr => pr.state === 'MERGED');
+  const sha = merged.mergeCommit.oid;
+  const existing = await optional(receipt);
+  if (!existing && online.live?.source_commit === sha) {
+    script('preview-live','--sha',sha,'--date',date);
+  } else script('preview-resume','--date',date,...(execute ? ['--execute'] : []));
+  const live = await optional(operations + 'live.json');
+  const count = JSON.parse(git(['show',merged.headRefOid + ':src/issues/' + date + '/issue-manifest.public.json'])).stories.length;
+  const dated = await optional(receipt);
+  if ((!existing || dated?.state === 'PREVIEW_DEPLOYED' && dated.live_source_commit === sha)
+    && eligibleDelivery(live, date, sha, count) && Date.parse(live.verified_at) >= Date.parse(online.checked_at)) {
+    return { state: 'DELIVERED', date, sha, artifact: live.artifact_digest, routes: live.routes.length };
+  }
+  return { state: 'AWAITING_DEPLOYMENT', date, sha };
+}
+
+export async function publish({ date, workspace, online, progress, mark }) {
+  const branch = branchFor(date), base = online.base_commit;
+  const dir = 'src/issues/' + date, cover = 'src/site/assets/covers/' + date + '.svg';
+  const reviewFile = path.join(workspace, 'daily-review.json');
+  const review = await readJson(reviewFile);
+  const manifest = await readJson(dir + '/issue-manifest.public.json');
+  const tone = (await readJson('dependencies/harrytone.json')).commit;
+  validateReview(review, manifest, progress.workspace_digest, tone);
+  if (assertRepository().branch !== branch || git(['merge-base',base,'HEAD']) !== base) throw new Error('STALE_BRANCH');
+  if (git(['ls-tree',base,'--',dir])) throw new Error('EXISTING_ISSUE');
+  const permitted = file => file === cover || file.startsWith(dir + '/') &&
+    /^(?:(?:content\.md|issue\.css|(?:issue-manifest\.public|daily-radar\.public|reading-locale\.public|art-direction)\.json)|assets\/[a-z0-9-]+-fallback\.svg)$/.test(file.slice(dir.length+1));
+  const changes = () => [...git(['diff','--name-only',base]).split('\n'),
+    ...git(['ls-files','--others','--exclude-standard']).split('\n')].filter(Boolean);
+  if (!changes().length || changes().some(file => !permitted(file)) || git(['diff','--cached','--name-only'])) throw new Error('PROTECT_WORKTREE');
+  const candidate = async () => sha256(JSON.stringify(await Promise.all(changes().sort().map(async file => [file,await sha256File(file)]))));
+  const before = await candidate();
+  const target = path.join(workspace, 'release-' + before.slice(0,16));
+  await mkdir(target, {recursive:true, mode:0o700});
+  const research = await exportEditorialResearch({ repoRoot: process.cwd(), workspace, output: path.join(target,'research.json') });
+  if (research.revision !== progress.revision) throw new Error('WORKSPACE_EXPORT_STALE');
+  await mark('VERIFYING');
+  script('editorial-check','--date',date,'--private-evidence',research.path);
+  npm('ci'); npm('audit','--audit-level=high');
+  npm('run','verify');
+  await mark('CHECKING_LINKS');
+  const reportPath = path.join(target, 'health.json');
+  try { script('site-health','--scope','daily','--date',date,'--report',reportPath); }
+  catch (error) { if (error.status !== 2) throw error; }
+  const health = attestHealth(await readJson(reportPath),review);
+  const report = await readJson('dist/build-report.json');
+  const issue = report.issues.find(item => item.issue_id === date);
+  if (!issue || before !== await candidate() || assertRepository().branch !== branch || git(['diff','--cached','--name-only'])) throw new Error('CANDIDATE_CHANGED');
+  requireToday(date);
+  if (assertRepository().dirty) {
+    git(['add','--',dir,cover]);
+    git(['diff','--cached','--check']);
+    git(['commit','--only','-m','Publish Culture & Taste Preview ' + date,'--',dir,cover]);
+  }
+  const head = git(['rev-parse','HEAD']);
+  script('operation-preflight','--daily','--online','--date',date);
+  script('check-public-diff','--base',base);
+  const policy = await readJson('automation/daily-policy.json');
+  const evidence = { schema_version: 1, kind: 'preview_run_attestation', target_date: date,
+    source_commit: head, base_commit: base, candidate_digest: issue.candidate_digest, artifact_digest: report.artifact_digest,
+    policy_digest: policyDigest(policy), checked_at: workspaceTimestamp(), health,
+    research: { complete: true, checks: RESEARCH_CHECKS.filter(key => review.checks[key]), harrytone_commit: tone,
+      within_production_window: false, private_evidence_sha256: research.sha256 } };
+  const file = path.join(target,'attestation-' + sha256(JSON.stringify(evidence)) + '.json');
+  await persist(file,evidence);
+  const prs = async () => (await get(['pr','list',...repo,'--head',branch,'--base',PREVIEW_BASE,'--state','all',
+    '--json','number,state,headRefOid,isCrossRepository'])).filter(row => row.state !== 'CLOSED');
+  const guard = async () => {
+    const current = await prs();
+    if (current.length > 1 || current.some(row => row.state !== 'OPEN' || row.isCrossRepository)) throw new Error('PR_CONFLICT');
+    return current[0];
+  };
+  await guard();
+  await mark('PUSHING');
+  const remote = () => git(['ls-remote','--heads','origin','refs/heads/' + branch]).split(/\s/)[0];
+  requireToday(date);
+  if (remote() !== head) {
+    try { git(['push','origin',head + ':refs/heads/' + branch]); }
+    catch { if (remote() !== head) throw new Error('PUSH_NOT_CONFIRMED'); }
+  }
+  if (!await guard()) {
+    await mark('CREATING_PR');
+    try {
+      gh(['pr','create',...repo,'--base',PREVIEW_BASE,'--head',branch,'--title','Culture & Taste · ' + date,
+        '--body','Complete dated non-production Preview. Official media remain externally linked. Production stays disabled.']);
+    } catch { if (!await guard()) throw new Error('PR_NOT_CONFIRMED'); }
+  }
+  const pr = await guard();
+  if (pr?.headRefOid !== head) throw new Error('PR_HEAD_DRIFT');
+  await mark('WAITING_FOR_CI');
+  for (let attempt = 0; attempt < 84; attempt++) {
+    const result = await get(['api','repos/' + REPOSITORY + '/actions/workflows/preview.yml/runs?event=pull_request&head_sha=' + head + '&per_page=10']);
+    const run = result.workflow_runs.filter(r => r.head_sha === head && r.event === 'pull_request').sort((a,b) => b.id-a.id)[0];
+    if (run?.status === 'completed') {
+      if (run.conclusion !== 'success') throw new Error('CI_FAILED');
+      requireToday(date);
+      await mark('RELEASING');
+      const args = ['--evidence',file,'--private-evidence',research.path];
+      script('preview-release',...args);
+      requireToday(date);
+      script('preview-release',...args,'--execute');
+      const receipt = await readJson(operations + date + '.json');
+      const live = await readJson(operations + 'live.json');
+      if (receipt.state !== 'PREVIEW_DEPLOYED' || !eligibleDelivery(live,date,receipt.merge_commit,manifest.stories.length))
+        throw new Error('RELEASE_UNCONFIRMED');
+      return { state:'DELIVERED', date, sha:receipt.merge_commit, artifact:live.artifact_digest, routes:live.routes.length, pr:pr.number };
+    }
+    await wait(15000);
+  }
+  return {state:'CI_PENDING',pr:pr.number,head};
+}
