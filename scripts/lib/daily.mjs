@@ -133,8 +133,9 @@ export async function evaluateDailyPreflight({ repoRoot, now = new Date(), issue
         blockers.push(`${name} must remain inside the publication-day ${researchWindow.start}–${researchWindow.deadline} final-refresh window`);
       }
     }
-    if (policy.schedule.recover_when_current_candidate_missing !== true) {
-      blockers.push("same-day candidate recovery must remain enabled before the final-refresh deadline");
+    if (policy.schedule.recover_when_current_candidate_missing !== false || policy.schedule.recovery_check_times?.length !== 0
+      || policy.schedule.start_time !== "11:00" || JSON.stringify(policy.schedule.scheduler_hours) !== "[11]") {
+      blockers.push("daily collection requires one Shanghai 11:00 run with no scheduled retries");
     }
   }
   const previewDeadline = minutes(policy.schedule.preview_collection_deadline);

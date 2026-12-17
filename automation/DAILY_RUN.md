@@ -2,7 +2,7 @@
 
 Status: `AUTHORIZED DAILY PREVIEW / PRODUCTION DISABLED`
 
-The owner's 2026-10-27 reliability instruction is implemented in [Editorial operations](../docs/EDITORIAL_OPERATIONS.md). Start every collection checkpoint with `npm run daily:cycle -- --workspace-root <absolute-private-root> --online`. Resume its persisted article/source plan; do not restart an unchanged inventory of old PRs. The current-day issue takes priority over the historical queue. Read `docs/READING_SYSTEM.md` and A3; the shared renderer owns the stable UI and required `reading_system_contract` check.
+The owner's 2026-10-27 reliability instruction is implemented in [Editorial operations](../docs/EDITORIAL_OPERATIONS.md). Start the one daily run using `daily:run` in [Daily recovery](DAILY_RECOVERY.md). It invokes `daily:cycle` and the online state check. Resume its persisted article/source plan; do not restart an unchanged inventory of old PRs. The current-day issue takes priority over the historical queue. Read `docs/READING_SYSTEM.md` and A3; the shared renderer owns the stable UI and required `reading_system_contract` check.
 
 For the owner-authorized 26-date historical supplement queue, additionally read `docs/HISTORICAL_SUPPLEMENTS.md` and its fixed authorization record. Use the explicit supplement path; ordinary daily date/scope checks remain in force.
 
@@ -10,7 +10,7 @@ Read `docs/PREVIEW_AUTONOMY.md` for the owner authorization, machine evidence co
 
 ## Schedule and identity
 
-At each configured checkpoint, run `npm run ops:state -- --online` first. A completed live current-day release is a no-op. A merged PR is resumed, not regenerated. The final checkpoint only reconciles and reports missing-day or deployment failure.
+The sole scheduled start is 11:00 Asia/Shanghai. Run collection once, then finish editorial work, verification and release within this invocation. Do not schedule recovery or a separate final check. A completed live date receives hash verification only. Continue the original PR or deployment if interrupted. Use `npm run ops:state -- --online` separately only to investigate a new discrepancy.
 
 Use the authenticated GitHub transport that performs the work: the local `gh` CLI scoped explicitly to GUAiZzz/culture-taste-daily. A connector's different permission result does not prove this transport unavailable. Network calls have at most three attempts (2s, 8s backoff); do not retry scope, privacy or technical failures as network errors.
 
@@ -138,7 +138,7 @@ Run `npm run preview:release` with both private paths, first without `--execute`
 
 After an interruption use `npm run ops:state -- --online` and `npm run preview:resume`; never create another candidate or PR. Confirm final merge/deploy/live state and append the terminal receipt to this automation's memory. Keep detailed evidence and receipts outside Git.
 
-Notify on the first verified publication, a missed primary checkpoint, material progress/new blockers at recovery, a non-overridable fault, exhausted transient retries, failed live verification, and the final published-or-missing-day result. Report last live date, complete article and per-story read-source counts, concrete remaining work and next configured recovery. Normal unchanged no-op checkpoints stay quiet. Content incompleteness is a task failure even when commands passed; do not silently archive it as successful. Production never runs automatically.
+Send a single concise result with last verified date, article and read-source counts, link and any remaining work. Report an immediate actionable blocker separately if essential. Do not poll unchanged history or repeat notifications. Incomplete content must remain unissued. Production never runs automatically.
 
 ## Shared reading edition
 

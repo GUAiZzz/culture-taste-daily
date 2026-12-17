@@ -41,9 +41,53 @@ for(const [query,style,theme]of[['style=field&theme=light','field','light'],['st
  await p.locator('.site-footer a[href*="/archive/"]').click();await ready(p);assert.equal(await p.locator('html').getAttribute('data-style'),style);assert.deepEqual(errors,[]);await c.close();
 });
 test('six sizes and nine material combinations preserve headings, normal flow and 44px controls',async()=>{
- const c=await context(),p=await c.newPage(),routes=['/','/archive/',index.issues.at(-1).url,index.articles.find(s=>s.date===index.issues.at(-1).date).url];
- for(const [width,height]of[[320,568],[390,844],[430,932],[768,1024],[844,390],[1440,900]]){await p.setViewportSize({width,height});for(const style of ['field','coral','analog'])for(const theme of ['light','dark','warm'])for(const route of routes){await p.goto(base()+route+'?style='+style+'&theme='+theme);await ready(p);const g=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,clipped:[...document.querySelectorAll('h1,h2,h3')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+2).map(e=>e.innerText),small:[...document.querySelectorAll('[data-ct-control]')].filter(e=>e.getClientRects().length&&!e.closest('dialog')).filter(e=>{const r=e.getBoundingClientRect();return r.width<43.5||r.height<43.5}).map(e=>e.innerText),categories:[...document.querySelectorAll('[data-home-category]')].map(e=>({whiteSpace:getComputedStyle(e).whiteSpace,shrink:getComputedStyle(e).flexShrink}))}));assert.equal(g.overflow,0,`${width} ${style}/${theme} ${route}`);assert.deepEqual(g.clipped,[],`${width} ${style}/${theme} ${route} headings`);assert.deepEqual(g.small,[],`${width} ${style}/${theme} ${route} touch`);assert.ok(g.categories.every(x=>x.whiteSpace==='nowrap'&&x.shrink==='0'));await p.locator('[data-open-settings]').click();const r=await p.locator('#reading-settings').boundingBox();assert.ok(r.x>=-1&&r.y>=-1&&r.x+r.width<=width+1&&r.y+r.height<=height+1);await p.keyboard.press('Escape');}}
- await c.close();
+ const routes = ['/', '/archive/', index.issues.at(-1).url, index.articles.find(s=>s.date===index.issues.at(-1).date).url];
+ let checked = 0;
+ for (const [width,height] of [[320,568],[390,844],[430,932],[768,1024],[844,390],[1440,900]]) {
+   // Bound the lifetime of browser state and buffered responses as the archive grows.
+   const c = await context({viewport:{width,height}});
+   try {
+     for (const style of ['field','coral','analog']) {
+       const p = await c.newPage();
+       try {
+         for (const theme of ['light','dark','warm']) for (const route of routes) {
+           const label = `${width}x${height} ${style}/${theme} ${route}`;
+           try {
+             const response = await p.goto(base()+route+'?style='+style+'&theme='+theme);
+             assert.equal(response?.status(),200,label);
+             await ready(p);
+             const g = await p.evaluate(()=>({
+               overflow:document.documentElement.scrollWidth-innerWidth,
+               clipped:[...document.querySelectorAll('h1,h2,h3')].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+2).map(e=>e.innerText),
+               small:[...document.querySelectorAll('[data-ct-control]')].filter(e=>e.getClientRects().length&&!e.closest('dialog')).filter(e=>{
+                 const r=e.getBoundingClientRect();
+                 return r.width<43.5||r.height<43.5;
+               }).map(e=>e.innerText),
+               categories:[...document.querySelectorAll('[data-home-category]')].map(e=>({
+                 whiteSpace:getComputedStyle(e).whiteSpace, shrink:getComputedStyle(e).flexShrink
+               })),
+               style: document.documentElement.dataset.style, theme: document.documentElement.dataset.theme,
+             }));
+             assert.equal(g.style,style);
+             assert.equal(g.theme,theme);
+             assert.equal(g.overflow,0,label);
+             assert.deepEqual(g.clipped,[],label+' headings');
+             assert.deepEqual(g.small,[],label+' touch');
+             assert.ok(g.categories.every(x=>x.whiteSpace==='nowrap'&&x.shrink==='0'));
+             await p.locator('[data-open-settings]').click();
+             const r=await p.locator('#reading-settings').boundingBox();
+             assert.ok(r.x>=-1&&r.y>=-1&&r.x+r.width<=width+1&&r.y+r.height<=height+1);
+             await p.keyboard.press('Escape');
+             checked++;
+           } catch (error) {
+             throw new Error(label+' '+error.message,{cause:error});
+           }
+         }
+       } finally { await p.close(); }
+     }
+   } finally { await c.close(); }
+ }
+ assert.equal(checked,216);
 });
 test('no JavaScript retains both language layers, complete source links and archive access',async()=>{
  const c=await context({javaScriptEnabled:false}),p=await c.newPage();await p.goto(base()+index.articles[0].url);assert.ok((await p.locator('#article-body').innerText()).length>100);assert.ok(await p.locator('#chinese-reading').isVisible());assert.ok(await p.locator('#english-reading').isVisible());assert.ok(await p.locator('.sources a').count());assert.equal(await p.locator('[data-open-settings]:visible').count(),0);await p.goto(base()+'/archive/');assert.equal(await p.locator('[data-catalog-item]:visible').count(),await p.locator('[data-catalog-item]').count());await c.close();

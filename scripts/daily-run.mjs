@@ -52,11 +52,9 @@ await mark('STARTED');
 const events = await optional(file('events')) ?? {};
 const priorRuns = await Promise.all((await readdir(folder)).filter(name=>/^[0-9a-f-]{36}\.json$/.test(name))
   .map(name=>readJson(path.join(folder,name))));
-job.missed_checkpoints = [11,13,15,17,18].filter(h=>h<hour && !priorRuns.some(run=>run.hour===h));
 job.delayed_start = Date.parse(job.started_at) - Date.parse(schedule.scheduled_at) > 600000;
 job.stalled = priorRuns.some(run=>!run.finished_at && Date.now()-Date.parse(run.last_progress_at)>1800000);
-if (job.delayed_start || job.missed_checkpoints.length || job.stalled) print({date,hour,delayed:job.delayed_start,
-  missed:job.missed_checkpoints,stalled:job.stalled});
+if (job.delayed_start || job.stalled) print({date,hour,delayed:job.delayed_start,stalled:job.stalled});
 if (args['ack-event']) {
   const event = events[args['ack-event']];
   if (!event?.created_at) throw new Error('UNKNOWN_NOTIFICATION');
@@ -105,21 +103,22 @@ async function drive() {
   });
   const origin = await observe(() => git(['ls-remote','--exit-code','origin','refs/heads/'+PREVIEW_BASE]).split(/\s/)[0]);
   const library = await readJson('automation/source-library.json');
-  const probe = await collectRoute(library.subjects.find(s => s.routes.length).routes[0].url);
-  job.probes = { pin, origin, public_source:probe.status };
+  const previous = await optional(file('discovery')) ?? [];
+  const readable = rows => rows.filter(r => r.attempts.some(hit => hit.status === 'OK')).length;
+  job.probes = { pin, origin, public_source: previous.length ? (readable(previous) ? 'OK' : 'UNKNOWN') : 'NOT_SCANNED' };
   await mark('CHECKED_ACCESS');
-  if (args.collect && lease && !finalOnly()) {
+  if (args.collect && lease && !finalOnly() && route !== 'CONTINUE_PR' && !online?.candidate_exists_locally) {
     const saved = await readEditorialWorkspace(context);
     const radar = await readJson('automation/brand-radar.json');
     const queue = sourcePlan({ library,radar,date,scan:saved.state.source_scan });
     const subjects = queue.subjects.sort((a,b) => Number(b.cohort === cycle.focus_cohort) - Number(a.cohort === cycle.focus_cohort));
-    const previous = await optional(file('discovery')) ?? [];
     let writes = Promise.resolve();
     const rows = await discover(subjects,previous,snapshot => {
       writes = writes.then(() => persist(file('discovery'),snapshot));
       return writes;
     },collectRoute,() => !finalOnly());
-    job.discovery = { records:rows.length, readable:rows.filter(r => r.attempts.some(s => s.status === 'OK')).length };
+    job.discovery = { records:rows.length, readable:readable(rows) };
+    job.probes.public_source = job.discovery.readable ? 'OK' : 'UNKNOWN';
     await mark('DISCOVERED');
   }
   const ready = route !== 'OFFLINE_EDIT' && origin.status === 'OK' && origin.value === online.base_commit && pin.status === 'OK';

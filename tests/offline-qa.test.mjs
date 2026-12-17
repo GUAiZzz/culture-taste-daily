@@ -17,6 +17,28 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
+test('offline requests release their buffered response only after fulfillment or rejection', async () => {
+  let handle;
+  const ctx = { route: async (_, callback) => { handle = callback; }, routeWebSocket: async () => {}, on() {}, close: async () => {} };
+  const origin = 'http://127.0.0.1:1234';
+  await createOfflineQaContext({ newContext: async () => ctx }, {}, origin);
+  for (const mode of ['ok','redirect','failure']) {
+    const stages = [];
+    await handle({
+      request: () => ({ url: () => origin + '/archive/' }),
+      fetch: async () => ({ status: () => mode === 'redirect' ? 302 : 200, dispose: async () => stages.push('dispose') }),
+      fulfill: async () => {
+        await Promise.resolve();
+        stages.push('fulfill');
+        if (mode === 'failure') throw new Error('failed');
+      },
+      abort: async reason => { await Promise.resolve(); stages.push(reason); },
+    });
+    const expected = mode === 'redirect' ? ['blockedbyclient'] : mode === 'failure' ? ['fulfill','failed'] : ['fulfill'];
+    assert.deepEqual(stages, [...expected, 'dispose']);
+  }
+});
+
 test('a local fulfill disposed during explicit context teardown settles without an unhandled rejection', async () => {
   const started = deferred(), pending = deferred(), unhandled = [];
   let handler, closed;
@@ -32,7 +54,7 @@ test('a local fulfill disposed during explicit context teardown settles without 
     await createOfflineQaContext({ newContext: async () => context }, {}, 'http://127.0.0.1:1234');
     const routed = handler({
       request: () => ({ url: () => 'http://127.0.0.1:1234/local.png' }),
-      fetch: async () => ({ status: () => 200 }),
+      fetch: async () => ({ status: () => 200, dispose: async () => {} }),
       fulfill: () => { started.resolve(); return pending.promise; },
       abort: async () => { throw new Error('route.abort: Target page, context or browser has been closed'); },
     });
@@ -51,7 +73,7 @@ test('genuine local fulfillment errors fail the request, and unexpected abort er
   const reasons = [];
   const route = {
     request: () => ({ url: () => 'http://127.0.0.1:1234/local.png' }),
-    fetch: async () => ({ status: () => 200 }),
+    fetch: async () => ({ status: () => 200, dispose: async () => {} }),
     fulfill: async () => { throw new Error('unexpected local fulfillment failure'); },
     abort: async reason => { reasons.push(reason); },
   };

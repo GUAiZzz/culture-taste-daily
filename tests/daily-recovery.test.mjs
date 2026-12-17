@@ -9,7 +9,8 @@ import { observe, mediaProgress, nextEditorialAction, eligibleDelivery, checkpoi
 import { discover, collectRoute } from '../scripts/lib/daily-discovery.mjs';
 import { saveReleaseReceipt, releaseDestination, recordVerifiedRelease } from '../scripts/lib/preview-handoff.mjs';
 import { readJson } from '../scripts/lib/files.mjs';
-import { attestHealth } from '../scripts/lib/daily-publish.mjs';
+import { attestHealth, editionDelivered, verifiedReadOnly, failureSummary } from '../scripts/lib/daily-publish.mjs';
+import { policyDigest } from '../scripts/lib/preview-policy.mjs';
 
 const date = '2026-12-17', sha = 'a'.repeat(40);
 const time = value => Date.parse(date + 'T' + value + ':00+08:00');
@@ -17,6 +18,13 @@ const fixture = async action => {
   const root = await mkdtemp(path.join(tmpdir(),'daily-run-'));
   try { await action(root); } finally { await rm(root,{recursive:true,force:true}); }
 };
+test('routine output is bounded while a failed check remains identifiable', () => {
+  const output=failureSummary('not ok 268 - browser coverage\n'+('ok healthy test\n'.repeat(300)),'Error: load timeout\n'+'x'.repeat(20000));
+  assert.ok(output.length<=2400);
+  assert.match(output,/not ok 268/);
+  assert.match(output,/load timeout/);
+});
+
 test('a stale count clears independently of human and unresolved media holds', () => fixture(async workspace => {
   const context = {workspace,repoRoot:process.cwd()};
   const current = await initEditorialWorkspace(context);
@@ -55,12 +63,12 @@ test('expired agents cannot write or release after a new owner takes over', () =
   await renew(context,two,{idle:true,closed:true});
   await assert.rejects(claim(context,two.owner),/OWNER_EXPIRED/);
 }));
-test('checkpoints do not close four minutes early or adopt a prior date', () => {
-  assert.equal(checkpoint(date,18,time('17:56')).wait_ms,240000);
-  assert.equal(checkpoint(date,17,time('18:00')).reconcile_only,true);
-  assert.equal(checkpoint(date,15,time('15:05')).reconcile_only,false);
-  assert.equal(checkpoint('2026-12-16',15,time('15:05')).reconcile_only,true);
-  assert.throws(()=>checkpoint(workspaceDate(),14,Date.now()));
+test('single daily start waits for 11 and keeps the 18:00 cutoff without afternoon tasks', () => {
+  assert.equal(checkpoint(date,11,time('10:56')).wait_ms,240000);
+  assert.equal(checkpoint(date,11,time('18:00')).reconcile_only,true);
+  assert.equal(checkpoint(date,11,time('15:05')).reconcile_only,false);
+  assert.equal(checkpoint('2026-12-16',11,time('15:05')).reconcile_only,true);
+  for (const hour of [13,14,15,17,18]) assert.throws(()=>checkpoint(workspaceDate(),hour,Date.now()));
 });
 test('retry only transient reads, never authorize publication from a partial snapshot',async () => {
   const delays = [];
@@ -79,6 +87,11 @@ test('discovery checkpoints survive restarts and cannot attest reading',async ()
   let saved;
   await discover([{id:'brand',routes:[{url}]}],[],rows=>{saved=rows;},()=>hit);
   assert.equal(saved[0].attempts[0].discovery_only,true);
+  const prior = [{id:'denied',attempts:[{status:'UNKNOWN'}]}];
+  const next = await discover([{id:'denied',routes:[{url}]},{id:'scanned',scan_status:'NO_NEW_SIGNAL',routes:[{url}]},
+    {id:'new',scan_status:'PENDING',routes:[{url}]}],prior,()=>{},()=>hit);
+  assert.deepEqual(next.map(r=>r.id),['denied','new']);
+  assert.equal(next[0].attempts[0].status,'UNKNOWN');
   await discover([{id:'brand',routes:[{url}]}],saved,assert.fail,assert.fail);
 });
 test('an existing PR, merge and deployed formal issue are different resume stages', () => {
@@ -116,6 +129,34 @@ test('dry runs and failed rechecks cannot destroy an executed, subsequently veri
   assert.equal(result.source_commit,'b'.repeat(40));
   assert.equal(result.deploy_run,35);
 }));
+test('rechecking a completed issue binds its exact story paths and original deployed artifact', () => {
+  const stories=Array.from({length:10},(_,i)=>({id:'s-'+i}));
+  const live={date,state:'PREVIEW_DEPLOYED',source_commit:sha,artifact_digest:'c'.repeat(64),latest_issue:date,
+    latest_formal_issue:date,latest_issue_status:'formal',routes:['index.html','archive/index.html','issues/'+date+'/index.html',
+      ...stories.map(s=>'issues/'+date+'/stories/'+s.id+'/index.html')]};
+  const receipt={state:live.state,live_source_commit:sha,live_artifact_digest:live.artifact_digest};
+  assert.ok(editionDelivered(live,date,sha,stories,receipt));
+  assert.equal(editionDelivered({...live,routes:[...live.routes.slice(0,-1),'unexpected']},date,sha,stories,receipt),false);
+  assert.equal(editionDelivered({...live,artifact_digest:'d'.repeat(64)},date,sha,stories,receipt),false);
+  assert.equal(editionDelivered(live,date,sha,stories,{...receipt,state:'PREVIEW_MERGED'}),false);
+});
+
+test('a maintenance change to the base permits re-reading only an already deployed, matching edition', () => {
+  const policy={output:{deploy_preview:true}};
+  const pr={state:'MERGED',mergeCommit:{oid:sha},headRefOid:'c'.repeat(40)};
+  const receipt={date,schema_version:2,kind:'preview_release_receipt',preview_eligible:true,execution_authorized:true,
+    merge_attempted:true,state:'PREVIEW_DEPLOYED',source_commit:pr.headRefOid,merge_commit:sha,live_source_commit:sha,
+    base_commit:'b'.repeat(40),candidate_digest:'d'.repeat(64),artifact_digest:'e'.repeat(64),live_artifact_digest:'f'.repeat(64),
+    policy_digest:policyDigest(policy),validated_runtime:{source_commit:pr.headRefOid},
+    private_inputs:{attestation_path:'/private/test-a',research_path:'/private/test-r',
+      attestation_sha256:'a'.repeat(64),research_sha256:'b'.repeat(64)}};
+  assert.equal(verifiedReadOnly(receipt,pr,date,sha,policy),true);
+  assert.equal(verifiedReadOnly({...receipt,execution_authorized:false},pr,date,sha,policy),false);
+  assert.equal(verifiedReadOnly({...receipt,state:'PREVIEW_DISPATCHED'},pr,date,sha,policy),false);
+  assert.equal(verifiedReadOnly(receipt,pr,date,'a'.repeat(39)+'b',policy),false);
+  assert.equal(verifiedReadOnly(receipt,pr,date,sha,{}),false);
+});
+
 test('unavailable pages and nonverified images stay blocked', () => {
   const report={scope:'daily',issue_dates:[date],failures:[],checks:[{expect:'page',url:'https://example.org/a',status:'REVIEW_REQUIRED'}]};
   assert.throws(()=>attestHealth(report,{target_date:date}),/SOURCE_REVIEW_REQUIRED/);

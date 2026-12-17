@@ -5,25 +5,14 @@
   "mode": "scheduled_preview_candidate",
   "schedule": {
     "start_time": "11:00",
-    "recovery_check_times": [
-      "13:00",
-      "15:00",
-      "17:00"
-    ],
-    "recover_when_current_candidate_missing": true,
+    "recovery_check_times": [],
+    "recover_when_current_candidate_missing": false,
     "research_window_start": "06:00",
     "research_lock_deadline": "15:00",
     "research_lock_deadline_effective_from": "2026-08-26",
     "historical_research_lock_deadline": "08:30",
-    "final_check_time": "18:00",
     "preview_collection_deadline": "18:00",
-    "scheduler_hours": [
-      11,
-      13,
-      15,
-      17,
-      18
-    ]
+    "scheduler_hours": [11]
   },
   "freshness_hours": 72,
   "editorial": {

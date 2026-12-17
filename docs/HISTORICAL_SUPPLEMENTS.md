@@ -12,7 +12,7 @@ All ordinary research, official registry, historical focus cohort and standing b
 
 Insertion must also preserve the next two already-live issues' event/official-URL deduplication. Inspect those issues before selecting the supplement radar and avoid collisions that would invalidate their frozen coverage. Choose a cover and coda palette distinct from existing neighboring issues; repair the new supplement rather than a previously published issue if the growing-inventory build rejects it.
 
-Research resumes only at eligible collection checkpoints. The scheduled 18:00 checkpoint remains reconciliation only. Normal current-day issue preparation continues alongside this bounded queue.
+Research resumes only at eligible collection checkpoints. Only reconciliation is allowed at and after 18:00. This cutoff does not schedule an extra run. Normal current-day issue preparation continues alongside this bounded queue.
 
 Use the existing unique dated branches/PRs for October 8–12. Preserve their original commits and private evidence; a new supplement version must disclose its actual later preparation. Do not force-push or create a duplicate dated PR. New gap dates use one dated branch and one PR from the fetched Preview base.
 

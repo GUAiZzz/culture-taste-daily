@@ -18,13 +18,21 @@ export async function createOfflineQaContext(browser, options, origin) {
     if (url.origin !== allowed) return await abort(route, 'blockedbyclient');
     // The local static server returns only files, but explicitly refuse any
     // redirect before Chromium can follow it (route does not intercept hops).
+    let response;
     try {
-      const response = await route.fetch({ maxRedirects: 0 });
+      response = await route.fetch({ maxRedirects: 0 });
       if (response.status() >= 300 && response.status() < 400) return await abort(route, 'blockedbyclient');
       await route.fulfill({ response });
     } catch (error) {
       if (cleanupCancellation(error)) return;
       await abort(route, 'failed');
+    } finally {
+      // route.fetch buffers the body in the request context. Release it only
+      // after Chromium has consumed the response, including error paths.
+      if (response) {
+        try { await response.dispose(); }
+        catch (error) { if (!cleanupCancellation(error)) throw error; }
+      }
     }
   });
   await context.routeWebSocket('**/*', socket => socket.close({ code: 1008, reason: 'QA network disabled' }));
