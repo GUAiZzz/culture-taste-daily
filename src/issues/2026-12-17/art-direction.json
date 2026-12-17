@@ -1,0 +1,27 @@
+{
+  "dominant_mood": "剧场熄灯后的群青，杏色内衬露出一角。",
+  "background_logic": "深蓝封面衬出浅色标题，正文沿用三种阅读外观。",
+  "palette_logic": "杏黄勾出衣片，朱红标出格纹相交的地方，暖白留给标题。",
+  "type_scale_logic": "刊头和日期靠上，五个汉字一行排开，英文另起一行。",
+  "image_behavior": "保留官方原图的比例和署名，每张图都能回到原出处。",
+  "page_density_and_tempo": "上海展览开场，街头照片承接。长段落之间穿插音乐和小物，最后把视线交给里加的一片空地。",
+  "core_visual_action": "翻开一角衣襟，格纹从窄到宽，一直伸出纸边。",
+  "cover_composition": "群青纸面下半部展开带弧度的杏色衣片，红蓝格子被斜切的衣襟遮去一角。原创编辑图形。",
+  "desktop_interaction_mechanic": "正文和整期沿用共享阅读导航，图源从图注和文末可达。",
+  "behance_viewing_arc": "从能走进去的风衣到装得进口袋的录音，再到肉眼看不清的同伴。",
+  "mobile_translation": "标题避开衣片，正文在手机上按自然段连续阅读。",
+  "mobbin_usability_constraint": "保留键盘操作、无脚本阅读、清楚的焦点和减弱动态设置。",
+  "quiet_ending": "翻到最后，给地平线上那一线粉色留一点时间。",
+  "closing_quotation": {
+    "id": "ct-en-007",
+    "language": "en",
+    "text": "A frame matters only when it changes the action.",
+    "credit": "Culture & Taste Editorial"
+  },
+  "closing_palette": {
+    "background": "#18296D",
+    "foreground": "#FFF6E3",
+    "accent": "#FFD383",
+    "rationale": "群青底接住夜色，杏黄跟随衣片，暖白用来读完最后一句。"
+  }
+}

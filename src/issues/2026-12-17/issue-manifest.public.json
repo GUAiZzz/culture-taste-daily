@@ -1,0 +1,1191 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-17",
+  "publication_date": "2026-12-17",
+  "visibility": "published_preview",
+  "timezone": "Asia/Shanghai",
+  "candidate_created_at": "2026-12-17T11:04:27.146+08:00",
+  "research_locked_at": "2026-12-17T16:30:23.636+08:00",
+  "content_locked_at": "2026-12-17T16:30:23.636+08:00",
+  "status": "BLOCKED",
+  "media_required": true,
+  "contract": {
+    "repository": "GUAiZzz/culture-taste-daily",
+    "path": "docs/PRODUCTION_CONTRACT_V3.md",
+    "commit": "83982d543bb845819b3412cd5b10b273ec3fcf25",
+    "activation_commit": "da3842bcd72b6966a35826a38b737f12c9042667"
+  },
+  "core_version": "v2",
+  "content_lock": {
+    "status": "locked",
+    "sha256": "1e3bfca0a5a674f0270731982aee319658cfc8d2230e63b6f13bae7182bc75a7",
+    "locked_at": "2026-12-17T16:30:23.636+08:00"
+  },
+  "source_hashes": {
+    "content_sha256": "1e3bfca0a5a674f0270731982aee319658cfc8d2230e63b6f13bae7182bc75a7",
+    "art_direction_sha256": "e16acb9cb2652c4b8eb2949890be9de65ac29cf01671a34fb64670e7e3c5eb17",
+    "issue_style_sha256": "ed089ec9e2877dd687df534ec0249bd1a97e4c9c8a0885b2292bc548aad653e1"
+  },
+  "harrytone": {
+    "repository": "GUAiZzz/harry-tone",
+    "branch": "main",
+    "commit": "13cd6b7046bd81be396810d2923f3a5dc818e93f",
+    "loaded_at": "2026-12-17T15:16:49+08:00"
+  },
+  "language_mode": "zh-CN_full__en_title_deck_abstract",
+  "editorial_position": "从里衬到房间，从车厢到鞋面，尺寸一变，人才看见平常略过的细节。",
+  "art_direction": {
+    "dominant_mood": "剧场熄灯后的群青，杏色内衬露出一角。",
+    "background_logic": "深蓝封面衬出浅色标题，正文沿用三种阅读外观。",
+    "palette_logic": "杏黄勾出衣片，朱红标出格纹相交的地方，暖白留给标题。",
+    "type_scale_logic": "刊头和日期靠上，五个汉字一行排开，英文另起一行。",
+    "image_behavior": "保留官方原图的比例和署名，每张图都能回到原出处。",
+    "page_density_and_tempo": "上海展览开场，街头照片承接。长段落之间穿插音乐和小物，最后把视线交给里加的一片空地。",
+    "core_visual_action": "翻开一角衣襟，格纹从窄到宽，一直伸出纸边。",
+    "cover_composition": "群青纸面下半部展开带弧度的杏色衣片，红蓝格子被斜切的衣襟遮去一角。原创编辑图形。",
+    "desktop_interaction_mechanic": "正文和整期沿用共享阅读导航，图源从图注和文末可达。",
+    "behance_viewing_arc": "从能走进去的风衣到装得进口袋的录音，再到肉眼看不清的同伴。",
+    "mobile_translation": "标题避开衣片，正文在手机上按自然段连续阅读。",
+    "mobbin_usability_constraint": "保留键盘操作、无脚本阅读、清楚的焦点和减弱动态设置。",
+    "quiet_ending": "翻到最后，给地平线上那一线粉色留一点时间。",
+    "closing_quotation": {
+      "id": "ct-en-007",
+      "language": "en",
+      "text": "A frame matters only when it changes the action.",
+      "credit": "Culture & Taste Editorial"
+    },
+    "closing_palette": {
+      "background": "#18296D",
+      "foreground": "#FFF6E3",
+      "accent": "#FFD383",
+      "rationale": "群青底接住夜色，杏黄跟随衣片，暖白用来读完最后一句。"
+    }
+  },
+  "variation_review": {
+    "comparison_mode": "prior_issues",
+    "compared_issue_dates": [
+      "2026-12-11",
+      "2026-12-10",
+      "2026-11-27",
+      "2026-11-25",
+      "2026-11-24",
+      "2026-11-22",
+      "2026-11-18"
+    ],
+    "repeated_mechanisms": [
+      "Shared reading system",
+      "Linked first-party media with local fallbacks"
+    ],
+    "exception_reason": "对照近七期封面，选用群青与杏黄。左下角一小片格纹向右展开，走出衣襟，占据整张纸。"
+  },
+  "rights_summary": {
+    "required_assets": 10,
+    "unknown_required_assets": 10,
+    "status": "blocked"
+  },
+  "artifact_digests": {
+    "issue_payload_sha256": null
+  },
+  "evidence_refs": {
+    "technical": [],
+    "editorial_visual": [],
+    "gate": []
+  },
+  "qa": {
+    "html_parse": "unavailable",
+    "assets": "unavailable",
+    "internal_links": "unavailable",
+    "no_js_reading": "unavailable",
+    "desktop_render": "unavailable",
+    "mobile_render": "unavailable",
+    "reduced_motion": "unavailable"
+  },
+  "limitations": [
+    "Preview only. Official images are linked externally. Reuse rights remain unconfirmed."
+  ],
+  "stories": [
+    {
+      "id": "burberry-ever-forward-shanghai-20261217",
+      "title": "Burberry 把风衣翻过来，给上海做了一间房",
+      "level": "cover",
+      "english": {
+        "title": "Burberry turns a trench coat inside out in Shanghai",
+        "deck": "At the West Bund Dome, a check lining becomes a room. Two embroideries by Donghua University staff and students offer a second way to read the grid.",
+        "abstract": "At the West Bund Dome, a check lining becomes a room. Two embroideries by Donghua University staff and students offer a second way to read the grid."
+      },
+      "sources": [
+        {
+          "title": "Ever Forward · six acts in Shanghai",
+          "publisher": "Burberry Japan",
+          "url": "https://prtimes.jp/main/html/rd/p/000000637.000002612.html",
+          "published_date": null,
+          "event_date": "2026-12-17",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Burberry plans 170th anniversary archive show in Shanghai",
+          "publisher": "Jing Daily",
+          "url": "https://jingdaily.com/intels/2026-12/11/burberry-plans-170th-anniversary-archive-show-in-shanghai",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Burberry 品牌史上最大规模典藏展览即将登陆上海",
+          "publisher": "Hypebeast 中文",
+          "url": "https://hypebeast.cn/2026/12/burberry-shanghai-exhibition",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Burberry Celebrates 170 Years With a Landmark Exhibition in Shanghai",
+          "publisher": "A&E Magazine",
+          "url": "https://aeworld.com/fashion/burberry-celebrates-170-years-with-a-landmark-exhibition-in-shanghai/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Burberry is bringing 170 years of fashion to Shanghai",
+          "publisher": "Culted",
+          "url": "https://culted.com/fashion/burberry-is-bringing-170-years-of-fashion-to-shanghai/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Burberry celebra 170 anni con una mostra immersiva a Shanghai",
+          "publisher": "L’Officiel Italia",
+          "url": "https://www.lofficielitalia.com/fashion/burberry-ever-forward-mostra-170-anni-shanghai",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Style Edit: Burberry marks 170 years with London, New York, Seoul and Shanghai campaign",
+          "publisher": "South China Morning Post",
+          "url": "https://www.scmp.com/magazines/style/fashion/fashion-news/article/3369978/style-edit-burberry-marks-170-years-london-new-york-seoul-and-shanghai-campaign?pgtype=topic",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "In Shanghai, the rise of Chinese brands threatens European luxury giants",
+          "publisher": "Le Monde",
+          "url": "https://www.lemonde.fr/en/economy/article/2026/11/27/in-shanghai-the-rise-of-chinese-brands-threatens-european-luxury-giants_6790093_19.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Burberry Retail Sales Grow 4% in Q2, Carried by China and the US",
+          "publisher": "Vogue Business",
+          "url": "https://www.vogue.com/article/burberry-grows-6-in-q2-carried-by-china-and-us",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "How Burberry Is Thriving in China",
+          "publisher": "The Business of Fashion",
+          "url": "https://businessoffashion-businessoffashion-prod.web.arc-cdn.net/articles/luxury/how-burberry-is-thriving-in-china/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Past and Prologue: Burberry’s Daniel Lee is Bringing Fashion—and His Extended Family—Home",
+          "publisher": "Vogue",
+          "url": "https://www.vogue.com/article/past-and-prologue-burberrys-daniel-lee-is-bringing-fashion-and-his-extended-family-home",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "John Galliano to the Burberry trench: these are the upcoming fashion exhibitions to add to your calendar",
+          "publisher": "Wallpaper*",
+          "url": "https://www.wallpaper.com/fashion-beauty/upcoming-fashion-exhibitons-2026-2027",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Burberry / Burberry Japan",
+      "media": {
+        "asset": "assets/burberry-ever-forward-shanghai-20261217-fallback.svg",
+        "origin_url": "https://prtimes.jp/main/html/rd/p/000000637.000002612.html",
+        "external_image_url": "https://prcdn.freetls.fastly.net/release_image/2612/637/2612-637-bd4e22051c2c5dcdb459b4177758a7ff-3542x1993.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+        "credit": "Burberry / Burberry Japan",
+        "origin_authority": "first_party_official",
+        "alt": "上海《Ever Forward》展场，放大的 Burberry 格纹包住墙面和天花，格子里面还有一匹马。",
+        "caption": "上海《Ever Forward》展场，放大的 Burberry 格纹包住墙面和天花，格子里面还有一匹马。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "nan-goldin-street-gallery-uk-20261217",
+      "title": "拐过英国街角，一只马眼占了整块广告牌",
+      "level": "major",
+      "english": {
+        "title": "A horse’s eye fills a British billboard",
+        "deck": "Nan Goldin’s photographs have left the gallery for nine British cities. The bit of pavement below one enormous eye is worth a look too.",
+        "abstract": "Nan Goldin’s photographs have left the gallery for nine British cities. The bit of pavement below one enormous eye is worth a look too."
+      },
+      "sources": [
+        {
+          "title": "A Horse’s Eye · introduction by John Marchant",
+          "publisher": "BUILDHOLLYWOOD",
+          "url": "https://www.buildhollywood.co.uk/features/a-horses-eye/",
+          "published_date": null,
+          "event_date": "2026-12-14",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "‘I’m glad they will be seen in places that I haven’t been.’ Nan Goldin’s art activism isn’t restricted to galleries. The newest home? Billboards",
+          "publisher": "Digital Camera World",
+          "url": "https://www.digitalcameraworld.com/photography/galleries-and-exhibitions/im-glad-they-will-be-seen-in-places-that-i-havent-been-nan-goldins-art-activism-isnt-restricted-to-galleries-the-newest-home-billboards",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nan Goldin goes large in the UK, with her photographs about to take over billboards",
+          "publisher": "Wallpaper*",
+          "url": "https://www.wallpaper.com/art/exhibitions-shows/nan-goldin-uk-billboards",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nan Goldin launches nationwide ‘street gallery’ in the U.K.",
+          "publisher": "Artsy",
+          "url": "https://www.artsy.net/article/artsy-editorial-nan-goldin-launches-nationwide-street-gallery-uk",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nan Goldin puts her photographs on billboards in nine UK cities",
+          "publisher": "Flicker",
+          "url": "https://www.flickermagazine.art/post/nan-goldin-billboards-uk-cities",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nan Goldin Launches First Nationwide Billboard Project Across the UK",
+          "publisher": "FAD Magazine",
+          "url": "https://fadmagazine.com/2026/12/15/nan-goldin-uk-billboard-project-street-gallery/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Cat’s whiskers: Nan Goldin proves that she’s the greatest US artist since Warhol – review",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/artanddesign/2026/nov/23/nan-goldin-review-hayward-gallery-london",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nan Goldin: You Never Did Anything Wrong, Hayward Gallery review - nothing beats her photographs of life on the skids",
+          "publisher": "theArtsdesk",
+          "url": "https://theartsdesk.com/visual-arts/nan-goldin-you-never-did-anything-wrong-hayward-gallery-review-nothing-beats-her-photographs-life",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Review: Nan Goldin: You Never Did Anything Wrong – Hayward Gallery",
+          "publisher": "SouthLondon.co.uk",
+          "url": "https://southlondon.co.uk/area/southwark/review-nan-goldin-you-never-did-anything-wrong-hayward-gallery/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nan Goldin’s Brutal, Beautiful Worlds",
+          "publisher": "AnOther",
+          "url": "https://www.anothermag.com/art-photography/17653/nan-goldin-you-never-did-anything-wrong-review-exhibition-hayward-gallery",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "When the animals look back",
+          "publisher": "The Art Berries",
+          "url": "https://theartberries.com/2026/12/02/nan-goldin-you-never-did-anything-wrong-review/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Nan Goldin: You Never Did Anything Wrong",
+          "publisher": "Southbank Centre / Hayward Gallery",
+          "url": "https://www.southbankcentre.co.uk/whats-on/nan-goldin-you-never-did-anything-wrong/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Your Space Or Mine",
+          "publisher": "BUILDHOLLYWOOD",
+          "url": "https://www.buildhollywood.co.uk/your-space-or-mine/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "© Nan Goldin, courtesy the artist and Gagosian · Photo by BUILDHOLLYWOOD",
+      "media": {
+        "asset": "assets/nan-goldin-street-gallery-uk-20261217-fallback.svg",
+        "origin_url": "https://www.buildhollywood.co.uk/features/a-horses-eye/",
+        "external_image_url": "https://www.buildhollywood.co.uk/wp-content/uploads/2026/12/BurdetteRoadMidlothianRoad2.jpg",
+        "credit": "© Nan Goldin, courtesy the artist and Gagosian · Photo by BUILDHOLLYWOOD",
+        "origin_authority": "first_party_official",
+        "alt": "伦敦街角的广告牌，马眼旁边露出砖墙、树枝和路牌。",
+        "caption": "伦敦街角的广告牌，马眼旁边露出砖墙、树枝和路牌。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "phoebe-bridgers-lost-demos-20261216",
+      "title": "手机解锁，袋子里多了 Phoebe Bridgers 的 47 段小样",
+      "level": "major",
+      "english": {
+        "title": "A phone pouch, a USB stick and 47 Phoebe Bridgers demos",
+        "deck": "Lost Demos went from a surprise in concertgoers’ phone pouches to a public release. The thirteen seconds after Kill Me make an excellent place to start.",
+        "abstract": "Lost Demos went from a surprise in concertgoers’ phone pouches to a public release. The thirteen seconds after Kill Me make an excellent place to start."
+      },
+      "sources": [
+        {
+          "title": "Lost Demos · track names and running times",
+          "publisher": "Phoebe Bridgers / Bandcamp",
+          "url": "https://phoebebridgers.bandcamp.com/album/lost-demos",
+          "published_date": null,
+          "event_date": "2026-12-16",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Phoebe Bridgers releases the Lost Weekend demos",
+          "publisher": "Pitchfork",
+          "url": "https://pitchfork.com/story/phoebe-bridgers-drops-dozens-of-lost-weekend-demos/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The phone pouches at Berlin’s Uber Arena",
+          "publisher": "Gazet Magazine",
+          "url": "https://gazetmagazine.com/stories/phoebe-bridgers-lost-weekend-demos-usb-berlin-phone-free-tour",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "From three European concerts to the public album",
+          "publisher": "FLOOD",
+          "url": "https://floodmagazine.com/238209/phoebe-bridgers-47-song-lost-demos-collection/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "How concertgoers found the USB drives",
+          "publisher": "Stereogum",
+          "url": "https://stereogum.com/2535870/phoebe-bridgers-concertgoers-receive-lost-weekend-demos-on-usbs-in-yondr-pouches/news",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The digital release of Lost Demos",
+          "publisher": "Stereogum",
+          "url": "https://stereogum.com/2542109/phoebe-bridgers-lost-demos-are-now-on-streaming/news",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A close reading of I Can’t Wait",
+          "publisher": "Pitchfork",
+          "url": "https://pitchfork.com/reviews/phoebe-bridgers-i-cant-wait/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The announcement of Lost Weekend and the tour",
+          "publisher": "Pitchfork",
+          "url": "https://pitchfork.com/news/phoebe-bridgers-returns-with-new-album-lost-weekend/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A review of the original Lost Weekend",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/music/2026/aug/05/phoebe-bridgers-lost-weekend-review-long-awaited-return-is-a-thrilling-daring-study-in-dislocation",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A review of a phone-free concert",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/music/2026/nov/27/phoebe-bridgers-review-co-op-live-manchester",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A portrait of Phoebe Bridgers and her collaborators",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/music/2026/aug/08/phoebe-bridgers-songwriter-taylor-swift",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Phoebe Bridgers / Dead Oceans · Bandcamp",
+      "media": {
+        "asset": "assets/phoebe-bridgers-lost-demos-20261216-fallback.svg",
+        "origin_url": "https://phoebebridgers.bandcamp.com/album/lost-demos",
+        "external_image_url": "https://f4.bcbits.com/img/a2184049355_5.jpg",
+        "credit": "Phoebe Bridgers / Dead Oceans · Bandcamp",
+        "origin_authority": "first_party_official",
+        "alt": "《lost demos》官方封面。车厢里拉着芥末黄窗帘，左上角是一行白色手写字。",
+        "caption": "《lost demos》官方封面。车厢里拉着芥末黄窗帘，左上角是一行白色手写字。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "balun-hayabusa-station-pickup-20261220",
+      "title": "新干线配色的鞋，真要去车站取",
+      "level": "major",
+      "english": {
+        "title": "A bullet train shoe you can pick up at the station",
+        "deck": "The E5 train lends a pink line to Balun’s slip-on. Two of the three collection points are NewDays shops at stations in Tokyo.",
+        "abstract": "The E5 train lends a pink line to Balun’s slip-on. Two of the three collection points are NewDays shops at stations in Tokyo."
+      },
+      "sources": [
+        {
+          "title": "Balun SPD-01 Hayabusa and the three pickup options",
+          "publisher": "mita sneakers",
+          "url": "https://features.mita-sneakers.co.jp/item/balun-spd-01-x-hayabusa-jr-east-limited-edition/",
+          "published_date": null,
+          "event_date": "2026-12-20",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "A new travel project with IShowSpeed and Balun",
+          "publisher": "JR East",
+          "url": "https://www.jreast.co.jp/info/2026/ueno_j/20261214_u01.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Railway colours on an IShowSpeed shoe",
+          "publisher": "Time Out Tokyo",
+          "url": "https://www.timeout.com/tokyo/news/wear-bullet-trains-on-your-feet-with-ishowspeeds-new-shoe-collab-with-jr-east-121526",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "How the E5 colours sit on the foam upper",
+          "publisher": "Sole Retriever",
+          "url": "https://www.soleretriever.com/sneaker-release-dates/balun/other/balun-spd-01-jr-east-hayabusa-spd012701-716",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The 20 December Hayabusa release",
+          "publisher": "Sneaker Bar Detroit",
+          "url": "https://sneakerbardetroit.com/jr-east-balun-spd-01-hayabusa/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "IShowSpeed unveils the railway collaboration",
+          "publisher": "Dexerto",
+          "url": "https://www.dexerto.com/youtube/ishowspeed-reveals-japanese-bullet-train-inspired-shoes-theyre-selling-out-fast-3437255/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Where the line turns on the SPD-01",
+          "publisher": "Kicks and Grips",
+          "url": "https://kicksandgrips.com/news/ishowspeed-s-balun-spd-01-gets-a-bullet-train-inspired-makeover",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Balun’s first project with JR East",
+          "publisher": "SelectaBisSo",
+          "url": "https://selectabisso.com/en/ishowspeed-partners-with-jr-east-on-an-SPD-01-balun-inspired-by-the-famous-Japanese-shinkansen./",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "E5 technical and service history",
+          "publisher": "JR East",
+          "url": "https://www.jreast.co.jp/train/shinkan/e5.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The original E5 train design brief",
+          "publisher": "JR East",
+          "url": "https://www.jreast.co.jp/id/press/2008/20090112.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The E5 on a delivery carton",
+          "publisher": "JR East",
+          "url": "https://www.jreast.co.jp/press/2021/20210819_ho02.pdf",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Balun × JR East / mita sneakers",
+      "media": {
+        "asset": "assets/balun-hayabusa-station-pickup-20261220-fallback.svg",
+        "origin_url": "https://features.mita-sneakers.co.jp/item/balun-spd-01-x-hayabusa-jr-east-limited-edition/",
+        "external_image_url": "https://features.mita-sneakers.co.jp/wp/wp-content/uploads/2026/12/1-8.jpg",
+        "credit": "Balun × JR East / mita sneakers",
+        "origin_authority": "first_party_official",
+        "alt": "mita sneakers 发布的合作视觉，IShowSpeed 单手撑在 E5 系车头造型上，背景从青色过渡到洋红。",
+        "caption": "mita sneakers 发布的合作视觉，IShowSpeed 单手撑在 E5 系车头造型上，背景从青色过渡到洋红。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "mika-ninagawa-alive-with-shadows-20261217",
+      "title": "蜷川实花的两束花，只有一束会谢",
+      "level": "major",
+      "english": {
+        "title": "Only some of Mika Ninagawa’s flowers will fade",
+        "deck": "Real and artificial flowers share an installation at the Grand Palais. A return visit could yield a different picture.",
+        "abstract": "Real and artificial flowers share an installation at the Grand Palais. A return visit could yield a different picture."
+      },
+      "sources": [
+        {
+          "title": "Mika Ninagawa with EiM · Alive with Shadows",
+          "publisher": "Grand Palais",
+          "url": "https://www.grandpalais.fr/en/program/mika-ninagawa-eim-alive-shadows",
+          "published_date": null,
+          "event_date": "2026-12-16",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Au Grand Palais, Mika Ninagawa agrandit le cadre",
+          "publisher": "Luxsure",
+          "url": "https://www.luxsure.fr/2026/12/12/mika-ninagawa-eim-alive-with-shadows-grand-palais/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mika Ninagawa au Grand Palais : la couleur et ses ombres",
+          "publisher": "Le Japon à Paris",
+          "url": "https://www.lejapon.paris/exposition/mika-ninagawa/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mika Ninagawa, Alive with Shadows, at the Grand Palais",
+          "publisher": "TFWSA",
+          "url": "https://www.tfwsa.or.jp/post/mika-ninagawa-grand-palais-alive-with-shadows",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mika Ninagawa on Life, Death and Desire",
+          "publisher": "Tokyo Weekender",
+          "url": "https://www.tokyoweekender.com/art_and_culture/mika-ninagawa-photography-films/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mika Ninagawa: Expressions of vivid transience",
+          "publisher": "The Japan Times / Sustainable Japan",
+          "url": "https://sustainable.japantimes.com/magazine/vol17/17-01",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mirror, mirror, mirror Mika Ninagawa",
+          "publisher": "Time Out Tokyo",
+          "url": "https://www.timeout.com/tokyo/art/mirror-mirror-mirror-mika-ninagawa",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mika Ninagawa exhibition at the Grand Palais: our photos and our review",
+          "publisher": "Arts in the City",
+          "url": "https://www.arts-in-the-city.com/en/274512-exposition-mika-ninagawa-with-eim-alive-with-shadows-au-grand-palais",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A Tunnel of Flowers at the Grand Palais: Mika Ninagawa’s Colorful Exhibition",
+          "publisher": "La Pistache Paris",
+          "url": "https://lapistacheparis.com/en/exhibitions/mika-ninagawa-exhibition-grand-palais-paris/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mika Ninagawa au Grand Palais : une exposition haute en couleur de l'artiste japonaise - nos photos",
+          "publisher": "Sortiraparis",
+          "url": "https://www.sortiraparis.com/arts-culture/exposition/articles/351131-mika-ninagawa-au-grand-palais-une-exposition-haute-en-couleur-de-l-artiste-japonaise-nos-photos",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mika Ninagawa with EiM: Alive with Shadows — visitor guide",
+          "publisher": "Grand Palais",
+          "url": "https://www.grandpalais.fr/sites/default/files/2026-12/document_guide_visite_exposition_mika_ninagawa_alive_with_shadows_grandpalais_2026.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "De la photographie à l'expérience immersive, l'exposition de Mika Ninagawa ouvre ses portes au Grand Palais",
+          "publisher": "Grand Palais",
+          "url": "https://www.grandpalais.fr/fr/magazine/de-la-photographie-lexperience-immersive-lexposition-de-mika-ninagawa-ouvre-ses-portes-au",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "© Mika Ninagawa, Courtesy of Tomio Koyama Gallery / Grand Palais",
+      "media": {
+        "asset": "assets/mika-ninagawa-alive-with-shadows-20261217-fallback.svg",
+        "origin_url": "https://www.grandpalais.fr/en/program/mika-ninagawa-eim-alive-shadows",
+        "external_image_url": "https://www.grandpalais.fr/sites/default/files/styles/w600_cropped/public/medias/images/2026-12/visuel_installation_mika_ninagawa_exposition_grandpalais_2026.jpg?itok=_7QJNOUP",
+        "credit": "© Mika Ninagawa, Courtesy of Tomio Koyama Gallery / Grand Palais",
+        "origin_authority": "first_party_official",
+        "alt": "《Alive with Shadows》巴黎展览图像，强光从一层层悬挂的彩色珠串间透过。",
+        "caption": "《Alive with Shadows》巴黎展览图像，强光从一层层悬挂的彩色珠串间透过。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "stray-kids-skz-replay-pt2-20261217",
+      "title": "Stray Kids 把散在视频里的歌，编成了一张有曲序的唱片",
+      "level": "major",
+      "english": {
+        "title": "Stray Kids give scattered songs a running order",
+        "deck": "The track list for SKZ-REPLAY 2026 Pt.2 gives a Korean version, a festival arrangement and songs first shared on video a common address.",
+        "abstract": "The track list for SKZ-REPLAY 2026 Pt.2 gives a Korean version, a festival arrangement and songs first shared on video a common address."
+      },
+      "sources": [
+        {
+          "title": "SKZ-REPLAY 2026 Pt.2 · online cover",
+          "publisher": "JYP Entertainment",
+          "url": "https://straykids.jype.com/notice/k2gvwhk1?NoticeNumber=1476",
+          "published_date": null,
+          "event_date": "2026-12-17",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Stray Kids \"SKZ-REPLAY 2026 Pt.2\" Coming Soon",
+          "publisher": "JYP Entertainment / Stray Kids official site",
+          "url": "https://straykids.jype.com/notice/cjv2ia77?NoticeNumber=1474",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Stray Kids release 21-track album SKZ-REPLAY 2026 Pt.2 for STAY",
+          "publisher": "ChosunBiz",
+          "url": "https://biz.chosun.com/en/en-entertainment/2026/12/17/ECUSRLCO4ZDSHKYKXNPLQHOR2U/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Stray Kids to Release Digital Album With Unreleased Self-Composed Songs Dec. 17",
+          "publisher": "Maeil Business Newspaper / MK",
+          "url": "https://www.mk.co.kr/en/musics/12226797",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Stray Kids reveals the track list for 'SKZ-REPLAY 2026 Pt.2'",
+          "publisher": "Billboard Brasil",
+          "url": "https://billboard.com.br/stray-kids-skz-replay-2026-pt-2-tracklist/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "How K-Pop Helped Me Connect With My Daughter",
+          "publisher": "TIME",
+          "url": "https://time.com/6837507/k-pop-mother-daughter-bond-essay/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Affective Participation From the In-Between: The Platformization of K-Pop Fandom",
+          "publisher": "Social Media + Society / SAGE",
+          "url": "https://journals.sagepub.com/doi/abs/10.1177/20563051251351390?af=R",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "K-pop Fans’ Reaction Videos and Their Implications for Korean Language Learning",
+          "publisher": "International Journal of Korean Studies",
+          "url": "https://icks.org/wp-content/uploads/2025/03/2018FW-6.pdf",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Stray Kids to drop digital album next week",
+          "publisher": "The Korea Herald",
+          "url": "https://www.koreaherald.com/article/10966546",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Stray Kids brings 21 fan favorites to streaming as year-end gift",
+          "publisher": "The Korea Times",
+          "url": "https://www.koreatimes.co.kr/amp/entertainment/k-pop/20261217/stray-kids-brings-21-fan-favorites-to-streaming-as-year-end-gift",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Track listing for SKZ-REPLAY 2026 Pt.2",
+          "publisher": "KBS World",
+          "url": "https://world.kbs.co.kr/service/contents_view.htm?board_seq=473401&id=&lang=k&menu_cate=enternews",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Stray Kids · Staying Power",
+          "publisher": "Rolling Stone UK",
+          "url": "https://www.rollingstone.co.uk/music/stray-kids-staying-in-power-interview-rolling-stone-uk-photos-43118/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "SKZ-REPLAY 2026 Pt.1 · release notes",
+          "publisher": "Genie",
+          "url": "https://www.genie.co.kr/detail/albumInfo?axnm=87956527",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "JYP Entertainment / Stray Kids",
+      "media": {
+        "asset": "assets/stray-kids-skz-replay-pt2-20261217-fallback.svg",
+        "origin_url": "https://straykids.jype.com/notice/k2gvwhk1?NoticeNumber=1476",
+        "external_image_url": "https://d1meds70430yck.cloudfront.net/images/2026/12/10/gAAAAABrGf9s7h6xcy8gDqXgVnCLrHJ-Ay1W1vEJnCqdjIRweTJK4ttuI_nzI6By26hkLvCJyCDpt5nznjHxIHhLc-Q2bGO-9L_njS7A5dTBSPx-qsuJyptwFi4gzHWwnNuwugTjcMhPKWdCrh3dOu6Wvkykd98Zpw%3D%3D/30b0b829cd84ccd0e4a66ae4c6a29cebf43d89ef.jpg",
+        "credit": "JYP Entertainment / Stray Kids",
+        "origin_authority": "first_party_official",
+        "alt": "JYP 公开的数字专辑封面，红色标题下，一盒磁带露出两枚白色轴心。",
+        "caption": "JYP 公开的数字专辑封面，红色标题下，一盒磁带露出两枚白色轴心。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "verdy-dsmg-holiday-second-entry-20261217",
+      "title": "VERDY 的第二批到了银座，抽中的只是进门的顺序",
+      "level": "major",
+      "english": {
+        "title": "At Dover Street Market Ginza, a ticket gets you a place in line",
+        "deck": "VERDY’s second holiday release has arrived in Ginza. The small print on the entry ticket explains why two apparently identical shopping trips can end differently.",
+        "abstract": "VERDY’s second holiday release has arrived in Ginza. The small print on the entry ticket explains why two apparently identical shopping trips can end differently."
+      },
+      "sources": [
+        {
+          "title": "Holiday releases and Ginza entry notice",
+          "publisher": "Dover Street Market Ginza",
+          "url": "https://ginza.doverstreetmarket.com/pages/new-items",
+          "published_date": null,
+          "event_date": "2026-12-17",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "The second Verdy Holidays delivery",
+          "publisher": "Yakkun",
+          "url": "https://yakkun-fashion.jp/verdy-holidays-at-dsm-drop2/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The two-part DSM release in Japan",
+          "publisher": "Sneaker Hack",
+          "url": "https://sneakerhack.com/archives/295881",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "How the first holiday delivery was organised",
+          "publisher": "CDG Freak",
+          "url": "https://cdg-freak.com/news/verdy-holidays-at-dsm-cdg-wallet-2026/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The characters and collaborators in the holiday collection",
+          "publisher": "Hypebeast",
+          "url": "https://hypebeast.com/2026/12/verdy-holidays-dsm-collaboration-release-info",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Angelo Baque interviews VERDY about his first exhibition",
+          "publisher": "i-D",
+          "url": "https://i-d.co/article/verdy-interview/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The weekly rhythm of VERDY’s London installation",
+          "publisher": "i-D",
+          "url": "https://i-d.co/article/verdy-gift-shop-interview-dover-street-market-london/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "VERDY on the beginnings of Girls Don’t Cry and Wasted Youth",
+          "publisher": "Complex",
+          "url": "https://uk.complex.com/style/a/aria-hughes/verdy-girls-dont-cry-wasted-youth-interview",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "An interview on the origins of Otsumo Plaza",
+          "publisher": "Hypebeast Japan",
+          "url": "https://hypebeast.com/jp/2023/11/verdy-otsumo-plaza-interview",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "VERDY talks through his personal objects",
+          "publisher": "Hypebeast",
+          "url": "https://hypebeast.com/2022/1/essentials-verdy",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "VERDY on magazines, drink cans and local mentors",
+          "publisher": "Mastered",
+          "url": "https://mastered.jp/feature/wassup-verdy/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "VERDY and Plateau in Taiwan",
+          "publisher": "PPAPER",
+          "url": "https://www.ppaper.net/verdy-wasted-youth-plateau/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "VERDY / Dover Street Market Ginza",
+      "media": {
+        "asset": "assets/verdy-dsmg-holiday-second-entry-20261217-fallback.svg",
+        "origin_url": "https://ginza.doverstreetmarket.com/pages/new-items",
+        "external_image_url": "https://cdn.shopify.com/s/files/1/0568/0598/2286/files/hut_1e78a770-526c-4f0e-9289-40ed23c6f4e4.jpg?v=1797264288&width=2232",
+        "credit": "VERDY / Dover Street Market Ginza",
+        "origin_authority": "first_party_official",
+        "alt": "银座店第二批发售公告配图，黑白角色探出身子，手搭在 Dover Street Market 的屋顶标志上。",
+        "caption": "银座店第二批发售公告配图，黑白角色探出身子，手搭在 Dover Street Market 的屋顶标志上。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "apple-home-collection-lg-indoor-cam-20261216",
+      "title": "回家以后，客厅里的摄像头低下了头",
+      "level": "major",
+      "english": {
+        "title": "The camera that looks down when you get home",
+        "deck": "Apple and LG give an indoor camera a small, legible gesture. Someone sitting across the room can see the lens turn away.",
+        "abstract": "Apple and LG give an indoor camera a small, legible gesture. Someone sitting across the room can see the lens turn away."
+      },
+      "sources": [
+        {
+          "title": "The first seven Home Collection accessories go on sale",
+          "publisher": "Apple Newsroom",
+          "url": "https://www.apple.com/newsroom/2026/12/apple-home-collection-available-starting-today/",
+          "published_date": null,
+          "event_date": "2026-12-16",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "US pricing and availability for LG home accessories",
+          "publisher": "LG Electronics",
+          "url": "https://www.lg.com/us/newsroom/home-appliance/lg-electronics-announces-us-pricing-and-availability-for-new-smart-home-accessories-designed-in-collaboration-with-apple",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Introducing Apple Home Collection",
+          "publisher": "Apple Newsroom",
+          "url": "https://www.apple.com/newsroom/2026/10/introducing-apple-home-collection-a-new-lineup-of-smart-home-accessories/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The wired doorbell and its two views",
+          "publisher": "LG Electronics",
+          "url": "https://www.lg.com/us/smart-home-doorbells/lg-twmb2w25s-video-doorbell-wired",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Seven Apple Home products reach shops",
+          "publisher": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/16/seven-apple-home-collection-products-now-available-including-smart-lock/?extended-comments=1",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "New controls and software for Apple Home",
+          "publisher": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/15/apple-home-gets-upgraded-in-two-ways-with-ios-27-3/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "First impressions of the LG accessories",
+          "publisher": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/15/apple-home-collection-first-impressions-of-lgs-thermostat-and-indoor-camera/?extended-comments=1",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "How the LG smart thermostat uses occupancy",
+          "publisher": "Apple Store",
+          "url": "https://www.apple.com/shop/product/hsmz2zm/a/lg-smart-thermostat?fnode=b33ea2cee65481eb2e3d2168b0604626f64187ccc9ae512ced0b4003f8b49cbc3b170c5f116de80056fea21cdca4259b6919afe7f2fc7649d63025c14457ecd84336530276abb3ba1d37d8c81c882263d9d6a9c1c71a21eb16454e9ad89dc392275c5d110621bd89c43b0f76ef4cee6f18a6fb03d475fbedc151404e6622b3df",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The announced retail schedule for Apple Home",
+          "publisher": "Engadget",
+          "url": "https://www.engadget.com/2346239/apple-home-collection-available/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Designing the Home Collection thermostat",
+          "publisher": "Schneider Electric",
+          "url": "https://www.se.com/us/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-Apple-introduce-new-Smart-Thermostat-for-Apple-Home-Collection-and-Power-Mount-for-Apple-HomeView-6ace285bd7d9c046b800dc00/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The sleep position of an indoor camera",
+          "publisher": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/11/12/apple-home-collection-cameras-can-be-ordered-starting-friday",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A closer look at the LG hardware line",
+          "publisher": "AppleInsider",
+          "url": "https://appleinsider.com/articles/26/12/15/hands-on-lgs-apple-home-collection-hardware-are-promising-starts",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Apple Newsroom · Apple / LG Electronics",
+      "media": {
+        "asset": "assets/apple-home-collection-lg-indoor-cam-20261216-fallback.svg",
+        "origin_url": "https://www.apple.com/newsroom/2026/12/apple-home-collection-available-starting-today/",
+        "external_image_url": "https://www.apple.com/newsroom/images/2026/12/apple-home-collection-available-starting-today/article/Apple-Home-Collection-LG-accessories_big.jpg.large.jpg",
+        "credit": "Apple Newsroom · Apple / LG Electronics",
+        "origin_authority": "first_party_official",
+        "alt": "Apple Home Collection 的门锁、室内摄像头和可视门铃。中间白色支架上的黑色圆盘是镜头。",
+        "caption": "Apple Home Collection 的门锁、室内摄像头和可视门铃。中间白色支架上的黑色圆盘是镜头。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "mcdonalds-japan-kimetsu-crew-set-20261217",
+      "title": "三个人凑齐一份巨无霸套餐，伊之助还是没穿上衣",
+      "level": "signal",
+      "english": {
+        "title": "Three figures make a meal, and Inosuke still skips the shirt",
+        "deck": "McDonald’s Japan turns a burger, fries and a drink into three tiny storage boxes. One member of the crew has taken liberties with the uniform.",
+        "abstract": "McDonald’s Japan turns a burger, fries and a drink into three tiny storage boxes. One member of the crew has taken liberties with the uniform."
+      },
+      "sources": [
+        {
+          "title": "Crew Set · contents, draw and collection dates",
+          "publisher": "McDonald’s Japan",
+          "url": "https://www.mcdonalds.co.jp/company/news/2026/1214a/",
+          "published_date": null,
+          "event_date": "2026-12-17",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "How the three figures are arranged",
+          "publisher": "GAME Watch",
+          "url": "https://game.watch.impress.co.jp/docs/news/2164219.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A Big Mac meal in three parts",
+          "publisher": "Gourmet Watch",
+          "url": "https://gourmet.watch.impress.co.jp/docs/news/2164205.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Reaction to the draw and resale concerns",
+          "publisher": "J-CAST",
+          "url": "https://www.j-cast.com/2026/12/16519872.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Fans notice Inosuke’s missing uniform shirt",
+          "publisher": "Mynavi News",
+          "url": "https://news.mynavi.jp/article/20261215-5548820/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Who can enter the Japanese app draw",
+          "publisher": "Restaurant News Tokyo",
+          "url": "https://restaurantnews.tokyo/archives/71594",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The first collaboration and its television spot",
+          "publisher": "MANTANWEB",
+          "url": "https://en.mantan-web.jp/e_article/20261211dog00m200120000a.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Why the set is being sold by draw",
+          "publisher": "SoraNews24",
+          "url": "https://soranews24.com/2026/12/15/mcdonalds-japan-partners-with-demon-slayer-kimetsu-no-yaiba-for-exclusive-anime-figure-set-vid/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Purchase limits on the earlier sticker sets",
+          "publisher": "ITmedia",
+          "url": "https://www.itmedia.co.jp/news/article/2103/05/1210305113/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The March 2021 Happy Meal stickers",
+          "publisher": "Demon Slayer official site",
+          "url": "https://kimetsu.com/anime//news/?id=56533",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The anniversary uniforms in September 2021",
+          "publisher": "Demon Slayer official site",
+          "url": "https://kimetsu.com/anime/news/?id=58368",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Design changes for the second sticker collection",
+          "publisher": "Food Industry Newspaper",
+          "url": "https://www.ssnp.co.jp/foodservice/215820/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "McDonald’s Japan · © Koyoharu Gotoge / SHUEISHA, Aniplex, ufotable",
+      "media": {
+        "asset": "assets/mcdonalds-japan-kimetsu-crew-set-20261217-fallback.svg",
+        "origin_url": "https://www.mcdonalds.co.jp/company/news/2026/1214a/",
+        "external_image_url": "https://www.mcdonalds.co.jp/media_library/40258/file.jpg?20261214110459",
+        "credit": "McDonald’s Japan · © Koyoharu Gotoge / SHUEISHA, Aniplex, ufotable",
+        "origin_authority": "first_party_official",
+        "alt": "日本麦当劳公布的三件套海报。炭治郎、善逸、伊之助分别抱着巨无霸、薯条和饮料。",
+        "caption": "日本麦当劳公布的三件套海报。炭治郎、善逸、伊之助分别抱着巨无霸、薯条和饮料。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "aga-pokrywka-micromancy-20261217",
+      "title": "里加今晚的火星故事，把独角戏分给了两种生命",
+      "level": "major",
+      "english": {
+        "title": "In Riga, two forms of life share a one-person show",
+        "deck": "Aga Pokrywka opens Micromancy with a live story about a solitary astronaut and an unlikely companion. Later visitors will meet a fragment of a film.",
+        "abstract": "Aga Pokrywka opens Micromancy with a live story about a solitary astronaut and an unlikely companion. Later visitors will meet a fragment of a film."
+      },
+      "sources": [
+        {
+          "title": "Visions and Prophecies of the Future – Aga Pokrywka’s Immersive Exhibition “Micromancy” to Open at RIXC Gallery",
+          "publisher": "Liepāja 2027",
+          "url": "https://liepaja2027.lv/en/news/visions-and-prophecies-of-the-future-aga-pokrywkas-immersive-exhibition-micromancy-to-open-at-rixc-gallery/",
+          "published_date": null,
+          "event_date": "2026-12-17",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Aga Pokrywka presents Micromancy at RIXC Gallery",
+          "publisher": "European Media Art Platform (EMAP)",
+          "url": "https://emare.eu/news-events/aga-pokrywka-presents-micromancy-at-rixc-gallery",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Aga Pokrywka",
+          "publisher": "HIAP",
+          "url": "https://www.hiap.fi/resident/aga-pokrywka/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Agnieszka Pokrywka",
+          "publisher": "Imagining Godzilla",
+          "url": "https://imagininggodzilla.fi/agnieszka-pokrywka/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Ferment Radio",
+          "publisher": "The Centre for the Social Study of Microbes, University of Helsinki",
+          "url": "https://www.socialmicrobes.org/ferment-radio/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Exploring the biology of cyanobacteria in life support systems on Mars",
+          "publisher": "Frontiers in Astronomy and Space Sciences",
+          "url": "https://www.frontiersin.org/journals/astronomy-and-space-sciences/articles/10.3389/fspas.2026.1853934/full",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Planetary Protection",
+          "publisher": "NASA Office of Safety and Mission Assurance",
+          "url": "https://sma.nasa.gov/sma-disciplines/planetary-protection",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "An Unexpected Facet of Extremophiles: Their Aesthetic Potential in Artistic Expression",
+          "publisher": "Microbial Biotechnology",
+          "url": "https://enviromicro-journals.onlinelibrary.wiley.com/doi/full/10.1111/1751-7915.70236",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Filmmakers Collaborate to Reveal New Perspectives on the Microscopic World of Bacteria",
+          "publisher": "Renewable and Sustainable Energy Institute, University of Colorado Boulder",
+          "url": "https://www.colorado.edu/rasei/2022/07/07/filmmakers-collaborate-reveal-new-perspectives-microscopic-world-bacteria",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "MELiSSA Pilot Plant",
+          "publisher": "Universitat Autònoma de Barcelona, MELiSSA Pilot Plant",
+          "url": "https://webs.uab.cat/melissapilotplant/en/the-melissa-pilot-plant/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Aga Pokrywka’s residency at RIXC",
+          "publisher": "European Media Art Platform",
+          "url": "https://emare.eu/news-events/aga-pokrywka-rixc",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "RIXC publicity photograph · Liepāja 2027 Foundation",
+      "media": {
+        "asset": "assets/aga-pokrywka-micromancy-20261217-fallback.svg",
+        "origin_url": "https://liepaja2027.lv/en/news/visions-and-prophecies-of-the-future-aga-pokrywkas-immersive-exhibition-micromancy-to-open-at-rixc-gallery/",
+        "external_image_url": "https://liepaja2027.lv/wp-content/uploads/2026/12/rixc-publicitates-attels_1-1296x728.jpg",
+        "credit": "RIXC publicity photograph · Liepāja 2027 Foundation",
+        "origin_authority": "first_party_official",
+        "alt": "RIXC 为《Micromancy》发布的宣传照，灰褐色的起伏地面上方留着一线粉色天光。",
+        "caption": "RIXC 为《Micromancy》发布的宣传照，灰褐色的起伏地面上方留着一线粉色天光。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    }
+  ]
+}
