@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="换个地方看，Culture and Taste 原创编辑封面">
+<rect y="350" width="900" height="850" fill="#FFD383"/>
+<g transform="rotate(-18 450 840)" fill="none">
+<path d="M-10 190v1500 M228 190v1500 M466 190v1500 M704 190v1500 M942 190v1500 M-220 470h1400 M-220 708h1400 M-220 946h1400 M-220 1184h1400" stroke="#253876" stroke-width="44"/>
+<path d="M-10 190v1500 M228 190v1500 M466 190v1500 M704 190v1500 M942 190v1500 M-220 470h1400 M-220 708h1400 M-220 946h1400 M-220 1184h1400" stroke="#FFF6E3" stroke-width="8"/>
+<path d="M109 190v1500 M347 190v1500 M585 190v1500 M823 190v1500 M-220 351h1400 M-220 589h1400 M-220 827h1400 M-220 1065h1400 M-220 1303h1400" stroke="#D54328" stroke-width="13"/>
+</g>
+<path d="M-90 1090Q150 695 345 705Q568 717 643 566Q705 413 961 388V-50H-90Z" fill="#18296D"/>
+<g fill="#FFF6E3" font-family="sans-serif">
+<text x="59" y="93" font-size="32" font-weight="700" letter-spacing="3">CULTURE &amp; TASTE</text>
+<text x="842" y="93" text-anchor="end" font-size="24">17 DEC 2026</text>
+<path d="M60 130H840" stroke="#FFF6E3" stroke-width="2"/>
+<text x="51" y="302" font-size="141" font-weight="700" letter-spacing="7">换个地方看</text>
+<text x="63" y="386" font-size="37" letter-spacing="4">A CHANGE OF SCENE</text>
+</g>
+<path d="M-28 976 Q175 674 347 686 Q576 696 625 554 Q711 365 950 371" fill="none" stroke="#FFF6E3" stroke-width="4" stroke-dasharray="12 10"/>
+<path d="M-28 1205V990L583 1205Z" fill="#D54328"/>
+<path d="M0 1015L513 1198" stroke="#FFF6E3" stroke-width="3" stroke-dasharray="12 10"/>
+<circle cx="125" cy="1120" r="44" fill="#18296D" stroke="#FFF6E3" stroke-width="4"/>
+<path d="M113 1108l24 24m-24 0 24-24" stroke="#FFF6E3" stroke-width="5"/>
+</svg>
