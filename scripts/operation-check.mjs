@@ -6,9 +6,9 @@ import { validateSourceLibrary } from './lib/source-library.mjs';
 const { values } = parseArgs({ options: { 'automation-file': { type: 'string' } } });
 const policy = await readJson('automation/daily-policy.json');
 const issues = [];
-const times = [policy.schedule.start_time, ...policy.schedule.recovery_check_times, policy.schedule.final_check_time];
-const expected = policy.schedule.scheduler_hours.map(hour => `${String(hour).padStart(2, '0')}:00`);
-if (JSON.stringify(times) !== JSON.stringify(expected)) issues.push('INTERNAL_SCHEDULE_DRIFT');
+if (policy.schedule.start_time !== '11:00' || JSON.stringify(policy.schedule.scheduler_hours) !== '[11]'
+  || policy.schedule.recovery_check_times?.length !== 0 || policy.schedule.recover_when_current_candidate_missing !== false
+  || policy.schedule.final_check_time !== undefined || policy.schedule.preview_collection_deadline !== '18:00') issues.push('INTERNAL_SCHEDULE_DRIFT');
 if (policy.timezone !== 'Asia/Shanghai' || policy.output.deploy_production !== false || policy.output.modify_pages_settings !== false || policy.output.modify_legacy_repository !== false) issues.push('AUTHORITY_DRIFT');
 if (policy.editorial?.formal_story_count !== 10
   || policy.editorial?.exact_count_effective_from !== '2026-10-12'
@@ -39,7 +39,7 @@ if (values['automation-file']) {
   const recurrence = config.match(/^rrule = "([^"]+)"/m)?.[1];
   if (!recurrence || !checkSchedule(policy, recurrence)) issues.push('SCHEDULER_DRIFT');
   if (!/^status = "ACTIVE"$/m.test(config)) issues.push('SCHEDULER_NOT_ACTIVE');
-  if (!config.includes('npm run ops:state') || !config.includes('automation/daily-policy.json')) issues.push('SCHEDULER_RUNBOOK_DRIFT');
+  if (!config.includes('scripts/daily-run.mjs') || !config.includes('--hour 11') || !config.includes('npm run ops:state') || !config.includes('automation/daily-policy.json')) issues.push('SCHEDULER_RUNBOOK_DRIFT');
 }
 console.log(JSON.stringify({ status: issues.length ? 'FAIL' : 'PASS', issues, scheduler_checked: Boolean(values['automation-file']) }, null, 2));
 if (issues.length) process.exitCode = 1;

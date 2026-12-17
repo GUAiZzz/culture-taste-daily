@@ -67,7 +67,7 @@ From 2026-10-28, the first ordinary current-day release requires **at least ten*
 
 The daily radar is a bounded selection, not the complete issue index. When an issue contains stories outside the radar, declare each such story's category in `reading-locale.public.json` under `stories.<story-id>.category`. The value must be one of the four approved categories, and it must agree with the radar if both specify one. This keeps the radar within its existing policy limit without dropping articles from the reader or archive.
 
-This does not change the explicitly authorized historical supplements: each retains exactly ten formal articles and ten qualifying sources per article. Published baseline fingerprints, historical originals, privacy, rights and source requirements stay protected. The existing five checkpoints, 15:00 Production deadline, 18:00 reconciliation boundary, Preview authority and Production-disabled status are unchanged by A3; schedule restructuring is separate work.
+This does not change the explicitly authorized historical supplements: each retains exactly ten formal articles and ten qualifying sources per article. Published baseline fingerprints, historical originals, privacy, rights and source requirements stay protected. The separate 2026-12-17 scheduling decision sets one 11:00 run. The 15:00 Production deadline, 18:00 reconciliation boundary, Preview authority and Production-disabled status remain unchanged.
 
 ## Implemented scope and pending operations
 

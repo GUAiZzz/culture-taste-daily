@@ -18,7 +18,7 @@ const blockers = [...daily.blockers];
 if (!isAuthorizedHistoricalDate(authorization, date) || date > shanghaiDate(now)) blockers.push('HISTORICAL_AUTHORITY');
 if (identity.dirty) blockers.push('DIRTY_WORKTREE');
 const localTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
-if (localTime >= policy.schedule.final_check_time) blockers.push('FINAL_CHECKPOINT_RECONCILIATION_ONLY');
+if (localTime >= policy.schedule.preview_collection_deadline) blockers.push('FINAL_CHECKPOINT_RECONCILIATION_ONLY');
 if (isAuthorizedHistoricalDate(authorization, date)) {
   if (git(['ls-tree', 'origin/preview-build-v1', '--', `src/issues/${date}/issue-manifest.public.json`])) blockers.push('HISTORICAL_ALREADY_LIVE');
 }

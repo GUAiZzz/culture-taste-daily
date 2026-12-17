@@ -70,7 +70,7 @@ test("an existing current candidate remains repairable after 09:30 and before 15
   assert.equal(report.shanghai_now, "2026-09-01T12:15:00+08:00");
   assert.equal(report.status, "READY_FOR_DRY_RUN");
   assert.equal(report.candidate_action, "repair_or_refresh_existing_candidate");
-  assert.equal(report.schedule.recover_when_current_candidate_missing, true);
+  assert.equal(report.schedule.recover_when_current_candidate_missing, false);
 });
 
 test("date semantics use A1 prospectively without reclassifying the historical window", async () => {
@@ -133,8 +133,9 @@ test("daily policy separates authorized Preview from production and repository s
   assert.equal(policy.failure.allow_partial_publish, false);
   assert.equal(policy.schedule.research_lock_deadline, "15:00");
   assert.equal(policy.schedule.start_time, "11:00");
-  assert.deepEqual(policy.schedule.recovery_check_times, ["13:00", "15:00", "17:00"]);
-  assert.equal(policy.schedule.recover_when_current_candidate_missing, true);
+  assert.deepEqual(policy.schedule.scheduler_hours, [11]);
+  assert.deepEqual(policy.schedule.recovery_check_times, []);
+  assert.equal(policy.schedule.recover_when_current_candidate_missing, false);
   assert.equal(policy.schedule.research_lock_deadline_effective_from, "2026-08-26");
   assert.equal(policy.schedule.historical_research_lock_deadline, "08:30");
   assert.deepEqual(policy.official_image_gate, {
@@ -283,10 +284,10 @@ test("daily preflight verifies the existing manual-only Preview and privacy defe
   assert.equal(report.base_ref, "preview-build-v1");
   assert.deepEqual(report.schedule, {
     primary: "11:00",
-    recovery_checks: ["13:00", "15:00", "17:00"],
+    recovery_checks: [],
     deadline: "08:30",
     preview_collection_deadline: "18:00",
-    recover_when_current_candidate_missing: true,
+    recover_when_current_candidate_missing: false,
   });
 });
 

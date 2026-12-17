@@ -69,7 +69,7 @@ Daily candidates cannot change shared code or dependencies. A shared technical f
 
 If online reconciliation fails, `daily:cycle` reports a fixed, non-secret diagnostic that distinguishes transport/access failures, explicit GitHub HTTP 401 or 403 responses, and ambiguous authentication output. An apparent invalid-token message alone is not conclusive: a restricted execution context can prevent network or credential-store access. Use the approved scoped execution path and recheck before changing credentials. An unavailable reconciliation still grants no publication authority; this diagnostic does not itself grant network access or guarantee unattended execution.
 
-Notify on first verified publication, missed primary delivery, material recovery progress/new blockers and the final daily result. Include last verified live date, article and read-source counts, exact remaining work and next checkpoint. A successful command with no complete issue is not a successful daily publication.
+The single daily start at 11:00 Shanghai time processes the full issue. No additional tasks run at the 15:00 and 18:00 deadlines. Return one result with the verified live date, article and read-source counts, link and any remaining work. Report a new critical blocker promptly. Keep repeated unchanged checks quiet.
 
 ## References and experiments before changes
 

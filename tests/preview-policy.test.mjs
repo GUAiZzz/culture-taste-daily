@@ -44,10 +44,12 @@ test('dated content scope rejects core, other dates, traversal, foreign reposito
   assert.ok(checkScope({ ...scope, repository: 'other/repo' }).length);
 });
 
-test('scheduler comparison catches missing recovery and weekly/day restrictions', async () => {
+test('the only daily trigger is 11:00, including weekends', async () => {
   const { checkSchedule } = await import('../scripts/lib/schedule.mjs');
-  assert.equal(checkSchedule(policy, 'RRULE:FREQ=DAILY;BYHOUR=11,13,15,17,18;BYMINUTE=0'), true);
-  for (const rule of ['RRULE:FREQ=DAILY;BYHOUR=11;BYMINUTE=0', 'RRULE:FREQ=DAILY;BYHOUR=11,13,15,17,18;BYMINUTE=0;BYDAY=MO', 'RRULE:FREQ=DAILY;INTERVAL=2;BYHOUR=11,13,15,17,18;BYMINUTE=0']) assert.equal(checkSchedule(policy, rule), false);
+  const rule = 'RRULE:FREQ=DAILY;BYHOUR=11;BYMINUTE=0';
+  assert.equal(checkSchedule(policy, rule), true);
+  for (const bad of [rule.replace('11','11,13,15,17,18'), rule.replace('11','18'), rule+';BYDAY=MO',
+    rule+';INTERVAL=2', rule+';BYMONTH=2', rule+';BYHOUR=11']) assert.equal(checkSchedule(policy,bad),false);
 });
 
 

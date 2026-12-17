@@ -24,7 +24,7 @@ production release
 
 The pipeline ends at the non-production Preview today. The production arrow remains inactive and separately gated.
 
-The daily candidate task operates before the public-source layer. It resumes a private persistent date workspace, uses `preview-build-v1` as the stable current publication container, may promote only publishable issue source to a dated branch, and follows the machine-gated Preview state machine in PREVIEW_AUTONOMY.md. The policy owns 11:00 start, 13:00/15:00/17:00 recovery and 18:00 closure. Production retains its original window and review requirements.
+The daily candidate task operates before the public-source layer. It resumes a private persistent date workspace, uses `preview-build-v1` as the stable current publication container, may promote only publishable issue source to a dated branch, and follows the machine-gated Preview state machine in PREVIEW_AUTONOMY.md. The policy owns a single 11:00 Shanghai start with an 18:00 research cutoff and no additional scheduled runs. Production retains its original window and review requirements.
 
 A separate weekly read-only task checks automation drift, deterministic QA, live publication routes, and all public source/media links. It writes no repository state and has no pull-request or deployment authority.
 

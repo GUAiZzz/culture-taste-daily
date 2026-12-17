@@ -13,9 +13,26 @@ import { REPOSITORY, RESEARCH_CHECKS, PREVIEW_BASE, shanghaiDate, policyDigest, 
 export const branchFor = date => 'automation/culture-taste-' + date;
 const repo = ['--repo', REPOSITORY];
 const operations = '.stage4/operations/';
-export const script = (name, ...args) => execFileSync(process.execPath, ['scripts/' + name + '.mjs',...args],
-  { encoding: 'utf8', stdio: 'inherit', timeout: 2000000 });
-const npm = (...args) => execFileSync('npm', args, { stdio: 'inherit', timeout: 1800000 });
+// A long CI wait and hundreds of successful tests need no model turns. Keep
+// their exit semantics and a bounded diagnostic for failures. The gate inputs,
+// full health report and technical evidence are stored by their own producers.
+export function failureSummary(stdout,stderr) {
+  const lines = (String(stdout ?? '') + '\n' + String(stderr ?? '')).split('\n').filter(Boolean);
+  const focus = lines.filter(line => /Error:|^not ok |^✖|FAIL|BLOCKED|^[ ]+"[A-Z_]+"[,]?$/.test(line));
+  return [...new Set([...focus.slice(-8),...lines.slice(-8)])].map(line=>line.slice(0,240)).join('\n').slice(-2400);
+}
+function step(name, executable, args, timeout) {
+  try {
+    execFileSync(executable,args,{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout,maxBuffer:16*1024*1024});
+    console.error('Completed',name);
+  } catch (error) {
+    if (name !== 'site-health' || error.status !== 2)
+      console.error(name,'failed',error.status ?? error.code,failureSummary(error.stdout,error.stderr));
+    throw error;
+  }
+}
+export const script = (name, ...args) => step(name, process.execPath, ['scripts/' + name + '.mjs',...args],2000000);
+const npm = (...args) => step('npm '+args.join(' '),'npm',args,1800000);
 function requireToday(date) {
   if (date !== shanghaiDate() || workspaceTimestamp().slice(11,16) >= '18:00') throw new Error('PUBLICATION_WINDOW_CLOSED');
 }
@@ -111,8 +128,10 @@ export async function verifyDelivery(date, online, execute) {
   const merged = online.prs.find(pr => pr.state === 'MERGED');
   const sha = merged.mergeCommit.oid;
   const existing = await optional(receipt);
-  const policy = await readJson('automation/daily-policy.json');
-  if (!execute && verifiedReadOnly(existing,merged,date,online.live?.source_commit,policy)) {
+  // Verify a past execution against the policy that authorized its exact head.
+  // Any new dispatch still goes through preview-resume and today's policy.
+  const originalPolicy = JSON.parse(git(['show',merged.headRefOid + ':automation/daily-policy.json']));
+  if (!execute && verifiedReadOnly(existing,merged,date,online.live?.source_commit,originalPolicy)) {
     script('preview-live','--sha',sha,'--date',date);
   } else script('preview-resume','--date',date,...(execute ? ['--execute'] : []));
   const live = await optional(operations + 'live.json');
@@ -154,7 +173,9 @@ export async function publish({ date, workspace, online, progress, mark }) {
   const reportPath = path.join(target, 'health.json');
   try { script('site-health','--scope','daily','--date',date,'--report',reportPath); }
   catch (error) { if (error.status !== 2) throw error; }
-  const health = attestHealth(await readJson(reportPath),review);
+  const checked = await readJson(reportPath);
+  console.error('Health',checked.status,'targets',checked.target_count,'browser reviews',checked.review_required_count);
+  const health = attestHealth(checked,review);
   const report = await readJson('dist/build-report.json');
   const issue = report.issues.find(item => item.issue_id === date);
   if (!issue || before !== await candidate() || assertRepository().branch !== branch || git(['diff','--cached','--name-only'])) throw new Error('CANDIDATE_CHANGED');

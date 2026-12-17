@@ -8,7 +8,7 @@ Run every Sunday at `16:30` in `Asia/Shanghai`. This audit verifies that the con
 
 1. Use the configured Culture & Taste repository and read `AGENTS.md` plus its mandatory files, including A3 and `docs/READING_SYSTEM.md`.
 2. Fetch and inspect `preview-build-v1` without modifying it.
-3. Confirm the daily candidate automation is active, uses the same repository, targets `preview-build-v1`, matches every checkpoint in `automation/daily-policy.json`, and uses the guarded Preview-only release helper. Run `npm run ops:check -- --automation-file <actual config>`; Production authority must remain false.
+3. Confirm the daily candidate automation is active, uses the same repository, targets `preview-build-v1`, matches the single daily start in `automation/daily-policy.json`, and uses the guarded Preview-only release helper. Run `npm run ops:check -- --automation-file <actual config>`; Production authority must remain false.
 4. Confirm `.github/workflows/preview.yml` has no schedule or push trigger and deploys only after an explicit manual dispatch.
 
 Any drift is `BLOCKED` and must be reported exactly. Do not repair it during the audit.

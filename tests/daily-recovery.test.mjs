@@ -9,7 +9,7 @@ import { observe, mediaProgress, nextEditorialAction, eligibleDelivery, checkpoi
 import { discover, collectRoute } from '../scripts/lib/daily-discovery.mjs';
 import { saveReleaseReceipt, releaseDestination, recordVerifiedRelease } from '../scripts/lib/preview-handoff.mjs';
 import { readJson } from '../scripts/lib/files.mjs';
-import { attestHealth, editionDelivered, verifiedReadOnly } from '../scripts/lib/daily-publish.mjs';
+import { attestHealth, editionDelivered, verifiedReadOnly, failureSummary } from '../scripts/lib/daily-publish.mjs';
 import { policyDigest } from '../scripts/lib/preview-policy.mjs';
 
 const date = '2026-12-17', sha = 'a'.repeat(40);
@@ -18,6 +18,13 @@ const fixture = async action => {
   const root = await mkdtemp(path.join(tmpdir(),'daily-run-'));
   try { await action(root); } finally { await rm(root,{recursive:true,force:true}); }
 };
+test('routine output is bounded while a failed check remains identifiable', () => {
+  const output=failureSummary('not ok 268 - browser coverage\n'+('ok healthy test\n'.repeat(300)),'Error: load timeout\n'+'x'.repeat(20000));
+  assert.ok(output.length<=2400);
+  assert.match(output,/not ok 268/);
+  assert.match(output,/load timeout/);
+});
+
 test('a stale count clears independently of human and unresolved media holds', () => fixture(async workspace => {
   const context = {workspace,repoRoot:process.cwd()};
   const current = await initEditorialWorkspace(context);
@@ -56,12 +63,12 @@ test('expired agents cannot write or release after a new owner takes over', () =
   await renew(context,two,{idle:true,closed:true});
   await assert.rejects(claim(context,two.owner),/OWNER_EXPIRED/);
 }));
-test('checkpoints do not close four minutes early or adopt a prior date', () => {
-  assert.equal(checkpoint(date,18,time('17:56')).wait_ms,240000);
-  assert.equal(checkpoint(date,17,time('18:00')).reconcile_only,true);
-  assert.equal(checkpoint(date,15,time('15:05')).reconcile_only,false);
-  assert.equal(checkpoint('2026-12-16',15,time('15:05')).reconcile_only,true);
-  assert.throws(()=>checkpoint(workspaceDate(),14,Date.now()));
+test('single daily start waits for 11 and keeps the 18:00 cutoff without afternoon tasks', () => {
+  assert.equal(checkpoint(date,11,time('10:56')).wait_ms,240000);
+  assert.equal(checkpoint(date,11,time('18:00')).reconcile_only,true);
+  assert.equal(checkpoint(date,11,time('15:05')).reconcile_only,false);
+  assert.equal(checkpoint('2026-12-16',11,time('15:05')).reconcile_only,true);
+  for (const hour of [13,14,15,17,18]) assert.throws(()=>checkpoint(workspaceDate(),hour,Date.now()));
 });
 test('retry only transient reads, never authorize publication from a partial snapshot',async () => {
   const delays = [];
@@ -80,6 +87,11 @@ test('discovery checkpoints survive restarts and cannot attest reading',async ()
   let saved;
   await discover([{id:'brand',routes:[{url}]}],[],rows=>{saved=rows;},()=>hit);
   assert.equal(saved[0].attempts[0].discovery_only,true);
+  const prior = [{id:'denied',attempts:[{status:'UNKNOWN'}]}];
+  const next = await discover([{id:'denied',routes:[{url}]},{id:'scanned',scan_status:'NO_NEW_SIGNAL',routes:[{url}]},
+    {id:'new',scan_status:'PENDING',routes:[{url}]}],prior,()=>{},()=>hit);
+  assert.deepEqual(next.map(r=>r.id),['denied','new']);
+  assert.equal(next[0].attempts[0].status,'UNKNOWN');
   await discover([{id:'brand',routes:[{url}]}],saved,assert.fail,assert.fail);
 });
 test('an existing PR, merge and deployed formal issue are different resume stages', () => {

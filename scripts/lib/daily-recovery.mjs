@@ -44,12 +44,12 @@ export function nextEditorialAction(progress, queue, media) {
 }
 
 export function checkpoint(date, hour, now) {
-  if (!/^\d{4}-\d\d-\d\d$/.test(date) || ![11,13,15,17,18].includes(hour)) throw new Error('SCHEDULE_IDENTITY');
+  if (!/^\d{4}-\d\d-\d\d$/.test(date) || hour !== 11) throw new Error('SCHEDULE_IDENTITY');
   const planned = Date.parse(date + 'T' + hour + ':00:00+08:00');
   if (!Number.isFinite(planned)) throw new Error('SCHEDULE_DATE');
   const current = new Date(now + 8 * 3600000).toISOString().slice(0,10);
   return { scheduled_at: new Date(planned).toISOString(), late_ms: Math.max(0,now-planned),
-    wait_ms: Math.max(0,planned-now), reconcile_only: date !== current || hour === 18 || now >= Date.parse(date + 'T18:00:00+08:00') };
+    wait_ms: Math.max(0,planned-now), reconcile_only: date !== current || now >= Date.parse(date + 'T18:00:00+08:00') };
 }
 
 export function eligibleDelivery(live, date, sha, count) {

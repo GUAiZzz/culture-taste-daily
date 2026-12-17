@@ -52,11 +52,11 @@ No endpoint is declared successful from an HTTP dispatch response. On post-deplo
 
 ## Single schedule and receipts
 
-`automation/daily-policy.json` is the authority for 11:00 primary, 13:00/15:00/17:00 bounded recovery, and 18:00 final reconciliation, Asia/Shanghai. Production research deadline stays 15:00. The external task is a projection; verify with `npm run ops:check -- --automation-file <actual automation.toml>`. Weekly health reads this policy rather than repeating times.
+The 2026-12-17 owner instruction supersedes the multi-checkpoint schedule. `automation/daily-policy.json` authorizes one start at 11:00 Asia/Shanghai. Verify the external task with `npm run ops:check -- --automation-file <actual automation.toml>`. Production research deadline stays 15:00.
 
-At 18:00 finish existing deployment verification; do not start new research. Missing work becomes MISSING_DAY and one actionable notification. At earlier checkpoints, resume only missing/incomplete current-day work, never manufacture a new date or duplicate PR. No GitHub schedule is introduced.
+Continue in the same invocation until verified or blocked. Preserve prior work and resume a matching PR without repeating collection. At 18:00 finish existing deployment verification only. No afternoon or final timer is scheduled. No GitHub schedule is introduced.
 
-Local scheduled tasks need the computer on and app running. Multiple local recovery points reduce missed runs but cannot detect a completely offline machine. An independent always-on monitor remains a future infrastructure decision, not an implemented uptime guarantee.
+The local computer and app must be running. This single start cannot report an offline device or guarantee delivery during a network outage. There is no separate monitor.
 
 ## Bounded historical supplement authority
 
@@ -70,6 +70,6 @@ The live verifier first uses bounded HTTPS requests. If the local command-line t
 
 ## A3: stable reading structure and ordinary quantity floor
 
-The 2026-10-28 owner approval in `PRODUCTION_CONTRACT_V3_A3.md`/`READING_SYSTEM.md` supersedes daily UI reinvention and ordinary exact-ten policy from that date. First release is at least ten complete articles; later additions validate the complete cumulative package without another ten-new-article quota. Each selected article retains all source/media/rights checks. Historical supplements remain exact-ten. `reading_system_contract` is required technical evidence. Daily candidate scope, five checkpoints, final reconciliation window, evidence binding, Preview-only authority and Production blockers remain unchanged.
+The 2026-10-28 owner approval in `PRODUCTION_CONTRACT_V3_A3.md`/`READING_SYSTEM.md` supersedes daily UI reinvention and ordinary exact-ten policy from that date. First release is at least ten complete articles; later additions validate the complete cumulative package without another ten-new-article quota. Each selected article retains all source/media/rights checks. Historical supplements remain exact-ten. `reading_system_contract` is required technical evidence. The December schedule change above preserves candidate scope, the final research cutoff, evidence binding, Preview-only authority and Production blockers.
 
 The A3 quantity floor is implemented independently of a same-day append orchestrator. The current daily cycle still verifies/no-ops on an already-live date; a second revision/PR/release receipt path must be validated before it is reported as automatic append capability.

@@ -35,8 +35,10 @@ export async function collectRoute(url, request = safePublicRequest) {
 // A network success is not a scan decision, a fact check or a source credit.
 export async function discover(subjects, previous, persist, read = collectRoute, current = () => true) {
   const rows = new Map(previous.map(item => [item.id,item]));
+  // A dated attempt is complete even when access was limited. Resume only
+  // subjects with no saved attempt. Selected links have separate health checks.
   const pending = subjects.filter(subject => !rows.has(subject.id)
-    || rows.get(subject.id).attempts.length && !rows.get(subject.id).attempts.some(hit=>hit.status==='OK'));
+    && (!subject.scan_status || subject.scan_status === 'PENDING'));
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (pending.length && current()) {
       const { id, routes } = pending.shift();
