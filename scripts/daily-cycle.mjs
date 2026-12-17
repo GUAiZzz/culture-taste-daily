@@ -26,15 +26,21 @@ const progress = editorialWorkspaceStatus({ ...current, policy });
 const library = JSON.parse(await readFile('automation/source-library.json', 'utf8'));
 const radar = JSON.parse(await readFile('automation/brand-radar.json', 'utf8'));
 const sourceQueue = sourcePlan({ library, radar, date, scan: current.state.source_scan ?? [] });
+const { mediaProgress, nextEditorialAction } = await import('./lib/daily-recovery.mjs');
+let review;
+try { review = JSON.parse(await readFile(path.join(workspace, 'daily-review.json'), 'utf8')); }
+catch (error) { if (error.code !== 'ENOENT') throw error; }
+const media = mediaProgress(review, progress, date);
 let online;
 if (values.online) {
-  try { online = JSON.parse(execFileSync(process.execPath, ['scripts/operation-state.mjs', '--online', '--date', date], { encoding: 'utf8', timeout: 180_000, stdio: ['ignore', 'pipe', 'pipe'] })); }
+  try { online = JSON.parse(execFileSync(process.execPath, ['scripts/operation-state.mjs', '--online', '--date', date], { encoding: 'utf8', timeout: 450_000, stdio: ['ignore', 'pipe', 'pipe'] })); }
   catch (error) { online = { status: 'ONLINE_RECONCILIATION_UNAVAILABLE', publication_authority: false, diagnostic: diagnoseOnlineFailure(error) }; }
 }
 let packagePresent = true;
 try { await access(path.join('src/issues', date, 'issue-manifest.public.json')); } catch { packagePresent = false; }
 let packageCheck;
-if (packagePresent && progress.issue_source_ready_for_package === true && progress.blockers.length === 0) {
+if (packagePresent && progress.issue_source_ready_for_package && !media.unresolved.length
+  && sourceQueue.checked_subjects === sourceQueue.total_subjects && !progress.blockers.length) {
   const exported = await exportEditorialResearch({ repoRoot, workspace, output: path.join(current.workspace, 'release-research.json') });
   try {
     packageCheck = JSON.parse(execFileSync(process.execPath, ['scripts/editorial-check.mjs', '--date', date, '--private-evidence', exported.path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
@@ -52,17 +58,14 @@ const next = finalOnly ? { action: 'RECONCILE_EXISTING_RELEASE_AND_REPORT_RESULT
         : online?.state === 'DUPLICATE_PR' ? { action: 'RESOLVE_DUPLICATE_PR', publication_eligible: false }
       : packageCheck?.status === 'PASS' ? { action: 'RUN_VERIFY_HEALTH_AND_EXACT_HEAD_CI_THEN_PREVIEW_RELEASE' }
         : packageCheck?.status === 'FAIL' ? { action: 'REPAIR_PUBLIC_PACKAGE', blockers: packageCheck.checks?.flatMap(check => check.blockers ?? []) ?? [packageCheck.code] }
-          : progress.issue_source_ready_for_package && sourceQueue.checked_subjects < sourceQueue.total_subjects
-            ? { action: 'COMPLETE_REQUIRED_SOURCE_SCAN', subject: sourceQueue.next_subject, remaining: sourceQueue.total_subjects - sourceQueue.checked_subjects }
-        : progress.issue_source_ready_for_package && !packagePresent ? { action: 'ASSEMBLE_PUBLIC_PACKAGE_FROM_RETAINED_DRAFTS' }
-          : progress.next_action;
+        : nextEditorialAction(progress, sourceQueue, media);
 console.log(JSON.stringify({ schema_version: 1, kind: 'daily_editorial_cycle', date,
   state: finalOnly ? 'FINAL_RECONCILIATION_ONLY' : blocked ? 'BLOCKED' : packageCheck?.status === 'PASS' ? 'PACKAGE_COMPLETE_UNRELEASED' : 'COLLECTING',
   branch: identity.branch, workspace: current.workspace, research_phase: preflight.research_phase,
   focus_cohort: preflight.brand_radar?.focus_cohort_id, focus_subjects: preflight.brand_radar?.focus_subjects,
   required_regional_lanes: preflight.source_lanes, required_standing_beats: preflight.standing_beats,
   within_production_window: preflight.within_production_window, production_eligible: false, publication_eligible: false,
-  progress, source_library: { total_subjects: sourceQueue.total_subjects, unresolved_identities: sourceQueue.unresolved_identities,
+  progress, media, source_library: { total_subjects: sourceQueue.total_subjects, unresolved_identities: sourceQueue.unresolved_identities,
     checked_subjects: sourceQueue.checked_subjects, access_limited_subjects: sourceQueue.access_limited_subjects,
     next_subject: sourceQueue.next_subject, note: 'This queue does not attest a completed scan.' },
   online, package_check: packageCheck, next_action: next }, null, 2));

@@ -5,7 +5,7 @@ import { assertRepository, gh, git } from './lib/github-scope.mjs';
 import { REPOSITORY, PREVIEW_BASE, shanghaiDate, validResumeReceipt } from './lib/preview-policy.mjs';
 import { historicalPreviewPolicy, historicalAuthorizationDigest, isAuthorizedHistoricalDate } from './lib/historical-supplements.mjs';
 import { withEditorialWorkspaceLock } from './lib/editorial-workspace.mjs';
-import { loadResumeEvidence, saveReleaseReceipt } from './lib/preview-handoff.mjs';
+import { loadResumeEvidence, saveReleaseReceipt, recordVerifiedRelease } from './lib/preview-handoff.mjs';
 const { values } = parseArgs({ options: { date: { type: 'string' }, execute: { type: 'boolean' }, 'historical-supplement': { type: 'boolean' } } });
 const identity = assertRepository();
 if (identity.dirty) throw new Error('DIRTY_WORKTREE');
@@ -39,9 +39,12 @@ try {
   const base = JSON.parse(gh(['api', `repos/${REPOSITORY}/git/ref/heads/${PREVIEW_BASE}`])).object.sha;
   if (base !== sha) throw new Error('BASE_CHANGED_AFTER_MERGE');
   const latest = runsFor(sha)[0];
-  const verifyLive = () => execFileSync(process.execPath, ['scripts/preview-live.mjs', '--sha', sha,
-    authorization ? '--issue-date' : '--date', date], { stdio: 'inherit', timeout: 180_000 });
-  if (latest?.status === 'completed' && latest.conclusion === 'success') verifyLive();
+  const verifyLive = async run => {
+    execFileSync(process.execPath, ['scripts/preview-live.mjs', '--sha', sha,
+      authorization ? '--issue-date' : '--date', date], { stdio: 'inherit', timeout: 180_000 });
+    await recordVerifiedRelease(receiptPath, receipt, JSON.parse(await readFile('.stage4/operations/live.json','utf8')), run);
+  };
+  if (latest?.status === 'completed' && latest.conclusion === 'success') await verifyLive(latest.id);
   else if (latest && latest.status !== 'completed') console.log(JSON.stringify({ state: 'PREVIEW_IN_PROGRESS', run: latest.id, sha }));
   else {
     // Use immutable committed input, not whichever checkout branch is active.
@@ -67,13 +70,16 @@ try {
         const actualBase = JSON.parse(gh(['api', `repos/${REPOSITORY}/git/ref/heads/${PREVIEW_BASE}`])).object.sha;
         if (actualBase !== sha) throw new Error('BASE_CHANGED_AFTER_MERGE');
         const actual = runsFor(sha)[0];
-        if (actual?.status === 'completed' && actual.conclusion === 'success') return { verifyLive: true };
+        if (actual?.status === 'completed' && actual.conclusion === 'success') return { verifyLive: actual.id };
         if (actual && actual.status !== 'completed') {
           console.log(JSON.stringify({ state: 'PREVIEW_IN_PROGRESS', run: actual.id, sha })); return {};
         }
         if (actual && actual.run_attempt >= 3) throw new Error('DEPLOY_RETRY_LIMIT');
         receipt.merge_commit = sha; receipt.state = 'PREVIEW_DISPATCH_REQUESTED';
-        receipt.resumed_at = new Date().toISOString(); await saveReleaseReceipt(receiptPath, receipt);
+        if (!actual && receipt.dispatch_requested_at && Date.now() - Date.parse(receipt.dispatch_requested_at) < 300000)
+          throw new Error('DISPATCH_PENDING_RECONCILIATION');
+        receipt.dispatch_requested_at = new Date().toISOString();
+        receipt.resumed_at = receipt.dispatch_requested_at; await saveReleaseReceipt(receiptPath, receipt);
         if (actual) gh(['run', 'rerun', String(actual.id), '--repo', REPOSITORY, '--failed']);
         else gh(['workflow', 'run', 'preview.yml', '--repo', REPOSITORY, '--ref', PREVIEW_BASE, '-f', `expected_sha=${sha}`]);
         receipt.state = 'PREVIEW_DISPATCHED'; await saveReleaseReceipt(receiptPath, receipt);
@@ -82,7 +88,7 @@ try {
       const result = !authorization && policy.editorial?.private_workspace_required === true
         ? await withEditorialWorkspaceLock({ repoRoot: identity.root, workspace: checked.privateResearch.workspace_path }, dispatch)
         : await dispatch();
-      if (result.verifyLive) verifyLive();
+      if (result.verifyLive) await verifyLive(result.verifyLive);
     }
   }
 } catch (error) {

@@ -10,6 +10,7 @@
     "build": "node scripts/build.mjs",
     "daily:preflight": "node scripts/daily-preflight.mjs",
     "daily:cycle": "node scripts/daily-cycle.mjs",
+    "daily:run": "node scripts/daily-run.mjs",
     "editorial:check": "node scripts/editorial-check.mjs",
     "editorial:workspace": "node scripts/editorial-workspace.mjs",
     "sources:plan": "node scripts/source-library.mjs",

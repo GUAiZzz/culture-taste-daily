@@ -11,7 +11,7 @@ import { historicalPreviewPolicy, historicalPackageBlockers, historicalSourceBlo
 import { editorialBlockers } from './lib/editorial-policy.mjs';
 import { validateEditorialBinding } from './lib/editorial-binding.mjs';
 import { externalWorkspacePath, withEditorialWorkspaceLock } from './lib/editorial-workspace.mjs';
-import { loadResumeEvidence, displayReleaseReceipt, saveReleaseReceipt } from './lib/preview-handoff.mjs';
+import { loadResumeEvidence, displayReleaseReceipt, saveReleaseReceipt, releaseDestination, recordVerifiedRelease } from './lib/preview-handoff.mjs';
 import { collectIssueReleaseUrls } from './lib/site-health.mjs';
 
 const { values } = parseArgs({ options: {
@@ -40,7 +40,7 @@ await writeFile(lock, JSON.stringify({ date, pid: process.pid, started_at: new D
 const receiptPath = `.stage4/operations/${date}.json`;
 const receipt = { schema_version: 2, kind: 'preview_release_receipt', date, state: 'CHECKING',
   execution_authorized: false, merge_attempted: false, preview_eligible: false, production_eligible: false, source_commit: identity.head };
-async function save() { await saveReleaseReceipt(receiptPath, receipt); }
+async function save() { await saveReleaseReceipt(releaseDestination(receiptPath, receipt), receipt); }
 try {
   const dailyPolicy = await readJson('automation/daily-policy.json');
   const authorization = e.historical_supplement ? await readJson('automation/historical-supplements.json') : null;
@@ -130,6 +130,7 @@ try {
       const merged = JSON.parse(gh(['pr', 'view', String(pr.number), '--repo', REPOSITORY, '--json', 'state,mergeCommit,headRefOid']));
       if (merged.state !== 'MERGED' || merged.headRefOid !== identity.head) throw new Error('MERGE_NOT_CONFIRMED');
       receipt.merge_commit = merged.mergeCommit.oid; receipt.state = 'PREVIEW_MERGED'; await save();
+      receipt.state = 'PREVIEW_DISPATCH_REQUESTED'; receipt.dispatch_requested_at = new Date().toISOString(); await save();
       gh(['workflow', 'run', 'preview.yml', '--repo', REPOSITORY, '--ref', PREVIEW_BASE, '-f', `expected_sha=${receipt.merge_commit}`]);
       receipt.state = 'PREVIEW_DISPATCHED'; await save();
     };
@@ -145,8 +146,7 @@ try {
         execFileSync(process.execPath, ['scripts/preview-live.mjs', '--sha', receipt.merge_commit,
           authorization ? '--issue-date' : '--date', date], { stdio: 'inherit', timeout: 180_000 });
         const live = await readJson('.stage4/operations/live.json');
-        const { source_commit: liveSource, artifact_digest: liveArtifact, ...liveFacts } = live;
-        Object.assign(receipt, liveFacts, { live_source_commit: liveSource, live_artifact_digest: liveArtifact }); await save();
+        await recordVerifiedRelease(receiptPath, receipt, live, latest.id);
         console.log(JSON.stringify(displayReleaseReceipt(receipt), null, 2)); break;
       }
       if (attempt === 119) throw new Error('PREVIEW_DEPLOY_TIMEOUT');
@@ -164,7 +164,7 @@ try {
         if (actual.state === 'MERGED' && actual.headRefOid === receipt.source_commit && actual.mergeCommit?.oid) {
           receipt.merge_commit = actual.mergeCommit.oid; receipt.state = 'PREVIEW_RELEASE_INTERRUPTED';
         } else {
-          receipt.state = 'STOPPED'; receipt.preview_eligible = false; receipt.execution_authorized = false;
+          receipt.state = 'PREVIEW_MERGE_UNCERTAIN';
         }
       } catch { receipt.state = 'PREVIEW_MERGE_UNCERTAIN'; }
     }

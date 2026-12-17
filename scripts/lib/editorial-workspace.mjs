@@ -264,13 +264,19 @@ function applySourceScans(state, input, now) {
   }
 }
 
-export async function mutateEditorialWorkspace({ repoRoot, workspace, input, action = 'apply', now = new Date() }) {
+export async function mutateEditorialWorkspace({ repoRoot, workspace, input, action = 'apply', owner, now = new Date() }) {
   workspace = await externalWorkspacePath(repoRoot, workspace);
   if (!nonempty(input?.operation_id) || input.operation_id.length > 160 || !Number.isSafeInteger(input.expected_revision) || input.expected_revision < 0) fail('WORKSPACE_OPERATION_AND_REVISION_REQUIRED');
   if (!['apply', 'checkpoint', 'carry'].includes(action)) fail('WORKSPACE_ACTION_INVALID');
   const { expected_revision, ...operation } = input;
   const operationHash = hash({ action, ...operation });
   return locked(workspace, async () => {
+    const leasePath = path.join(workspace, '.daily-owner.json');
+    if (await exists(leasePath)) {
+      const lease = JSON.parse(await readFile(leasePath, 'utf8'));
+      if (!owner || owner !== lease.owner || lease.closed || lease.expires <= now.getTime()) fail('DAILY_OWNER_EXPIRED');
+      if (workspaceTimestamp(now).slice(11,16) >= '18:00') fail('RESEARCH_CLOSED');
+    }
     const current = await readEditorialWorkspace({ repoRoot, workspace });
     const state = copy(current.state);
     if (state.target_date !== workspaceDate(now)) fail('WORKSPACE_CURRENT_DATE_REQUIRED');
@@ -355,7 +361,10 @@ export function editorialWorkspaceStatus({ state, digest, policy, now = new Date
   const requiredStories = requirements.minimum_story_count ?? requirements.exact_story_count ?? 10;
   const countReady = requirements.minimum_story_count !== null ? stories.length >= requiredStories : stories.length === requiredStories;
   const next = stories.find(s => !s.source_ready_for_package);
-  const pending = [...state.blockers.map(b => b.code), ...report.blockers];
+  // Keep the original checkpoint intact. Recompute only derived readiness flags.
+  const derived = ['FORMAL_STORY_COUNT_MISMATCH', 'ARTICLE_WORK_INCOMPLETE', 'CANDIDATE_NOT_LOCKED'];
+  const holds = state.blockers.map(b => b.code).filter(code => !derived.includes(code));
+  const pending = [...holds, ...report.blockers];
   if (currentDate !== state.target_date) pending.unshift('WORKSPACE_REQUIRES_CURRENT_DATE_CARRY');
   if (!countReady) pending.push('FORMAL_STORY_COUNT_MISMATCH');
   if (stories.some(s => !s.source_ready_for_package)) pending.push('ARTICLE_WORK_INCOMPLETE');
@@ -373,7 +382,7 @@ export function editorialWorkspaceStatus({ state, digest, policy, now = new Date
       : next ? { action: next.stage, story_id: next.story_id, sources_remaining: Math.max(0, next.required_source_count - next.current_issue_verified_source_count), blockers: next.blockers }
       : stories.length < requiredStories ? { action: 'DISCOVER_NEXT_ARTICLE', remaining: requiredStories - stories.length }
       : requirements.exact_story_count !== null && stories.length > requiredStories ? { action: 'SELECT_EXACT_ARTICLE_COUNT', excess: stories.length - requiredStories }
-      : state.blockers.length ? { action: 'REPAIR_RECORDED_BLOCKERS', blockers: state.blockers.map(blocker => blocker.code) }
+      : holds.length ? { action: 'REPAIR_RECORDED_BLOCKERS', blockers: holds }
       : { action: 'VALIDATE_COMPLETE_PUBLIC_PACKAGE_AND_RESEARCH_GATES' },
     publication_eligible: false,
     limitation: 'Progress and source counts do not certify truth, editorial quality, coverage, HarryTone, official media, rights, QA, CI or publication.' };

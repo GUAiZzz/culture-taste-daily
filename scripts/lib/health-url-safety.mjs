@@ -54,7 +54,20 @@ export function safePublicRequest(url, options = {}) {
     const req = httpsRequest(url, { method: options.method ?? 'GET', headers: options.headers,
       signal: options.signal, lookup: createPublicLookup(), agent: false }, response => {
       resolve({ status: response.statusCode, url, headers: { get: name => response.headers[name.toLowerCase()] ?? null },
-        body: { cancel: async () => response.destroy() } });
+        body: { cancel: async () => response.destroy(),
+          // Discovery only. Bound memory, never execute HTML or follow links.
+          async sample() {
+            const chunks = [];
+            let remaining = 384 * 1024;
+            try {
+              for await (const chunk of response) {
+                chunks.push(chunk.subarray(0, remaining));
+                remaining -= chunk.length;
+                if (remaining <= 0) break;
+              }
+              return Buffer.concat(chunks).toString('utf8');
+            } finally { response.destroy(); }
+          } } });
     });
     req.once('error', reject); req.end();
   });
