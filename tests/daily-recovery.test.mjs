@@ -9,7 +9,8 @@ import { observe, mediaProgress, nextEditorialAction, eligibleDelivery, checkpoi
 import { discover, collectRoute } from '../scripts/lib/daily-discovery.mjs';
 import { saveReleaseReceipt, releaseDestination, recordVerifiedRelease } from '../scripts/lib/preview-handoff.mjs';
 import { readJson } from '../scripts/lib/files.mjs';
-import { attestHealth } from '../scripts/lib/daily-publish.mjs';
+import { attestHealth, editionDelivered, verifiedReadOnly } from '../scripts/lib/daily-publish.mjs';
+import { policyDigest } from '../scripts/lib/preview-policy.mjs';
 
 const date = '2026-12-17', sha = 'a'.repeat(40);
 const time = value => Date.parse(date + 'T' + value + ':00+08:00');
@@ -116,6 +117,34 @@ test('dry runs and failed rechecks cannot destroy an executed, subsequently veri
   assert.equal(result.source_commit,'b'.repeat(40));
   assert.equal(result.deploy_run,35);
 }));
+test('rechecking a completed issue binds its exact story paths and original deployed artifact', () => {
+  const stories=Array.from({length:10},(_,i)=>({id:'s-'+i}));
+  const live={date,state:'PREVIEW_DEPLOYED',source_commit:sha,artifact_digest:'c'.repeat(64),latest_issue:date,
+    latest_formal_issue:date,latest_issue_status:'formal',routes:['index.html','archive/index.html','issues/'+date+'/index.html',
+      ...stories.map(s=>'issues/'+date+'/stories/'+s.id+'/index.html')]};
+  const receipt={state:live.state,live_source_commit:sha,live_artifact_digest:live.artifact_digest};
+  assert.ok(editionDelivered(live,date,sha,stories,receipt));
+  assert.equal(editionDelivered({...live,routes:[...live.routes.slice(0,-1),'unexpected']},date,sha,stories,receipt),false);
+  assert.equal(editionDelivered({...live,artifact_digest:'d'.repeat(64)},date,sha,stories,receipt),false);
+  assert.equal(editionDelivered(live,date,sha,stories,{...receipt,state:'PREVIEW_MERGED'}),false);
+});
+
+test('a maintenance change to the base permits re-reading only an already deployed, matching edition', () => {
+  const policy={output:{deploy_preview:true}};
+  const pr={state:'MERGED',mergeCommit:{oid:sha},headRefOid:'c'.repeat(40)};
+  const receipt={date,schema_version:2,kind:'preview_release_receipt',preview_eligible:true,execution_authorized:true,
+    merge_attempted:true,state:'PREVIEW_DEPLOYED',source_commit:pr.headRefOid,merge_commit:sha,live_source_commit:sha,
+    base_commit:'b'.repeat(40),candidate_digest:'d'.repeat(64),artifact_digest:'e'.repeat(64),live_artifact_digest:'f'.repeat(64),
+    policy_digest:policyDigest(policy),validated_runtime:{source_commit:pr.headRefOid},
+    private_inputs:{attestation_path:'/private/test-a',research_path:'/private/test-r',
+      attestation_sha256:'a'.repeat(64),research_sha256:'b'.repeat(64)}};
+  assert.equal(verifiedReadOnly(receipt,pr,date,sha,policy),true);
+  assert.equal(verifiedReadOnly({...receipt,execution_authorized:false},pr,date,sha,policy),false);
+  assert.equal(verifiedReadOnly({...receipt,state:'PREVIEW_DISPATCHED'},pr,date,sha,policy),false);
+  assert.equal(verifiedReadOnly(receipt,pr,date,'a'.repeat(39)+'b',policy),false);
+  assert.equal(verifiedReadOnly(receipt,pr,date,sha,{}),false);
+});
+
 test('unavailable pages and nonverified images stay blocked', () => {
   const report={scope:'daily',issue_dates:[date],failures:[],checks:[{expect:'page',url:'https://example.org/a',status:'REVIEW_REQUIRED'}]};
   assert.throws(()=>attestHealth(report,{target_date:date}),/SOURCE_REVIEW_REQUIRED/);

@@ -8,7 +8,7 @@ import { exportEditorialResearch, workspaceTimestamp } from './editorial-workspa
 import { saveReleaseReceipt as persist } from './preview-handoff.mjs';
 import { observe, eligibleDelivery } from './daily-recovery.mjs';
 import { optional } from './daily-session.mjs';
-import { REPOSITORY, RESEARCH_CHECKS, PREVIEW_BASE, shanghaiDate, policyDigest } from './preview-policy.mjs';
+import { REPOSITORY, RESEARCH_CHECKS, PREVIEW_BASE, shanghaiDate, policyDigest, validResumeReceipt } from './preview-policy.mjs';
 
 export const branchFor = date => 'automation/culture-taste-' + date;
 const repo = ['--repo', REPOSITORY];
@@ -86,19 +86,40 @@ export function attestHealth(report, review) {
   return { source_pages, media };
 }
 
+// A later maintenance merge can advance Preview without deploying a new issue.
+// A matching completed receipt authorizes only a fresh read of the deployed bytes.
+export function verifiedReadOnly(receipt, merged, date, liveSha, policy) {
+  const sha = merged.mergeCommit.oid;
+  return liveSha === sha && (!receipt || (
+    receipt.state === 'PREVIEW_DEPLOYED' && receipt.live_source_commit === sha
+    && /^[a-f0-9]{64}$/.test(receipt.live_artifact_digest ?? '')
+    && validResumeReceipt(receipt,merged,policy,date)
+  ));
+}
+
+export function editionDelivered(live, date, sha, stories, receipt) {
+  if (!Array.isArray(stories) || !eligibleDelivery(live,date,sha,stories.length)) return false;
+  if (receipt && (receipt.state !== 'PREVIEW_DEPLOYED' || receipt.live_source_commit !== sha
+    || receipt.live_artifact_digest !== live.artifact_digest)) return false;
+  const expected = new Set(['index.html','archive/index.html','issues/'+date+'/index.html',
+    ...stories.map(s => 'issues/'+date+'/stories/'+s.id+'/index.html')]);
+  return expected.size === live.routes.length && live.routes.every(route => expected.has(route));
+}
+
 export async function verifyDelivery(date, online, execute) {
   const receipt = operations + date + '.json';
   const merged = online.prs.find(pr => pr.state === 'MERGED');
   const sha = merged.mergeCommit.oid;
   const existing = await optional(receipt);
-  if (!existing && online.live?.source_commit === sha) {
+  const policy = await readJson('automation/daily-policy.json');
+  if (!execute && verifiedReadOnly(existing,merged,date,online.live?.source_commit,policy)) {
     script('preview-live','--sha',sha,'--date',date);
   } else script('preview-resume','--date',date,...(execute ? ['--execute'] : []));
   const live = await optional(operations + 'live.json');
-  const count = JSON.parse(git(['show',merged.headRefOid + ':src/issues/' + date + '/issue-manifest.public.json'])).stories.length;
+  const {stories} = JSON.parse(git(['show',merged.headRefOid + ':src/issues/' + date + '/issue-manifest.public.json']));
   const dated = await optional(receipt);
-  if ((!existing || dated?.state === 'PREVIEW_DEPLOYED' && dated.live_source_commit === sha)
-    && eligibleDelivery(live, date, sha, count) && Date.parse(live.verified_at) >= Date.parse(online.checked_at)) {
+  if ((!existing || dated) && editionDelivered(live,date,sha,stories,dated)
+    && Date.parse(live.verified_at) >= Date.parse(online.checked_at)) {
     return { state: 'DELIVERED', date, sha, artifact: live.artifact_digest, routes: live.routes.length };
   }
   return { state: 'AWAITING_DEPLOYMENT', date, sha };
@@ -192,7 +213,7 @@ export async function publish({ date, workspace, online, progress, mark }) {
       script('preview-release',...args,'--execute');
       const receipt = await readJson(operations + date + '.json');
       const live = await readJson(operations + 'live.json');
-      if (receipt.state !== 'PREVIEW_DEPLOYED' || !eligibleDelivery(live,date,receipt.merge_commit,manifest.stories.length))
+      if (!editionDelivered(live,date,receipt.merge_commit,manifest.stories,receipt))
         throw new Error('RELEASE_UNCONFIRMED');
       return { state:'DELIVERED', date, sha:receipt.merge_commit, artifact:live.artifact_digest, routes:live.routes.length, pr:pr.number };
     }
