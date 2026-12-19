@@ -1,0 +1,1093 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-19",
+  "publication_date": "2026-12-19",
+  "visibility": "published_preview",
+  "timezone": "Asia/Shanghai",
+  "candidate_created_at": "2026-12-19T14:34:22.909+08:00",
+  "research_locked_at": "2026-12-19T15:31:51.452+08:00",
+  "content_locked_at": "2026-12-19T15:31:51.452+08:00",
+  "status": "BLOCKED",
+  "media_required": true,
+  "contract": {
+    "repository": "GUAiZzz/culture-taste-daily",
+    "path": "docs/PRODUCTION_CONTRACT_V3.md",
+    "commit": "83982d543bb845819b3412cd5b10b273ec3fcf25",
+    "activation_commit": "da3842bcd72b6966a35826a38b737f12c9042667"
+  },
+  "core_version": "v2",
+  "content_lock": {
+    "status": "locked",
+    "sha256": "2a5bae673cfa0c989db5e14155e66f1f4a7f9e89c8f8426ab7d4602962d7d71e",
+    "locked_at": "2026-12-19T15:31:51.452+08:00"
+  },
+  "source_hashes": {
+    "content_sha256": "2a5bae673cfa0c989db5e14155e66f1f4a7f9e89c8f8426ab7d4602962d7d71e",
+    "art_direction_sha256": "06a54fadb7318a6abbd4b65d257a7728837c7996bc52a0803a94a124db637611",
+    "issue_style_sha256": "ed089ec9e2877dd687df534ec0249bd1a97e4c9c8a0885b2292bc548aad653e1"
+  },
+  "harrytone": {
+    "repository": "GUAiZzz/harry-tone",
+    "branch": "main",
+    "commit": "13cd6b7046bd81be396810d2923f3a5dc818e93f",
+    "loaded_at": "2026-12-19T14:45:47+08:00"
+  },
+  "language_mode": "zh-CN_full__en_title_deck_abstract",
+  "editorial_position": "随锅送的面吃完了，下一顿你想拿它煮什么？",
+  "art_direction": {
+    "dominant_mood": "冬日下午，掀开锅盖，唱片还在转。",
+    "background_logic": "封面用松绿，正文留给三种阅读外观。",
+    "palette_logic": "奶油色留给陶器和标题，砖红色让锅沿从暗处浮出来。",
+    "type_scale_logic": "刊头和日期分居两端，四个大字下留一行斜体英文。",
+    "image_behavior": "作品原图保留原始比例，图注注明出处，旧作和本次现场分开讲。",
+    "page_density_and_tempo": "从锅盖到地板，靠近鞋跟，再沿着台北的长墙走。两张唱片分在中段与末尾，最后停在一片月光里。",
+    "core_visual_action": "锅盖往左挪开，锅里露出一圈细密的唱片沟槽。",
+    "cover_composition": "土锅伸出画面下缘，右边的斜勺把视线带回圆盘。封面为原创矢量插画。",
+    "desktop_interaction_mechanic": "沿用整期目录和单篇导航，作品出处可沿图注和资料链接查阅。",
+    "behance_viewing_arc": "从名古屋锅盖的背面走到苏格兰月光照不到的草地。",
+    "mobile_translation": "小屏保留整张封面，正文单列，图注和图片相随。",
+    "mobbin_usability_constraint": "阅读沿用共享的焦点、键盘、减少动态与无脚本路径。",
+    "quiet_ending": "先看水面，再把目光放低一点。",
+    "closing_quotation": {
+      "id": "ct-en-004",
+      "language": "en",
+      "text": "Newness begins where an object becomes usable.",
+      "credit": "Culture & Taste Editorial"
+    },
+    "closing_palette": {
+      "background": "#0E413A",
+      "foreground": "#FFEFCF",
+      "accent": "#FF915F",
+      "rationale": "回到封面的松绿。奶油色让最后一行字清楚，橙红留一点锅沿的暖意。"
+    }
+  },
+  "variation_review": {
+    "comparison_mode": "prior_issues",
+    "compared_issue_dates": [
+      "2026-12-17",
+      "2026-12-11",
+      "2026-12-10",
+      "2026-11-27",
+      "2026-11-25",
+      "2026-11-24",
+      "2026-11-22"
+    ],
+    "repeated_mechanisms": [
+      "Shared reading system",
+      "Linked first-party media with local fallbacks"
+    ],
+    "exception_reason": "翻开锅盖，露出一圈唱片沟槽。松绿纸面、砖红圆盘和一把白勺，接住这一期从味噌煮乌冬到透明绿胶的两个动作。"
+  },
+  "rights_summary": {
+    "required_assets": 10,
+    "unknown_required_assets": 10,
+    "status": "blocked"
+  },
+  "artifact_digests": {
+    "issue_payload_sha256": null
+  },
+  "evidence_refs": {
+    "technical": [],
+    "editorial_visual": [],
+    "gate": []
+  },
+  "qa": {
+    "html_parse": "unavailable",
+    "assets": "unavailable",
+    "internal_links": "unavailable",
+    "no_js_reading": "unavailable",
+    "desktop_render": "unavailable",
+    "mobile_render": "unavailable",
+    "reduced_motion": "unavailable"
+  },
+  "limitations": [
+    "Preview only. Official images are linked externally. Reuse rights remain unconfirmed."
+  ],
+  "stories": [
+    {
+      "id": "human-made-nagoya-donabe-20261219",
+      "title": "去 HUMAN MADE 买衣服，拎回一口锅",
+      "level": "cover",
+      "english": {
+        "title": "A clay pot from a clothing store in Nagoya",
+        "deck": "For its first Tokai shop, HUMAN MADE worked with Yamamotoya Sohonke. The most interesting detail sits on top.",
+        "abstract": "For its first Tokai shop, HUMAN MADE worked with Yamamotoya Sohonke. The most interesting detail sits on top."
+      },
+      "sources": [
+        {
+          "title": "Nagoya opening and the Yamamotoya set",
+          "publisher": "HUMAN MADE",
+          "url": "https://www.humanmade.jp/en/news/human-made-nagoya-2026-dec.html",
+          "published_date": null,
+          "event_date": "2026-12-19",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "老店的锅盖、筷子和吃法",
+          "publisher": "山本屋総本家",
+          "url": "https://yamamotoya.co.jp/about/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "爱知的味噌煮乌冬",
+          "publisher": "日本农林水产省",
+          "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/misonikomiudon_aichi.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "麺探訪 · 名古屋的汤底",
+          "publisher": "日本农林水产省",
+          "url": "https://www.maff.go.jp/j/pr/aff/1702/n_search.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "带回家的生面",
+          "publisher": "山本屋総本家",
+          "url": "https://yamamotoya.co.jp/shop/item/%E7%94%9F%E3%81%BF%E3%81%9D%E7%85%AE%E8%BE%BC%E3%81%86%E3%81%A9%E3%82%93/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "味噌煮込みうどん与两家山本屋",
+          "publisher": "名古屋めし辞典",
+          "url": "https://nagoya-mesi.com/menu03.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "另一家店怎样选面和出汁",
+          "publisher": "山本屋本店",
+          "url": "https://yamamotoyahonten.co.jp/about/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "京都 1928 开店记",
+          "publisher": "HUMAN MADE",
+          "url": "https://www.humanmade.jp/en/news/human-made%C2%AE%EF%B8%8E-1928-%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Blue Bottle inside HUMAN MADE Kyoto",
+          "publisher": "Hypebeast",
+          "url": "https://hypebeast.com/2021/5/human-made-upgrades-kyoto-flagship-store-with-exclusive-blue-bottle-cafe",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Sapporo and a Northman confection",
+          "publisher": "Hypebeast",
+          "url": "https://hypebeast.com/2023/8/nigo-human-made-sapporo-store-opening-info",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The rooster capsule in Sakae",
+          "publisher": "Hypebeast",
+          "url": "https://hypebeast.com/2026/12/nigo-human-made-nagoya-store-capsule-release-info",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "HUMAN MADE / Yamamotoya Sohonke",
+      "media": {
+        "asset": "assets/human-made-nagoya-donabe-20261219-fallback.svg",
+        "origin_url": "https://www.humanmade.jp/en/news/human-made-nagoya-2026-dec.html",
+        "external_image_url": "https://www.humanmade.jp/on/demandware.static/-/Sites-HUMANMADE-Library/default/dwa5e2e8ef/images/News/image/human-made-nagoya-2026-dec/qcgH1xCQKLIit/image_2.jpg",
+        "credit": "HUMAN MADE / Yamamotoya Sohonke",
+        "origin_authority": "first_party_official",
+        "alt": "奶黄色土锅、白瓷汤匙和一盒味噌乌冬，黑色心形落在锅盖边。",
+        "caption": "名古屋店的土锅套装。随附的面食送完即止。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "pudong-dimitri-de-perrot-sounding-floor-20261218",
+      "title": "上海这场戏，地板先开口",
+      "level": "major",
+      "english": {
+        "title": "The floor gets the first line in Shanghai",
+        "deck": "Dimitri de Perrot brings a vibrating floor to the Museum of Art Pudong. Even the work of putting the show together finds its way into the score.",
+        "abstract": "Dimitri de Perrot brings a vibrating floor to the Museum of Art Pudong. Even the work of putting the show together finds its way into the score."
+      },
+      "sources": [
+        {
+          "title": "声音剧场与作品图",
+          "publisher": "上海市文化和旅游局",
+          "url": "https://whlyj.sh.gov.cn/gqfc/20261029/0ba333265e524e66a1784116e517f1ec.html",
+          "published_date": null,
+          "event_date": "2026-12-18"
+        },
+        {
+          "title": "Theatre of Sound in Shanghai",
+          "publisher": "Studio Dimitri de Perrot",
+          "url": "https://dimitrideperrot.com/en/project/theatre-of-sound",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "布展痕迹怎样进入新作",
+          "publisher": "上观新闻·上观号",
+          "url": "https://www.jfdaily.com/sgh/detail?id=4101788",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Unter Uns · resonating ground",
+          "publisher": "Studio Dimitri de Perrot",
+          "url": "https://dimitrideperrot.com/project/unter-uns",
+          "published_date": null,
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Strandgut und Blumen at Museum Tinguely",
+          "publisher": "Museum Tinguely",
+          "url": "https://www.tinguely.ch/en/exhibitions/exhibitions/2017/de-perrot.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Into the Dirt",
+          "publisher": "Zürcher Theater Spektakel",
+          "url": "https://2024.theaterspektakel.ch/en/program24/production/dimitri-de-perrot-into-the-dirt.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "MYOUSIC · listening after the actors leave",
+          "publisher": "Studio Dimitri de Perrot",
+          "url": "https://www.dimitrideperrot.com/en/project/myousic",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "MYOUSIC and Julian Sartorius",
+          "publisher": "Bunker Ljubljana",
+          "url": "https://www.bunker.si/en/events/dimitri-de-perrot-myousic-2/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Niemandsland at Le 104",
+          "publisher": "Centre culturel suisse Paris",
+          "url": "https://www.ccsparis.com/en/events/dimitri-de-perrot/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The listening practice behind KLIRR",
+          "publisher": "Klang Moor Schopfe",
+          "url": "https://www.klangmoorschopfe.ch/de/2019/artist/dimitri-de-perrot",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "How an audience moves at the exhibition",
+          "publisher": "Meet in Shanghai",
+          "url": "https://www1.meet-in-shanghai.net/en/news/sound-takes-center-stage-at-museum-of-art-pudong-586030/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Dimitri de Perrot, UNTER UNS · Photo © Véronique Hoegger / Studio Dimitri de Perrot",
+      "media": {
+        "asset": "assets/pudong-dimitri-de-perrot-sounding-floor-20261218-fallback.svg",
+        "origin_url": "https://dimitrideperrot.com/project/unter-uns",
+        "external_image_url": "https://dimitrideperrot.com/thumbs/1000%C3%971000%C3%97max/Floor-1-Dimitri-de-Perrot-UNTER-UNS-cVeroniqueHoegger.jpeg",
+        "credit": "Dimitri de Perrot, UNTER UNS · Photo © Véronique Hoegger / Studio Dimitri de Perrot",
+        "origin_authority": "first_party_official",
+        "alt": "一位观众双手枕在脑后，仰卧在铺着灰色和橙红地毯的振动地板上。",
+        "caption": "《UNTER UNS》里的观众。艺术家工作室提供的作品档案照，非上海展场实拍。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "mens-bigi-samba-brown-20261219",
+      "title": "这双棕色 Samba，先看后跟",
+      "level": "major",
+      "english": {
+        "title": "Start at the heel of the brown Samba",
+        "deck": "A Japanese release in dark suede offers a small lesson in how a stripe stays legible.",
+        "abstract": "A Japanese release in dark suede offers a small lesson in how a stripe stays legible."
+      },
+      "sources": [
+        {
+          "title": "Samba OG · 棕色限定版",
+          "publisher": "株式会社ビギ",
+          "url": "https://prtimes.jp/main/html/rd/p/000000090.000054099.html",
+          "published_date": null,
+          "event_date": "2026-12-19",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "棕色 Samba 和裤脚的关系",
+          "publisher": "UOMO",
+          "url": "https://www.webuomo.jp/sneaker/news/2026-12-17-G-sRKA/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A classic legacy",
+          "publisher": "adidas",
+          "url": "https://www.adidas.com/us/go/campaign/originals/archive/samba",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The summer of Samba",
+          "publisher": "GQ",
+          "url": "https://www.gq.com/story/summer-of-adidas-samba",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "How the sole changed",
+          "publisher": "adidas Originals",
+          "url": "https://news.adidas.com/football/we-gave-the-world-a-samba--a-legendary-shoe-with-a-rich-history/s/0d6c1bc5-ade8-4066-bfaf-689ab0fa79ed",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "From a football boot to a street shoe",
+          "publisher": "adidas Group",
+          "url": "https://company.adidas.com/en/about/history",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Football and the Samba’s second life",
+          "publisher": "The Sole Supplier",
+          "url": "https://thesolesupplier.co.uk/news/discover-how-the-adidas-samba-transcended-beyond-football-to-become-fashions-favourite-sneaker/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Sneaker Icons · Samba",
+          "publisher": "MR PORTER",
+          "url": "https://www.mrporter.com/en-us/journal/fashion/adidas-samba-modern-classic-sneaker-17520478",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Samba · past, present and future",
+          "publisher": "House of Heat",
+          "url": "https://houseofheat.co/adidas/adidas-originals-samba-history",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Indoor shoes and skate culture",
+          "publisher": "Footpatrol",
+          "url": "https://blog.footpatrol.com/tracing-the-cultural-history-of-adidas-classics/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "adidas Originals / MEN’S BIGI",
+      "media": {
+        "asset": "assets/mens-bigi-samba-brown-20261219-fallback.svg",
+        "origin_url": "https://prtimes.jp/main/html/rd/p/000000090.000054099.html",
+        "external_image_url": "https://prcdn.freetls.fastly.net/release_image/54099/90/54099-90-de43c7bb1382a0c1170ca8b95cdb1446-1000x1200.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+        "credit": "adidas Originals / MEN’S BIGI",
+        "origin_authority": "first_party_official",
+        "alt": "一只深棕鞋的后跟搭在另一只鞋上，乳白色跟片、鞋侧横纹和棕色底边分出三层。",
+        "caption": "MEN’S BIGI 的 Samba OG 细节照，灯光擦过后跟的绒面。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "cheng-paper-east-taipei-20261218",
+      "title": "台北这面墙上，藏着一次落水",
+      "level": "major",
+      "english": {
+        "title": "A childhood tumble hidden in a Taipei wall",
+        "deck": "Johan Cheng’s new East District series is on view in Xinyi. An older cut-metal wall across town offers a clue to how she builds a street.",
+        "abstract": "Johan Cheng’s new East District series is on view in Xinyi. An older cut-metal wall across town offers a clue to how she builds a street."
+      },
+      "sources": [
+        {
+          "title": "成若涵谈街区、居民和那面墙",
+          "publisher": "新光三越文教基金会",
+          "url": "https://culture.skm.com.tw/home/MediaReportDetail?repUUID=3eae363a-218c-43a4-a066-d3230830b05d",
+          "published_date": null,
+          "event_date": "2026-12-18",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "岛屿收藏展与东区新作",
+          "publisher": "工艺之梦",
+          "url": "https://culture.skm.com.tw/ActEvent/Cweb/ActiveContent?ActUUID=1a711e18-6e62-4dea-aeab-b002de6ceb54&MenuUUID=b5f504a0-4596-41fe-8cd1-478b79f772e4",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "工艺之梦的四个展区",
+          "publisher": "Shopping Design",
+          "url": "https://www.shoppingdesign.com.tw/post/view/13943",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "成若涵与吴宜纹谈故乡",
+          "publisher": "Shopping Design",
+          "url": "https://www.shoppingdesign.com.tw/post/view/13961",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "South Town Chronicle · 项目档案",
+          "publisher": "台北市公共艺术网",
+          "url": "https://publicart.taipei/Works_detail.aspx?id=863",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "从纸样到台电围墙",
+          "publisher": "成若涵",
+          "url": "https://www.chengs-art.com/blank-8",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "万新铁路公馆车站旧址",
+          "publisher": "台北市文化小旅行",
+          "url": "https://miniculturaltrips.gov.taipei/News_Content.aspx?n=0DA7E7A7A1EA5C19&s=9E25D5448C6D92A0&sms=337199328131CB54",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "以纸雕琢的人生风景",
+          "publisher": "成若涵 · 联合报",
+          "url": "https://udn.com/news/amp/story/7272/9107172",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "拾光盐埕",
+          "publisher": "成若涵",
+          "url": "https://www.chengs-art.com/blank-6",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "我用纸雕，雕出感受到的土地温度",
+          "publisher": "张老师月刊",
+          "url": "https://hk.news.yahoo.com/%E4%B9%9D%E6%9C%88%E4%BA%BA%E7%89%A9%E5%B0%88%E8%A8%AA-%E6%88%90%E8%8B%A5%E6%B6%B5-080429635.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "纸雕台湾百景寄乡愁",
+          "publisher": "自由时报",
+          "url": "https://talk.ltn.com.tw/amp/article/paper/1260832",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "成若涵 / 新光三越文教基金会",
+      "media": {
+        "asset": "assets/cheng-paper-east-taipei-20261218-fallback.svg",
+        "origin_url": "https://culture.skm.com.tw/home/MediaReportDetail?repUUID=3eae363a-218c-43a4-a066-d3230830b05d",
+        "external_image_url": "https://mculture.skm.com.tw/CultureFiles/20261113/f4ca8de8fb0145aa93b1a769b503c80e.jpg",
+        "credit": "成若涵 / 新光三越文教基金会",
+        "origin_authority": "first_party_official",
+        "alt": "左侧有人隔街看发亮的长墙，右侧成若涵把手放上蓝色镂空图案。",
+        "caption": "成若涵与城南的公共艺术作品。墙在宝藏岩入口一带，展览在信义区。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "hdu-sum-of-the-few-20261218",
+      "title": "一张很响的唱片，留了一分二十一秒给你",
+      "level": "major",
+      "english": {
+        "title": "Eighty-one seconds on a very loud record",
+        "deck": "High Dependency Unit’s debut returns on Flying Nun. A short track in the middle of the running order makes a fine place to start.",
+        "abstract": "High Dependency Unit’s debut returns on Flying Nun. A short track in the middle of the running order makes a fine place to start."
+      },
+      "sources": [
+        {
+          "title": "Sum of the Few · 三十周年版本",
+          "publisher": "Flying Nun Records",
+          "url": "https://www.flyingnun.co.nz/products/high-dependency-unit-sum-of-the-few-vinyl",
+          "published_date": null,
+          "event_date": "2026-12-18",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "曲序、时长与数字版",
+          "publisher": "High Dependency Unit",
+          "url": "https://highdependencyunit.bandcamp.com/album/sum-of-the-few-2026-remastered-reissue",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "High Dependency Unit · the recordings",
+          "publisher": "AudioCulture",
+          "url": "https://audioculture.co.nz/profile/high-dependency-unit",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "HDU’s 2025 national tour",
+          "publisher": "Under the Radar NZ",
+          "url": "https://www.undertheradar.co.nz/news/22392/High-Dependency-Unit-HDU-Touring-Nationwide-in-November.utr",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Shoegaze returns",
+          "publisher": "AudioCulture",
+          "url": "https://audioculture.co.nz/articles/shoegaze-returns",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Schallblüte · Nigel Bunn’s camera",
+          "publisher": "NZ On Screen",
+          "url": "https://www.nzonscreen.com/all-music-videos/schallblte-2001/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The tour and the earlier EP",
+          "publisher": "Rolling Stone AU/NZ",
+          "url": "https://au.rollingstone.com/music/music-features/high-dependency-unit-interview-new-zealand-tour-higher-reissue-87094/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Meow Nui · Wellington",
+          "publisher": "Muzic.nz",
+          "url": "https://www.muzic.nz/reviews/gig-review-high-dependency-unit-meow-nui-wellington-26-11-2025/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Double Whammy · Auckland",
+          "publisher": "The 13th Floor",
+          "url": "https://13thfloor.co.nz/hdu-double-whammy-november-28-2025-13th-floor-concert-review/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Dropkicks · Dunedin",
+          "publisher": "Radio One 91FM",
+          "url": "https://www.r1.co.nz/blog/gig-review-high-dependency-unit-hdu-at-d",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mountaineater after HDU",
+          "publisher": "NZ Musician",
+          "url": "https://nzmusician.co.nz/features/mountaineater-wish-the-were-here/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "High Dependency Unit / Flying Nun Records",
+      "media": {
+        "asset": "assets/hdu-sum-of-the-few-20261218-fallback.svg",
+        "origin_url": "https://www.flyingnun.co.nz/products/high-dependency-unit-sum-of-the-few-vinyl",
+        "external_image_url": "https://cdn.shopify.com/s/files/1/0450/3165/3527/files/HDU-SumoftheFew-FrontCoverDigital.png?v=1795471112&width=1445",
+        "credit": "High Dependency Unit / Flying Nun Records",
+        "origin_authority": "first_party_official",
+        "alt": "深褐色的细格里悬着一小块银灰色长方形，能看到碎裂般的纹路。",
+        "caption": "《Sum of the Few》三十周年重制版封面。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "maxxi-frontiere-yuyarina-pacha-20261218",
+      "title": "这座图书馆，把水和书分在两层",
+      "level": "major",
+      "english": {
+        "title": "A library that keeps water and books a floor apart",
+        "deck": "At MAXXI in Rome, one of the most revealing borders runs straight through an Ecuadorian reading club.",
+        "abstract": "At MAXXI in Rome, one of the most revealing borders runs straight through an Ecuadorian reading club."
+      },
+      "sources": [
+        {
+          "title": "Frontiere · La geopolitica dell’architettura",
+          "publisher": "MAXXI",
+          "url": "https://www.maxxi.art/events/frontiere-la-geopolitica-dellarchitettura/",
+          "published_date": null,
+          "event_date": "2026-12-18",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Maps and five architectural responses",
+          "publisher": "Professione Architetto",
+          "url": "https://www.professionearchitetto.it/mostre/notizie/34728/frontiere-progettare-in-tempi-di-conflitti-e-mutamenti",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Inside the two new MAXXI displays",
+          "publisher": "Inside Art",
+          "url": "https://insideart.eu/2026/12/17/maxxi-frontiere-e-villaggio-olimpico-larchitettura-come-strumento-di-cambiamento-sociale-e-di-ripensamento-dellambiente/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Huaticocha · from a reading club to a library",
+          "publisher": "Al Borde",
+          "url": "https://www.albordearq.com/biblioteca-comunitaria-yuyarina-pacha-yuyarina-pacha-community-library",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Chonta wood and a thatched roof",
+          "publisher": "Designboom",
+          "url": "https://www.designboom.com/architecture/al-borde-architects-yuyarina-pacha-community-library-huaticocha-ecuador-11-13-2024/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Casa Barrial 11 de Mayo",
+          "publisher": "Al Borde",
+          "url": "https://www.albordearq.com/casa-barrial-11-de-mayo-community-center",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Libro Witoca",
+          "publisher": "Al Borde",
+          "url": "https://www.albordearq.com/libro-witoca",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Pilares Priani",
+          "publisher": "PRODUCTORA + Palma / ArchDaily",
+          "url": "https://www.archdaily.com/989672/social-infrastructure-pilares-priani-productora-plus-palma",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A public roof in Mexico City",
+          "publisher": "Domus",
+          "url": "https://www.domusweb.it/en/architecture/gallery/2021/07/16/ecoworld-proyecto-pblico-prim-mexico-city.amp.amp.gallery.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Architecture and geopolitics in Rome",
+          "publisher": "Sky Arte",
+          "url": "https://arte.sky.it/news/2026/maxxi-roma-frontiere-geopolitica-architettura",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Al Borde · Courtesy Al Borde · © JAG Studi / MAXXI",
+      "media": {
+        "asset": "assets/maxxi-frontiere-yuyarina-pacha-20261218-fallback.svg",
+        "origin_url": "https://www.maxxi.art/events/frontiere-la-geopolitica-dellarchitettura/",
+        "external_image_url": "https://www.maxxi.art/wp-content/uploads/2026/12/frontiere-img.jpg",
+        "credit": "Al Borde · Courtesy Al Borde · © JAG Studi / MAXXI",
+        "origin_authority": "first_party_official",
+        "alt": "厚厚的草顶下面是一圈敞开的木柱，骑车人从右侧靠近林间的图书馆。",
+        "caption": "Al Borde 设计的 Yuyarina Pacha 社区图书馆，厄瓜多尔 Huaticocha，2024 年。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "xlarge-zozo-box-20261217",
+      "title": "遮住大猩猩，还认得出 XLARGE 吗",
+      "level": "major",
+      "english": {
+        "title": "Would you know XLARGE without the gorilla?",
+        "deck": "On a 35th anniversary T-shirt for ZOZOTOWN, try looking at the bottom edge of the logo first.",
+        "abstract": "On a 35th anniversary T-shirt for ZOZOTOWN, try looking at the bottom edge of the logo first."
+      },
+      "sources": [
+        {
+          "title": "XLARGE 35 · six pieces for ZOZOTOWN",
+          "publisher": "ZOZO",
+          "url": "https://prtimes.jp/main/html/rd/p/000000644.000096287.html",
+          "published_date": null,
+          "event_date": "2026-12-17",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "OG ロゴ的外框",
+          "publisher": "B’s International",
+          "url": "https://bs-intl.jp/news/1599/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Four Minds Behind X-Large",
+          "publisher": "Los Angeles Times",
+          "url": "https://www.latimes.com/archives/la-xpm-1995-01-19-ls-21982-story.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A history of West Coast streetwear",
+          "publisher": "The Hundreds",
+          "url": "https://thehundreds.com/blogs/content/brief-history-pioneering-west-coast-streetwear-brand-xlarge",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "True OG Streetwear",
+          "publisher": "XLARGE USA",
+          "url": "https://us.xlarge.com/blogs/news/75042181-xlarge-true-og-streetwear",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Archive Postcards",
+          "publisher": "XLARGE",
+          "url": "https://xlarge.com/blogs/news/xlarge-archive-postcards",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "True OG Streetwear · 25th anniversary history book",
+          "publisher": "出版文化社・书目资料",
+          "url": "https://sks.shuppanbunka.jp/xlarge/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "XLARGE × X-girl · Shibuya",
+          "publisher": "XLARGE Japan",
+          "url": "https://xlarge.jp/news/xlarge/detail20272",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "XLARGE and Dex Films",
+          "publisher": "HOUYHNHNM",
+          "url": "https://www.houyhnhnm.jp/news/1064820/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Yoshifumi Egawa on PLUS L",
+          "publisher": "HOUYHNHNM",
+          "url": "https://www.houyhnhnm.jp/mag/hynm_feature_xlarge/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "XLARGE / ZOZO",
+      "media": {
+        "asset": "assets/xlarge-zozo-box-20261217-fallback.svg",
+        "origin_url": "https://prtimes.jp/main/html/rd/p/000000644.000096287.html",
+        "external_image_url": "https://prcdn.freetls.fastly.net/release_image/96287/644/96287-644-42671708dfa28a8b2092619c671bceb3-1500x1500.png?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C65&width=1950",
+        "credit": "XLARGE / ZOZO",
+        "origin_authority": "first_party_official",
+        "alt": "深色短袖胸前，黑白大猩猩的侧脸压在红蓝黄几块颜色上，白字沿下缘排开。",
+        "caption": "XLARGE 与 ZOZOTOWN 的 35 周年款。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "imax-dune-filmstrip-20261217",
+      "title": "散场了，沙丘还剩这么一小截",
+      "level": "major",
+      "english": {
+        "title": "A piece of Dune to hold up to the light",
+        "deck": "A collectible filmstrip brings the scale of an IMAX opening weekend down to the distance between two fingers.",
+        "abstract": "A collectible filmstrip brings the scale of an IMAX opening weekend down to the distance between two fingers."
+      },
+      "sources": [
+        {
+          "title": "Opening weekend · 70mm theatres and filmstrip terms",
+          "publisher": "IMAX",
+          "url": "https://www.imax.com/movie/dune-part-three",
+          "published_date": null,
+          "event_date": "2026-12-17",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Linus Sandgren on the cameras and lenses",
+          "publisher": "Definition",
+          "url": "https://definitionmagazine.com/features/dop-linus-sandgren-on-filming-dune-part-three/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Sandgren on the 65mm shoot",
+          "publisher": "in70mm.com",
+          "url": "https://www.in70mm.com/presents/1959_super_panavision/2026_dune_3/cinematography/index.htm",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Denis Villeneuve on the IMAX frame",
+          "publisher": "The Credits",
+          "url": "https://www.motionpictures.org/2026/03/denis-villeneuve-on-filming-dune-part-three-as-a-more-tense-more-muscular-imax-film/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Villeneuve on crafting the third film",
+          "publisher": "British Film Institute",
+          "url": "https://www.bfi.org.uk/sight-and-sound/interviews/gods-cinema-were-with-us-denis-villeneuve-crafting-dune-part-three",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Melbourne 70mm presentation",
+          "publisher": "IMAX Melbourne",
+          "url": "https://newprod.imaxmelbourne.com.au/movie/dune-part-three",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The different screenings of Part Three",
+          "publisher": "Cinemark",
+          "url": "https://www.cinemark.com/big-movie/watch-dune-part-three-at-cinemark",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Revisiting Arrakis with the cast",
+          "publisher": "GamesRadar+",
+          "url": "https://www.gamesradar.com/entertainment/sci-fi-movies/dune-part-two-making-of-interview-feature/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Villeneuve on adapting the third film",
+          "publisher": "TIME",
+          "url": "https://time.com/article/2026/11/27/denis-villeneuve-dune-part-three-james-bond/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Part Three · 70mm engagements",
+          "publisher": "in70mm.com",
+          "url": "https://in70mm.com/presents/1970_imax/2026_dune_3/engagements/index.htm",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "IMAX / Warner Bros. Pictures",
+      "media": {
+        "asset": "assets/imax-dune-filmstrip-20261217-fallback.svg",
+        "origin_url": "https://www.imax.com/movie/dune-part-three",
+        "external_image_url": "https://images.ctfassets.net/c4ucztjx9pmu/49GBqiyqkbjkmkYQXnHS5H/0b7ca65b3c666750f2704beb7b7a18a4/IMAX_Exclusive_Art_Dune_Part_Three_IMAX_70mm_Film.jpg",
+        "credit": "IMAX / Warner Bros. Pictures",
+        "origin_authority": "first_party_official",
+        "alt": "《沙丘》第三部的竖版海报，两片黑暗之间透出一道直立的橙光，人物小到只剩剪影。",
+        "caption": "IMAX 70 毫米版官方海报。图中并非现场发放的纪念胶片。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "amon-tobin-chaos-theory-green-20261218",
+      "title": "唱针不知道你被发现了",
+      "level": "major",
+      "english": {
+        "title": "The needle doesn’t know you’ve been spotted",
+        "deck": "Amon Tobin’s score for Splinter Cell returns on two clear green records. What happens to music built to follow a player once it has to follow a groove?",
+        "abstract": "Amon Tobin’s score for Splinter Cell returns on two clear green records. What happens to music built to follow a player once it has to follow a groove?"
+      },
+      "sources": [
+        {
+          "title": "Chaos Theory · transparent green edition",
+          "publisher": "Amon Tobin / Ninja Tune",
+          "url": "https://amontobin.bandcamp.com/album/chaos-theory-20th-anniversary-reissue",
+          "published_date": null,
+          "event_date": "2026-12-18",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Talk time · Amon Tobin",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2005/may/19/games.onlinesupplement",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Still Permutating",
+          "publisher": "Skynoise",
+          "url": "https://www.skynoise.net/2005/08/17/amon-tobin-interview-still-permutating-3/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Chaos Theory · album review",
+          "publisher": "Resident Advisor",
+          "url": "https://ra.co/reviews/2668",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Chaos Theory OST",
+          "publisher": "Pitchfork",
+          "url": "https://pitchfork.com/reviews/albums/8089-tom-clancys-splinter-cell-chaos-theory-ost/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Gamesoundtracks · playing The Lighthouse",
+          "publisher": "3typen",
+          "url": "https://3typen.tv/2008/04/11/gamesoundtracks/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Play It By Ear · Chaos Theory",
+          "publisher": "The Avocado",
+          "url": "https://the-avocado.org/2023/09/29/play-it-by-ear-8-tom-clancys-splinter-cell-chaos-theory/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Lighthouse and Displaced",
+          "publisher": "Tiny Mix Tapes",
+          "url": "https://www.tinymixtapes.com/music-review/amon-tobin-splinter-cell-chaos-theory",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Green vinyl · format and shipment",
+          "publisher": "Black Screen Records",
+          "url": "https://blackscreenrecords.com/collections/new-arrivals/products/chaos-theory",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Chaos Theory · coloured double LP",
+          "publisher": "Turntable Lab",
+          "url": "https://www.turntablelab.com/products/amon-tobin-chaos-theory-colored-vinyl-vinyl-2lp",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "A player on alerts and the music",
+          "publisher": "GameFAQs",
+          "url": "https://gamefaqs.gamespot.com/ps3/655564-tom-clancys-splinter-cell-chaos-theory-hd/reviews/98328",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Amon Tobin / Ninja Tune",
+      "media": {
+        "asset": "assets/amon-tobin-chaos-theory-green-20261218-fallback.svg",
+        "origin_url": "https://amontobin.bandcamp.com/album/chaos-theory-20th-anniversary-reissue",
+        "external_image_url": "https://f4.bcbits.com/img/a1197213260_5.jpg",
+        "credit": "Amon Tobin / Ninja Tune",
+        "origin_authority": "first_party_official",
+        "alt": "黑色底上三团带着光晕的绿色圆点排成三角形。",
+        "caption": "《Chaos Theory》再版封面。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "ayaka-endo-sheep-skye-20261219",
+      "title": "等眼睛适应了黑暗，才看见羊",
+      "level": "major",
+      "english": {
+        "title": "Wait for your eyes to find the sheep",
+        "deck": "A road trip towards Skye brings two very different lights together in Ayaka Endo’s new show in Ginza.",
+        "abstract": "A road trip towards Skye brings two very different lights together in Ayaka Endo’s new show in Ginza."
+      },
+      "sources": [
+        {
+          "title": "羊たちのゆくえ · 远藤文香自述",
+          "publisher": "银座蔦屋书店",
+          "url": "https://store.tsite.jp/ginza/event/art/58374-1046071130.html",
+          "published_date": null,
+          "event_date": "2026-12-19",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "远藤文香谈记忆中的颜色",
+          "publisher": "BRUTUS",
+          "url": "https://brutus.jp/post-280459/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "重访北海道弟子屈",
+          "publisher": "NEUT Magazine",
+          "url": "https://neutmagazine.com/interview-ayakaendo-teshikaga",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Pneuma · 远野的马",
+          "publisher": "C7C gallery and shop",
+          "url": "https://c7c.jp/pneuma/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "从设计系到摄影",
+          "publisher": "FASHIONSNAP",
+          "url": "https://www.fashionsnap.com/article/ayakaendo-interview/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "摄影与文学之间",
+          "publisher": "IMA",
+          "url": "https://imaonline.jp/articles/interview/endoayaka-kanoko/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "海边的夜间拍摄",
+          "publisher": "MEN’S NON-NO",
+          "url": "https://www.mensnonno.jp/lifestyle/466659/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Luminescence Land",
+          "publisher": "数码相机 Watch",
+          "url": "https://dc.watch.impress.co.jp/docs/news/1639388.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "作家的十五个问题",
+          "publisher": "ARTovilla",
+          "url": "https://artovilla.jp/articles/artist-identity-06_ayaka-endo.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "FOAM CONTEMPORARY · 展期和地点",
+          "publisher": "Tokyo Art Beat",
+          "url": "https://www.tokyoartbeat.com/events/-/Ayaka-Endo-Between-light-and-silence-where-the-sheep-go/foam-contemporary/2026-12-19",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Ayaka Endo / FOAM CONTEMPORARY, Ginza Tsutaya Books",
+      "media": {
+        "asset": "assets/ayaka-endo-sheep-skye-20261219-fallback.svg",
+        "origin_url": "https://store.tsite.jp/ginza/event/art/58374-1046071130.html",
+        "external_image_url": "https://store.tsite.jp/article_img/ginza/2026/1796002979483/slider/main.jpg",
+        "credit": "Ayaka Endo / FOAM CONTEMPORARY, Ginza Tsutaya Books",
+        "origin_authority": "first_party_official",
+        "alt": "上方月光在水面铺开一条银路，下方的黑色草地里，一小群羊泛着浅粉。",
+        "caption": "远藤文香，银座「羊たちのゆくえ」展览主图。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    }
+  ]
+}
