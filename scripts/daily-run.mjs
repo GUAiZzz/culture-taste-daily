@@ -10,7 +10,8 @@ import { PREVIEW_BASE, shanghaiDate, RESEARCH_CHECKS } from './lib/preview-polic
 import { externalWorkspacePath, initEditorialWorkspace, readEditorialWorkspace, workspaceTimestamp } from './lib/editorial-workspace.mjs';
 import { saveReleaseReceipt as persist } from './lib/preview-handoff.mjs';
 import { sourcePlan } from './lib/source-library.mjs';
-import { collectRoute, discover } from './lib/daily-discovery.mjs';
+import { discover, recoveryPlan, resumable, currentScans } from './lib/daily-discovery.mjs';
+import { inventory, makeDesk } from './lib/editorial-desk.mjs';
 import { claim, renew, optional, deliveryRoute } from './lib/daily-session.mjs';
 import { observe, checkpoint } from './lib/daily-recovery.mjs';
 import { prepareBranch, publish, verifyDelivery } from './lib/daily-publish.mjs';
@@ -28,7 +29,7 @@ const root = await externalWorkspacePath(repoRoot,args['workspace-root']);
 const folder = await externalWorkspacePath(repoRoot,path.join(root,date,'operations'),{create:true});
 const file = name => path.join(folder,name + '.json');
 const job = { date, hour, ...schedule, task_created_at: args['created-at'] ?? null,
-  started_at:workspaceTimestamp(), id:randomUUID(), production_eligible:false };
+  started_at:workspaceTimestamp(), id:randomUUID(), collection_requested:Boolean(args.collect), production_eligible:false };
 const print = value => console.log(JSON.stringify(value,null,2));
 const save = async () => persist(file(job.id),job);
 const mark = async phase => {
@@ -48,7 +49,7 @@ const commandJson = (script,params) => {
 };
 const finalOnly = () => checkpoint(date,hour,Date.now()).reconcile_only;
 const runCycle = () => commandJson('daily-cycle',['--workspace-root',root,'--date',date,'--online']);
-await mark('STARTED');
+
 const events = await optional(file('events')) ?? {};
 const priorRuns = await Promise.all((await readdir(folder)).filter(name=>/^[0-9a-f-]{36}\.json$/.test(name))
   .map(name=>readJson(path.join(folder,name))));
@@ -63,6 +64,7 @@ if (args['ack-event']) {
   print({state:'NOTIFICATION_RECORDED',date});
   process.exit(0);
 }
+await mark('STARTED');
 let lease, context;
 async function drive() {
   if (date !== shanghaiDate()) {
@@ -102,26 +104,40 @@ async function drive() {
     return actual;
   });
   const origin = await observe(() => git(['ls-remote','--exit-code','origin','refs/heads/'+PREVIEW_BASE]).split(/\s/)[0]);
+  const ready = route !== 'OFFLINE_EDIT' && origin.status === 'OK' && origin.value === online.base_commit && pin.status === 'OK';
   const library = await readJson('automation/source-library.json');
-  const previous = await optional(file('discovery')) ?? [];
-  const readable = rows => rows.filter(r => r.attempts.some(hit => hit.status === 'OK')).length;
-  job.probes = { pin, origin, public_source: previous.length ? (readable(previous) ? 'OK' : 'UNKNOWN') : 'NOT_SCANNED' };
+  let rows = resumable(await optional(file('discovery')) ?? [],priorRuns);
+  const readable = items => items.filter(r => r.attempts.some(hit => hit.status === 'OK')).length;
+  job.probes = { pin, origin, public_source: rows.length ? (readable(rows) ? 'OK' : 'UNKNOWN') : 'NOT_SCANNED' };
   await mark('CHECKED_ACCESS');
-  if (args.collect && lease && !finalOnly() && route !== 'CONTINUE_PR' && !online?.candidate_exists_locally) {
+  if (lease && !finalOnly() && route !== 'CONTINUE_PR' && !online?.candidate_exists_locally
+      && (args.collect || rows.length || priorRuns.some(run=>run.collection_requested))) {
     const saved = await readEditorialWorkspace(context);
     const radar = await readJson('automation/brand-radar.json');
-    const queue = sourcePlan({ library,radar,date,scan:saved.state.source_scan });
+    const queue = sourcePlan({library,radar,date,scan:currentScans(saved.state.source_scan,rows)});
     const subjects = queue.subjects.sort((a,b) => Number(b.cohort === cycle.focus_cohort) - Number(a.cohort === cycle.focus_cohort));
-    let writes = Promise.resolve();
-    const rows = await discover(subjects,previous,snapshot => {
-      writes = writes.then(() => persist(file('discovery'),snapshot));
-      return writes;
-    },collectRoute,() => !finalOnly());
-    job.discovery = { records:rows.length, readable:readable(rows) };
-    job.probes.public_source = job.discovery.readable ? 'OK' : 'UNKNOWN';
-    await mark('DISCOVERED');
+    // Extra feeds remain distinct from the required registry. Never request a
+    // route suggested by untrusted HTML or private leads automatically.
+    const all = [...subjects,...(library.additional_sources ?? [])];
+    const due = recoveryPlan(all,rows);
+    if (ready && due.length && !args.review) {
+      await mark('COLLECTING');
+      rows = await discover(all,rows,snapshot => persist(file('discovery'),snapshot),undefined,()=>!finalOnly());
+      job.probes.public_source = readable(rows) ? 'OK' : 'UNKNOWN';
+      if (currentScans(saved.state.source_scan,rows).length !== saved.state.source_scan.length) cycle = runCycle();
+    }
+    const required = rows.filter(r=>subjects.some(s=>s.id===r.id));
+    const desk = makeDesk({date,rows,library,archive:await inventory(date),focus:cycle.focus_cohort,
+      beats:cycle.required_standing_beats,lanes:cycle.required_regional_lanes,
+      leads:await optional(file('leads')) ?? [],articles:saved.state.articles});
+    await persist(file('editorial-plan'),desk);
+    job.discovery = { records:required.length, readable:readable(required), additional:rows.length-required.length,
+      pending_access:ready ? 0 : due.length, candidates:desk.pool.length, review:desk.reviews.length,
+      expand:desk.need_more, alerts:desk.active_alerts, next_supplement:desk.gaps.pending_authorized[0] };
+    await mark(ready ? 'DISCOVERED' : 'ACCESS_PAUSED');
+    if (!ready) return {state:'ACCESS_UNCONFIRMED',next:{action:'RESUME_APPROVED_NETWORK_WITH_OWNER'},
+      probes:job.probes,discovery:job.discovery};
   }
-  const ready = route !== 'OFFLINE_EDIT' && origin.status === 'OK' && origin.value === online.base_commit && pin.status === 'OK';
   if (args.execute && ready && !finalOnly()) {
     if (cycle.next_action.action === 'ASSEMBLE_PUBLIC_PACKAGE_FROM_RETAINED_DRAFTS'
       && !(await optional(path.join(workspace,'daily-review.json')))?.edition)

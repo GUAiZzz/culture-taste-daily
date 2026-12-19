@@ -39,6 +39,9 @@ export function createPublicLookup(lookup = systemLookup) {
     lookup(hostname, { all: true, verbatim: true }, (error, records) => {
       if (error || !records?.length || records.some(record => !isPublicAddress(record.address))) {
         const rejected = new Error('HEALTH_DNS_UNAVAILABLE_OR_NONPUBLIC'); rejected.code = 'HEALTH_DNS_UNAVAILABLE_OR_NONPUBLIC';
+        // Preserve transport diagnostics while keeping private endpoints blocked.
+        if (error && ['ENOTFOUND','EAI_AGAIN','ETIMEDOUT','ECONNRESET'].includes(error.code))
+          rejected.cause = { code: error.code };
         return callback(rejected);
       }
       return options?.all ? callback(null, records) : callback(null, records[0].address, records[0].family);
@@ -55,6 +58,23 @@ export function safePublicRequest(url, options = {}) {
       signal: options.signal, lookup: createPublicLookup(), agent: false }, response => {
       resolve({ status: response.statusCode, url, headers: { get: name => response.headers[name.toLowerCase()] ?? null },
         body: { cancel: async () => response.destroy(),
+          // Deliver a bounded, explicitly selected raster to an isolated
+          // in-memory viewer. No redirects, disk cache, HTML or SVG.
+          async raster() {
+            try {
+              const type = response.headers['content-type']?.split(';')[0].toLowerCase();
+              if (response.statusCode !== 200 || !/^image\/(jpeg|png|webp|avif|gif)$/.test(type))
+                throw new Error('RASTER_UNAVAILABLE');
+              const chunks = [];
+              let size = 0;
+              for await (const chunk of response) {
+                size += chunk.length;
+                if (size > 10 * 1024 * 1024) throw new Error('RASTER_TOO_LARGE');
+                chunks.push(chunk);
+              }
+              return { type, data:Buffer.concat(chunks) };
+            } finally { response.destroy(); }
+          },
           // Discovery only. Bound memory, never execute HTML or follow links.
           async sample() {
             const chunks = [];

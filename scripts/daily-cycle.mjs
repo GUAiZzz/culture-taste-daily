@@ -7,6 +7,8 @@ import { assertRepository } from './lib/github-scope.mjs';
 import { shanghaiDate } from './lib/preview-policy.mjs';
 import { initEditorialWorkspace, editorialWorkspaceStatus, exportEditorialResearch } from './lib/editorial-workspace.mjs';
 import { sourcePlan } from './lib/source-library.mjs';
+import { optional } from './lib/daily-session.mjs';
+import { currentScans } from './lib/daily-discovery.mjs';
 import { diagnoseOnlineFailure } from './lib/online-diagnostics.mjs';
 import { liveReconciliationAction } from './lib/preview-issue-metadata.mjs';
 
@@ -25,7 +27,8 @@ const current = await initEditorialWorkspace({ repoRoot, workspace, date });
 const progress = editorialWorkspaceStatus({ ...current, policy });
 const library = JSON.parse(await readFile('automation/source-library.json', 'utf8'));
 const radar = JSON.parse(await readFile('automation/brand-radar.json', 'utf8'));
-const sourceQueue = sourcePlan({ library, radar, date, scan: current.state.source_scan ?? [] });
+const attempts = await optional(path.join(workspace,'../operations/discovery.json')) ?? [];
+const sourceQueue = sourcePlan({ library, radar, date, scan: currentScans(current.state.source_scan ?? [],attempts) });
 const { mediaProgress, nextEditorialAction } = await import('./lib/daily-recovery.mjs');
 let review;
 try { review = JSON.parse(await readFile(path.join(workspace, 'daily-review.json'), 'utf8')); }
