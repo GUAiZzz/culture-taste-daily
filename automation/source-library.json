@@ -1623,6 +1623,108 @@
           "discovery_only": true
         }
       ]
+    },
+    {
+      "id": "mori",
+      "name": "Mori Art Museum",
+      "region": "Japan",
+      "categories": [
+        "city"
+      ],
+      "routes": [
+        {
+          "kind": "official_news",
+          "url": "https://www.mori.art.museum/en/exhibitions/",
+          "identity_evidence_url": "https://www.mori.art.museum/en/exhibitions/",
+          "verified_on": "2026-12-19",
+          "discovery_only": true
+        }
+      ]
+    },
+    {
+      "id": "acmi",
+      "name": "ACMI",
+      "region": "Australia",
+      "categories": [
+        "city"
+      ],
+      "routes": [
+        {
+          "kind": "official_news",
+          "url": "https://www.acmi.net.au/whats-on/",
+          "identity_evidence_url": "https://www.acmi.net.au/whats-on/",
+          "verified_on": "2026-12-19",
+          "discovery_only": true
+        }
+      ]
+    },
+    {
+      "id": "flying-nun",
+      "name": "Flying Nun Records",
+      "region": "New Zealand",
+      "categories": [
+        "music"
+      ],
+      "routes": [
+        {
+          "kind": "official_news",
+          "url": "https://www.flyingnun.co.nz/blogs/news",
+          "identity_evidence_url": "https://www.flyingnun.co.nz/blogs/news",
+          "verified_on": "2026-12-19",
+          "discovery_only": true
+        }
+      ]
+    },
+    {
+      "id": "bandcamp",
+      "name": "Bandcamp Daily",
+      "region": "Global",
+      "categories": [
+        "music"
+      ],
+      "routes": [
+        {
+          "kind": "official_news",
+          "url": "https://daily.bandcamp.com/",
+          "identity_evidence_url": "https://daily.bandcamp.com/",
+          "verified_on": "2026-12-19",
+          "discovery_only": true
+        }
+      ]
+    },
+    {
+      "id": "blue-note",
+      "name": "Blue Note Records",
+      "region": "USA",
+      "categories": [
+        "music"
+      ],
+      "routes": [
+        {
+          "kind": "official_news",
+          "url": "https://www.bluenote.com/news/",
+          "identity_evidence_url": "https://www.bluenote.com/news/",
+          "verified_on": "2026-12-19",
+          "discovery_only": true
+        }
+      ]
+    },
+    {
+      "id": "fhcm",
+      "name": "Fédération de la Haute Couture et de la Mode",
+      "region": "France",
+      "categories": [
+        "fashion"
+      ],
+      "routes": [
+        {
+          "kind": "official_news",
+          "url": "https://www.fhcm.paris/en/paris-fashion-week",
+          "identity_evidence_url": "https://www.fhcm.paris/en/paris-fashion-week",
+          "verified_on": "2026-12-19",
+          "discovery_only": true
+        }
+      ]
     }
   ]
 }
