@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "coverage": {
+    "verified_at": "2026-12-19T15:31:51.452+08:00",
+    "regional_lanes_checked": [
+      "mainland_china_plus_hong_kong_or_taiwan",
+      "japan_or_korea",
+      "continental_europe_or_united_kingdom",
+      "united_states_or_canada",
+      "rotating_global_lane"
+    ],
+    "full_registry_daily_quick_scan": true,
+    "registry_subject_count": 99,
+    "registry_digest": "a87ba7eee008efdc8576da78c46d1cb663663d43cf7c4164c544cdae1311fc53",
+    "focus_cohort_id": "japan",
+    "focus_subjects_checked": [
+      "Human Made",
+      "Kapital",
+      "NIGO",
+      "UNDERCOVER",
+      "WTAPS",
+      "NEIGHBORHOOD",
+      "sacai",
+      "Needles",
+      "visvim",
+      "AURALEE",
+      "Hender Scheme"
+    ],
+    "standing_beats_checked": [
+      "stussy-release-radar",
+      "luxury-runway-calendar",
+      "exhibition-and-cultural-programme-radar",
+      "small-breakout-object-radar"
+    ],
+    "deduplication_lookback_days": 2
+  },
+  "items": [
+    {
+      "id": "today-human-made-nagoya-donabe-20261219",
+      "category": "objects",
+      "included_story_id": "human-made-nagoya-donabe-20261219"
+    },
+    {
+      "id": "today-pudong-dimitri-de-perrot-sounding-floor-20261218",
+      "category": "city",
+      "included_story_id": "pudong-dimitri-de-perrot-sounding-floor-20261218"
+    },
+    {
+      "id": "today-mens-bigi-samba-brown-20261219",
+      "category": "fashion",
+      "included_story_id": "mens-bigi-samba-brown-20261219"
+    },
+    {
+      "id": "today-cheng-paper-east-taipei-20261218",
+      "category": "city",
+      "included_story_id": "cheng-paper-east-taipei-20261218"
+    },
+    {
+      "id": "today-hdu-sum-of-the-few-20261218",
+      "category": "music",
+      "included_story_id": "hdu-sum-of-the-few-20261218"
+    },
+    {
+      "id": "today-maxxi-frontiere-yuyarina-pacha-20261218",
+      "category": "city",
+      "included_story_id": "maxxi-frontiere-yuyarina-pacha-20261218"
+    },
+    {
+      "id": "today-xlarge-zozo-box-20261217",
+      "category": "fashion",
+      "included_story_id": "xlarge-zozo-box-20261217"
+    },
+    {
+      "id": "today-imax-dune-filmstrip-20261217",
+      "category": "objects",
+      "included_story_id": "imax-dune-filmstrip-20261217"
+    },
+    {
+      "id": "today-amon-tobin-chaos-theory-green-20261218",
+      "category": "music",
+      "included_story_id": "amon-tobin-chaos-theory-green-20261218"
+    },
+    {
+      "id": "today-ayaka-endo-sheep-skye-20261219",
+      "category": "city",
+      "included_story_id": "ayaka-endo-sheep-skye-20261219"
+    }
+  ]
+}

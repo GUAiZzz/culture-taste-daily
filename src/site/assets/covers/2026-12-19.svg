@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="留在手边，锅盖与唱片，Culture and Taste 原创封面">
+<rect width="900" height="1200" fill="#0E413A"/>
+<g fill="#FFEFCF" font-family="Helvetica Neue,Arial,sans-serif">
+<text x="54" y="76" font-size="31" font-weight="700" letter-spacing="3">CULTURE &amp; TASTE</text>
+<text x="845" y="76" text-anchor="end" font-size="24" letter-spacing="2">19 DEC 2026</text>
+<path d="M55 105H845" stroke="#FFEFCF" stroke-width="2"/>
+<text x="45" y="294" font-family="Songti SC,STSong,serif" font-weight="700" font-size="174" letter-spacing="19">留在手边</text>
+<text x="59" y="370" font-family="Georgia,serif" font-size="50" font-style="italic">Close at Hand</text>
+<text x="843" y="363" text-anchor="end" font-size="18" letter-spacing="4">NAGOYA  /  TOKYO</text>
+</g>
+<path d="M-20 907L873 437L944 489V1230H-20Z" fill="#082925"/>
+<g transform="translate(360 870) rotate(-17)">
+<rect x="-490" y="-87" width="980" height="174" rx="37" fill="#CA481F"/>
+<rect x="-490" y="-98" width="980" height="155" rx="41" fill="#FF7A3E"/>
+<rect x="-470" y="-60" width="940" height="82" rx="21" fill="#082925"/>
+<circle cy="19" r="408" fill="#BA411F"/>
+<circle r="410" fill="#FF7A3E"/>
+<circle r="382" fill="#37191C"/>
+<circle r="365" fill="#D75029"/>
+<circle r="349" fill="none" stroke="#FFAE5E" stroke-width="3"/>
+<circle r="339" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="329" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="319" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="309" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="299" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="289" fill="none" stroke="#FFAE5E" stroke-width="3"/>
+<circle r="279" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="269" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="259" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="249" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="239" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="229" fill="none" stroke="#FFAE5E" stroke-width="3"/>
+<circle r="219" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="209" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="199" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="189" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="179" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="169" fill="none" stroke="#FFAE5E" stroke-width="3"/>
+<circle r="159" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<circle r="149" fill="none" stroke="#FFAE5E" stroke-width="1.3"/>
+<path d="M0 20L-316-164A356 356 0 0 1 -146-324Z" fill="#FCA45B" opacity=".53"/>
+<circle cx="-65" cy="-32" r="345" fill="#703123" opacity=".55"/>
+<circle cx="-101" cy="-56" r="342" fill="#D1A263"/>
+<circle cx="-101" cy="-73" r="342" fill="#FFEBC2"/>
+<circle cx="-101" cy="-73" r="319" fill="none" stroke="#BF894E" stroke-width="2"/>
+<circle cx="-101" cy="-73" r="306" fill="none" stroke="#BF894E" stroke-width="1.5"/>
+<path d="M-222-75Q-217 1-116 32L47 72Q120 87 108 26Q105-11 55-34L-96-142Z" fill="#D8AB6B"/>
+<circle cx="-101" cy="-81" r="114" fill="#B77843"/>
+<circle cx="-108" cy="-97" r="112" fill="#FFFAE1"/>
+<circle cx="-108" cy="-97" r="82" fill="#C68D51"/>
+<circle cx="-101" cy="-87" r="72" fill="#E7BC7A"/>
+<path d="M-156-111Q-117-169-58-118" fill="none" stroke="#FCDFAD" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g transform="translate(752 1046) rotate(22)">
+<path d="M-74 0Q-74-74-26-140L-18-416C-18-458 42-458 42-417L28-146C32-110 84-66 84-5C84 132-75 132-74 0Z" fill="#082925" transform="translate(21 25)"/>
+<path d="M-74 0Q-74-74-26-140L-18-416C-18-458 42-458 42-417L28-146C32-110 84-66 84-5C84 132-75 132-74 0Z" fill="#FFF5DA"/>
+<ellipse cx="4" cy="-6" rx="55" ry="75" fill="#DDBB84"/>
+<path d="M-36-37Q-11-90 28-61Q-24-65-36-37" fill="#AF7848"/>
+</g>
+</svg>

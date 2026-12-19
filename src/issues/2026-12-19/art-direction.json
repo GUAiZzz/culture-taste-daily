@@ -1,0 +1,27 @@
+{
+  "dominant_mood": "冬日下午，掀开锅盖，唱片还在转。",
+  "background_logic": "封面用松绿，正文留给三种阅读外观。",
+  "palette_logic": "奶油色留给陶器和标题，砖红色让锅沿从暗处浮出来。",
+  "type_scale_logic": "刊头和日期分居两端，四个大字下留一行斜体英文。",
+  "image_behavior": "作品原图保留原始比例，图注注明出处，旧作和本次现场分开讲。",
+  "page_density_and_tempo": "从锅盖到地板，靠近鞋跟，再沿着台北的长墙走。两张唱片分在中段与末尾，最后停在一片月光里。",
+  "core_visual_action": "锅盖往左挪开，锅里露出一圈细密的唱片沟槽。",
+  "cover_composition": "土锅伸出画面下缘，右边的斜勺把视线带回圆盘。封面为原创矢量插画。",
+  "desktop_interaction_mechanic": "沿用整期目录和单篇导航，作品出处可沿图注和资料链接查阅。",
+  "behance_viewing_arc": "从名古屋锅盖的背面走到苏格兰月光照不到的草地。",
+  "mobile_translation": "小屏保留整张封面，正文单列，图注和图片相随。",
+  "mobbin_usability_constraint": "阅读沿用共享的焦点、键盘、减少动态与无脚本路径。",
+  "quiet_ending": "先看水面，再把目光放低一点。",
+  "closing_quotation": {
+    "id": "ct-en-004",
+    "language": "en",
+    "text": "Newness begins where an object becomes usable.",
+    "credit": "Culture & Taste Editorial"
+  },
+  "closing_palette": {
+    "background": "#0E413A",
+    "foreground": "#FFEFCF",
+    "accent": "#FF915F",
+    "rationale": "回到封面的松绿。奶油色让最后一行字清楚，橙红留一点锅沿的暖意。"
+  }
+}
