@@ -92,9 +92,9 @@ async function drive() {
     if (!packet.edition) {
       if (args.execute) throw new Error('ARTICLE_PACKET_CANNOT_RELEASE');
       await mark('SAVING_EDITORIAL_PROGRESS');
-      return applyPacket(context,packet,policy);
+      return applyPacket({...context,date,owner:lease.owner},packet,policy);
     }
-    compiled=await compileReview(context,packet,policy);
+    compiled=await compileReview({...context,date},packet,policy);
   }
   if (args.review || compiled) {
     if (!lease || finalOnly()) throw new Error('REVIEW_WINDOW_CLOSED');
