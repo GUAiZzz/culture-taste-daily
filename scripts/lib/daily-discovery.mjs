@@ -28,10 +28,14 @@ export async function collectRoute(url, request = safePublicRequest) {
             || /\/(?:login|account|checkout|cart|auth|signin|register|logout)\b/i.test(link.pathname)) continue;
           const label = match[2].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0,150);
           if (label) links.set(link.href, label);
-          if (links.size === 120) break;
+          if (links.size === 350) break;
         } catch { /* ignore malformed anchors */ }
       }
-      return { title, links: [...links] };
+      // Menus often occupy the first 60 anchors. Prefer detail paths before
+      // applying the output cap, without fetching any linked page.
+      const weight = ([href,name]) => Number(/\/(?:news|events?|articles?|exhibitions?|stories|projects?|features?|releases?)\//i.test(href))*4
+        + Number(/20\d\d|[×✕]/.test(name))*2 + Number(name.length>22);
+      return { title, links: [...links].sort((a,b)=>weight(b)-weight(a)).slice(0,100) };
     } catch (error) {
       const message = String(error.message);
       code = /^(ENOTFOUND|EAI_AGAIN|ECONNRESET|ETIMEDOUT|ECONNREFUSED|ENETUNREACH|ABORT_ERR)$/.test(error.cause?.code ?? error.code)
