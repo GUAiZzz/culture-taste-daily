@@ -1,4 +1,3 @@
-import { chromium } from 'playwright';
 import { setTimeout as wait } from 'node:timers/promises';
 import { isAllowedHealthUrl, safePublicRequest } from './health-url-safety.mjs';
 
@@ -38,6 +37,7 @@ export async function verifyPreviewImages(images, { request=safePublicRequest, s
     queue.get(parsed.href).push(id);
   }
   if (!queue.size) throw new Error('NO_PREVIEW_IMAGES');
+  const {chromium}=await import('playwright');
   const browser = await chromium.launch({ channel:process.env.PLAYWRIGHT_CHANNEL ?? 'chrome' })
     .catch(()=>chromium.launch());
   try {
@@ -78,7 +78,11 @@ export async function verifyPreviewImages(images, { request=safePublicRequest, s
       }
     }));
     const failures=results.filter(row=>row.failure);
-    if (failures.length) throw new Error('IMAGE_REPLACEMENT_REQUIRED '+failures.map(row=>row.id+' '+row.failure).join(', '));
+    if (failures.length) {
+      const error=new Error('IMAGE_REPLACEMENT_REQUIRED '+failures.map(row=>row.id+' '+row.failure).join(', '));
+      error.results=results;
+      throw error;
+    }
     return results;
   } finally { await browser.close(); }
 }
