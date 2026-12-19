@@ -4,12 +4,13 @@ import { mkdir } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 import { git, gh, assertRepository } from './github-scope.mjs';
 import { readJson, sha256, sha256File } from './files.mjs';
+import { followDeployment, checkWriteWindow } from './daily-control.mjs';
 import { verifyPreviewImages } from './preview-images.mjs';
 import { exportEditorialResearch, workspaceTimestamp } from './editorial-workspace.mjs';
 import { saveReleaseReceipt as persist } from './preview-handoff.mjs';
 import { observe, eligibleDelivery } from './daily-recovery.mjs';
 import { optional } from './daily-session.mjs';
-import { REPOSITORY, RESEARCH_CHECKS, PREVIEW_BASE, shanghaiDate, policyDigest, validResumeReceipt } from './preview-policy.mjs';
+import { REPOSITORY, RESEARCH_CHECKS, PREVIEW_BASE, policyDigest, validResumeReceipt } from './preview-policy.mjs';
 
 export const branchFor = date => 'automation/culture-taste-' + date;
 const repo = ['--repo', REPOSITORY];
@@ -34,9 +35,7 @@ function step(name, executable, args, timeout) {
 }
 export const script = (name, ...args) => step(name, process.execPath, ['scripts/' + name + '.mjs',...args],2000000);
 const npm = (...args) => step('npm '+args.join(' '),'npm',args,1800000);
-function requireToday(date) {
-  if (date !== shanghaiDate() || workspaceTimestamp().slice(11,16) >= '18:00') throw new Error('PUBLICATION_WINDOW_CLOSED');
-}
+function requireToday(date) { checkWriteWindow(date); }
 async function get(args) {
   const check = await observe(() => JSON.parse(gh(args)));
   if (check.status !== 'OK') throw new Error(check.code);
@@ -125,6 +124,15 @@ export function editionDelivered(live, date, sha, stories, receipt) {
 }
 
 export async function verifyDelivery(date, online, execute) {
+  const initial=await verifyOnce(date,online,execute);
+  if (!execute) return initial;
+  return followDeployment({initial,verify:()=>verifyOnce(date,online,false),readRun:async sha=>{
+    const result=await get(['api','repos/'+REPOSITORY+'/actions/workflows/preview.yml/runs?event=workflow_dispatch&head_sha='+sha+'&per_page=5']);
+    return result.workflow_runs[0];
+  }});
+}
+
+async function verifyOnce(date, online, execute) {
   const receipt = operations + date + '.json';
   const merged = online.prs.find(pr => pr.state === 'MERGED');
   const sha = merged.mergeCommit.oid;
@@ -145,7 +153,7 @@ export async function verifyDelivery(date, online, execute) {
   return { state: 'AWAITING_DEPLOYMENT', date, sha };
 }
 
-export async function publish({ date, workspace, online, progress, mark }) {
+export async function publish({ date, workspace, online, progress, mark, imageProof }) {
   const branch = branchFor(date), base = online.base_commit;
   const dir = 'src/issues/' + date, cover = 'src/site/assets/covers/' + date + '.svg';
   const reviewFile = path.join(workspace, 'daily-review.json');
@@ -172,7 +180,11 @@ export async function publish({ date, workspace, online, progress, mark }) {
   await mark('CHECKING_IMAGES');
   let images;
   try {
-    images = await verifyPreviewImages(manifest.stories.map(({id,media})=>({id,external_image_url:media.external_image_url})));
+    // Only reuse the preflight from this invocation for identical URLs.
+    const bound = imageProof && imageProof.images.length===manifest.stories.length &&
+      manifest.stories.every(({id,media})=>imageProof.media.some(m=>m.story_id===id && m.external_image_url===media.external_image_url)
+        && imageProof.images.some(r=>r.id===id && r.size?.every(n=>n>0)));
+    images = bound ? imageProof.images : await verifyPreviewImages(manifest.stories.map(({id,media})=>({id,external_image_url:media.external_image_url})));
   } catch (error) {
     if (!error.message.startsWith('IMAGE_REPLACEMENT_REQUIRED ')) throw error;
     console.error(error.message.slice(0,1200));
@@ -224,6 +236,7 @@ export async function publish({ date, workspace, online, progress, mark }) {
     catch { if (remote() !== head) throw new Error('PUSH_NOT_CONFIRMED'); }
   }
   if (!await guard()) {
+    requireToday(date);
     await mark('CREATING_PR');
     try {
       gh(['pr','create',...repo,'--base',PREVIEW_BASE,'--head',branch,'--title','Culture & Taste · ' + date,
@@ -234,6 +247,7 @@ export async function publish({ date, workspace, online, progress, mark }) {
   if (pr?.headRefOid !== head) throw new Error('PR_HEAD_DRIFT');
   await mark('WAITING_FOR_CI');
   for (let attempt = 0; attempt < 84; attempt++) {
+    requireToday(date);
     const result = await get(['api','repos/' + REPOSITORY + '/actions/workflows/preview.yml/runs?event=pull_request&head_sha=' + head + '&per_page=10']);
     const run = result.workflow_runs.filter(r => r.head_sha === head && r.event === 'pull_request').sort((a,b) => b.id-a.id)[0];
     if (run?.status === 'completed') {

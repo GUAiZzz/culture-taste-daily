@@ -1,3 +1,4 @@
+import { checkWriteWindow } from './lib/daily-control.mjs';
 import { parseArgs } from 'node:util';
 import { readFile, mkdir, writeFile, unlink } from 'node:fs/promises';
 import path from 'node:path';
@@ -124,13 +125,17 @@ try {
       // Persist actual execute intent before the potentially uncertain side effect.
       const currentBase = JSON.parse(gh(['api', `repos/${REPOSITORY}/git/ref/heads/${PREVIEW_BASE}`])).object.sha;
       if (currentBase !== baseCommit) throw new Error('BASE_CHANGED: rerun QA and evidence on current base');
+      checkWriteWindow(authorization ? manifest.research_locked_at.slice(0,10) : date);
       receipt.execution_authorized = true; receipt.merge_attempted = true;
       receipt.merge_requested_at = new Date().toISOString(); receipt.state = 'PREVIEW_MERGE_REQUESTED'; await save();
+      checkWriteWindow(authorization ? manifest.research_locked_at.slice(0,10) : date);
       gh(['pr', 'merge', String(pr.number), '--repo', REPOSITORY, '--merge', '--match-head-commit', identity.head]);
       const merged = JSON.parse(gh(['pr', 'view', String(pr.number), '--repo', REPOSITORY, '--json', 'state,mergeCommit,headRefOid']));
       if (merged.state !== 'MERGED' || merged.headRefOid !== identity.head) throw new Error('MERGE_NOT_CONFIRMED');
       receipt.merge_commit = merged.mergeCommit.oid; receipt.state = 'PREVIEW_MERGED'; await save();
+      checkWriteWindow(authorization ? manifest.research_locked_at.slice(0,10) : date);
       receipt.state = 'PREVIEW_DISPATCH_REQUESTED'; receipt.dispatch_requested_at = new Date().toISOString(); await save();
+      checkWriteWindow(authorization ? manifest.research_locked_at.slice(0,10) : date);
       gh(['workflow', 'run', 'preview.yml', '--repo', REPOSITORY, '--ref', PREVIEW_BASE, '-f', `expected_sha=${receipt.merge_commit}`]);
       receipt.state = 'PREVIEW_DISPATCHED'; await save();
     };

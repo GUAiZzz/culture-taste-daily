@@ -10,15 +10,18 @@ import { PREVIEW_BASE, shanghaiDate, RESEARCH_CHECKS } from './lib/preview-polic
 import { externalWorkspacePath, initEditorialWorkspace, readEditorialWorkspace, workspaceTimestamp } from './lib/editorial-workspace.mjs';
 import { saveReleaseReceipt as persist } from './lib/preview-handoff.mjs';
 import { sourcePlan } from './lib/source-library.mjs';
-import { discover, recoveryPlan, resumable, currentScans } from './lib/daily-discovery.mjs';
+import { discoverWithRecovery, discoveryHealth, resumable, currentScans } from './lib/daily-discovery.mjs';
 import { inventory, makeDesk } from './lib/editorial-desk.mjs';
 import { claim, renew, optional, deliveryRoute } from './lib/daily-session.mjs';
 import { observe, checkpoint } from './lib/daily-recovery.mjs';
 import { prepareBranch, publish, verifyDelivery } from './lib/daily-publish.mjs';
+import { handoff, allowNewWrite } from './lib/daily-control.mjs';
+import { preflightImages } from './lib/edition-images.mjs';
+import { applyPacket, compileReview } from './lib/daily-packets.mjs';
 import { assemble } from './lib/daily-package.mjs';
 
 const str = {type:'string'}, flag = {type:'boolean'};
-const {values: args} = parseArgs({options:{'workspace-root':str, date:str, hour:str, owner:str, review:str,
+const {values: args} = parseArgs({options:{'workspace-root':str, date:str, hour:str, owner:str, review:str, packet:str,
   collect:flag, execute:flag, finish:flag, 'created-at':str, 'ack-event':str}});
 const repoRoot = process.cwd(), date = args.date, hour = Number(args.hour);
 if (assertRepository().root !== repoRoot) throw new Error('CHECKOUT_ROOT_REQUIRED');
@@ -54,7 +57,9 @@ const events = await optional(file('events')) ?? {};
 const priorRuns = await Promise.all((await readdir(folder)).filter(name=>/^[0-9a-f-]{36}\.json$/.test(name))
   .map(name=>readJson(path.join(folder,name))));
 job.delayed_start = Date.parse(job.started_at) - Date.parse(schedule.scheduled_at) > 600000;
-job.stalled = priorRuns.some(run=>!run.finished_at && Date.now()-Date.parse(run.last_progress_at)>1800000);
+const completed=priorRuns.filter(run=>run.outcome?.state==='DELIVERED').map(run=>Date.parse(run.finished_at));
+job.stalled = priorRuns.some(run=>!run.finished_at && Date.now()-Date.parse(run.last_progress_at)>1800000
+  && !completed.some(at=>at>=Date.parse(run.last_progress_at)));
 if (job.delayed_start || job.stalled) print({date,hour,delayed:job.delayed_start,stalled:job.stalled});
 if (args['ack-event']) {
   const event = events[args['ack-event']];
@@ -78,9 +83,22 @@ async function drive() {
     const current = await readEditorialWorkspace(context);
     return {state:'BUSY',revision:current.state.revision,last_progress_at:current.state.updated_at};
   }
-  if (args.review) {
+  let compiled;
+  if (args.packet) {
+    if (!lease || !args.owner || args.review || args.collect || args.finish || finalOnly()) throw new Error('PACKET_REQUIRES_ACTIVE_EDITOR');
+    if ((await optional('.stage4/operations/'+date+'.json'))?.execution_authorized) throw new Error('RECONCILE_EXISTING_RELEASE');
+    const packet=await readJson(await externalWorkspacePath(repoRoot,args.packet));
+    const policy=await readJson('automation/daily-policy.json');
+    if (!packet.edition) {
+      if (args.execute) throw new Error('ARTICLE_PACKET_CANNOT_RELEASE');
+      await mark('SAVING_EDITORIAL_PROGRESS');
+      return applyPacket(context,packet,policy);
+    }
+    compiled=await compileReview(context,packet,policy);
+  }
+  if (args.review || compiled) {
     if (!lease || finalOnly()) throw new Error('REVIEW_WINDOW_CLOSED');
-    const data = await readJson(await externalWorkspacePath(repoRoot,args.review));
+    const data = compiled ?? await readJson(await externalWorkspacePath(repoRoot,args.review));
     if (data.target_date !== date || data.workspace_digest !== (await readEditorialWorkspace(context)).digest)
       throw new Error('STALE_REVIEW');
     await persist(path.join(workspace,'daily-review.json'),data);
@@ -93,7 +111,7 @@ async function drive() {
   await mark(route);
   if (route === 'OFFLINE_EDIT' || route === 'UNKNOWN') print({ github:online?.github, pages:online?.pages,
     last_verified_formal:(await optional('.stage4/operations/last-formal.json'))?.date ?? null, stale:true });
-  if (route === 'RESUME' || route === 'VERIFY') return verifyDelivery(date,online,Boolean(lease && args.execute && route === 'RESUME'));
+  if (route === 'RESUME' || route === 'VERIFY') return verifyDelivery(date,online,Boolean(lease && args.execute && route === 'RESUME' && allowNewWrite(date)));
   if (finalOnly() || ['REVIEW_DUPLICATE','REVIEW_IDENTITY','UNKNOWN'].includes(route)) return {state:route};
   if (cycle.next_action.action === 'RESOLVE_PREFLIGHT_FAILURE') return {state:'BLOCKED',next:cycle.next_action};
   const dependency = await readJson('dependencies/harrytone.json');
@@ -119,22 +137,34 @@ async function drive() {
     // Extra feeds remain distinct from the required registry. Never request a
     // route suggested by untrusted HTML or private leads automatically.
     const all = [...subjects,...(library.additional_sources ?? [])];
-    const due = recoveryPlan(all,rows);
-    if (ready && due.length && !args.review) {
+    if (ready && !args.review && !compiled && (rows.length<all.length || discoveryHealth(all,rows).pending)) {
       await mark('COLLECTING');
-      rows = await discover(all,rows,snapshot => persist(file('discovery'),snapshot),undefined,()=>!finalOnly());
+      rows = await discoverWithRecovery(all,rows,snapshot => persist(file('discovery'),snapshot),undefined,()=>!finalOnly());
       job.probes.public_source = readable(rows) ? 'OK' : 'UNKNOWN';
       if (currentScans(saved.state.source_scan,rows).length !== saved.state.source_scan.length) cycle = runCycle();
     }
+    const health=discoveryHealth(all,rows);
+    // Leave all judgments blank. Limit the editor's first read to current
+    // transport observations and a few detail titles, never the full HTML.
+    const inbox=subjects.map(s=>{
+      const attempts=rows.find(r=>r.id===s.id)?.attempts??[];
+      const sample=attempts.find(a=>a.status==='OK');
+      return {id:s.id,subject:s.name,cohort:s.cohort,
+        attempts:attempts.map(a=>[a.url,a.checked_at,a.code??a.status]),title:sample?.value?.title,
+        leads:sample?.value?.links?.slice(0,5).map(([,label])=>label.slice(0,100))};
+    });
+    if (ready && !finalOnly()) await persist(file('scan-inbox'),inbox);
     const required = rows.filter(r=>subjects.some(s=>s.id===r.id));
     const desk = makeDesk({date,rows,library,archive:await inventory(date),focus:cycle.focus_cohort,
       beats:cycle.required_standing_beats,lanes:cycle.required_regional_lanes,
       leads:await optional(file('leads')) ?? [],articles:saved.state.articles});
     await persist(file('editorial-plan'),desk);
     job.discovery = { records:required.length, readable:readable(required), additional:rows.length-required.length,
-      pending_access:ready ? 0 : due.length, candidates:desk.pool.length, review:desk.reviews.length,
+      pending_access:health.pending, exhausted_access:health.exhausted, candidates:desk.pool.length, review:desk.reviews.length,
       expand:desk.need_more, alerts:desk.active_alerts, next_supplement:desk.gaps.pending_authorized[0] };
     await mark(ready ? 'DISCOVERED' : 'ACCESS_PAUSED');
+    if (ready && !health.readable && health.exhausted>0 && !args.review && !compiled && !cycle.progress.issue_source_ready_for_package) return {state:'ACCESS_UNCONFIRMED',
+      next:{action:'CHECK_SOURCE_TRANSPORT_AND_USE_VERIFIED_ALTERNATIVES'},probes:job.probes,discovery:job.discovery};
     if (!ready) return {state:'ACCESS_UNCONFIRMED',next:{action:'RESUME_APPROVED_NETWORK_WITH_OWNER'},
       probes:job.probes,discovery:job.discovery};
   }
@@ -142,9 +172,31 @@ async function drive() {
     if (cycle.next_action.action === 'ASSEMBLE_PUBLIC_PACKAGE_FROM_RETAINED_DRAFTS'
       && !(await optional(path.join(workspace,'daily-review.json')))?.edition)
       return {state:'EDITORIAL_WORK',next:{action:'COMPLETE_EDITION_REVIEW'},required_checks:RESEARCH_CHECKS};
+    const publishable=['ASSEMBLE_PUBLIC_PACKAGE_FROM_RETAINED_DRAFTS','RUN_VERIFY_HEALTH_AND_EXACT_HEAD_CI_THEN_PREVIEW_RELEASE'];
+    if (!publishable.includes(cycle.next_action.action) && route!=='CONTINUE_PR')
+      return {state:'EDITORIAL_WORK',next:cycle.next_action,discovery:job.discovery,revision:cycle.progress.revision,
+        required_checks:RESEARCH_CHECKS,media:cycle.media,blockers:cycle.progress.blockers};
     await prepareBranch(date,online);
     cycle = runCycle();
+    let imageProof;
     if (cycle.next_action.action === 'ASSEMBLE_PUBLIC_PACKAGE_FROM_RETAINED_DRAFTS' && !assertRepository().dirty) {
+      if (!allowNewWrite(date) || deliveryRoute(cycle.online,false)!=='PREPARE' || cycle.online.base_commit!==origin.value)
+        throw new Error('REMOTE_CHANGED_RECONCILE');
+      await mark('CHECKING_IMAGES');
+      const reviewFile=path.join(workspace,'daily-review.json');
+      const review=await readJson(reviewFile);
+      const { state }=await readEditorialWorkspace(context);
+      const backups=(review.media_backups??[]).filter(b=>state.article_sources.some(row=>row.story_id===b.story_id &&
+        row.sources.some(s=>s.url===b.origin_url && s.actually_read===true && s.substantive===true &&
+          [s.accessed_at,s.revalidated_at].some(at=>at?.startsWith(date)))));
+      const checked=await preflightImages({...review,media_backups:backups});
+      if (!allowNewWrite(date)) throw new Error('PUBLICATION_WINDOW_CLOSED');
+      if (checked.replaced.length) {
+        await persist(file('before-image-replacement-'+job.id),review);
+        await persist(reviewFile,checked.review);
+        job.replaced_images=checked.replaced;
+      }
+      imageProof={images:checked.images,media:checked.review.media};
       await mark('ASSEMBLING');
       await assemble(context,cycle);
       cycle = runCycle();
@@ -152,7 +204,7 @@ async function drive() {
     if (!['PREPARE','CONTINUE_PR'].includes(deliveryRoute(cycle.online,finalOnly())) || cycle.online.base_commit !== origin.value)
       throw new Error('REMOTE_CHANGED_RECONCILE');
     if (cycle.next_action.action === 'RUN_VERIFY_HEALTH_AND_EXACT_HEAD_CI_THEN_PREVIEW_RELEASE')
-      return publish({date,workspace,online:cycle.online,progress:cycle.progress,mark});
+      return publish({date,workspace,online:cycle.online,progress:cycle.progress,mark,imageProof});
   }
   return {state:ready ? 'EDITORIAL_WORK' : 'ACCESS_UNCONFIRMED', next:cycle.next_action,
     required_checks:RESEARCH_CHECKS, discovery:job.discovery, probes:job.probes, observed:job.observed, media:cycle.media,
@@ -168,12 +220,13 @@ try {
     } catch { job.outcome.supplement={state:'RECHECK_SUPPLEMENT_PREFLIGHT',publication_authority:false}; }
   }
 } catch (error) {
-  job.outcome = {state:'BLOCKED',code:/^[A-Z_0-9]+$/.test(error.message) ? error.message : 'STEP_FAILED', phase:job.phase};
+  job.outcome = error.code==='IMAGE_REPLACEMENT_REQUIRED' ? {state:'BLOCKED',code:error.code,stories:error.story_ids,phase:job.phase} : {state:'BLOCKED',code:/^[A-Z_0-9]+$/.test(error.message) ? error.message : 'STEP_FAILED', phase:job.phase};
 } finally {
   job.finished_at = workspaceTimestamp();
   const state = job.outcome?.state;
   const closed = Boolean(args.finish || state === 'DELIVERED' || finalOnly());
   if (lease) await renew(context,lease,{idle:true,closed});
+  job.outcome.handoff=handoff(job.outcome,job,closed);
   const key = finalOnly() ? 'final-' + state : state === 'DELIVERED' ? 'published'
     : ['EDITORIAL_WORK','BUSY'].includes(state) ? null : [state,job.outcome?.code,job.outcome?.phase].filter(Boolean).join('-');
   if (key && state !== 'BUSY') {

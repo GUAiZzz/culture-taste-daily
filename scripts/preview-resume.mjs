@@ -1,3 +1,4 @@
+import { checkWriteWindow } from './lib/daily-control.mjs';
 import { parseArgs } from 'node:util';
 import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile, unlink, readFile } from 'node:fs/promises';
@@ -75,11 +76,13 @@ try {
           console.log(JSON.stringify({ state: 'PREVIEW_IN_PROGRESS', run: actual.id, sha })); return {};
         }
         if (actual && actual.run_attempt >= 3) throw new Error('DEPLOY_RETRY_LIMIT');
+        checkWriteWindow(authorization ? shanghaiDate() : date);
         receipt.merge_commit = sha; receipt.state = 'PREVIEW_DISPATCH_REQUESTED';
         if (!actual && receipt.dispatch_requested_at && Date.now() - Date.parse(receipt.dispatch_requested_at) < 300000)
           throw new Error('DISPATCH_PENDING_RECONCILIATION');
         receipt.dispatch_requested_at = new Date().toISOString();
         receipt.resumed_at = receipt.dispatch_requested_at; await saveReleaseReceipt(receiptPath, receipt);
+        checkWriteWindow(authorization ? shanghaiDate() : date);
         if (actual) gh(['run', 'rerun', String(actual.id), '--repo', REPOSITORY, '--failed']);
         else gh(['workflow', 'run', 'preview.yml', '--repo', REPOSITORY, '--ref', PREVIEW_BASE, '-f', `expected_sha=${sha}`]);
         receipt.state = 'PREVIEW_DISPATCHED'; await saveReleaseReceipt(receiptPath, receipt);

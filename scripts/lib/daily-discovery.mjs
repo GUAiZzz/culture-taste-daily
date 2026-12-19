@@ -1,3 +1,4 @@
+import { setTimeout as wait } from 'node:timers/promises';
 import { isAllowedHealthUrl, safePublicRequest } from './health-url-safety.mjs';
 import { workspaceTimestamp } from './editorial-workspace.mjs';
 import { observe } from './daily-recovery.mjs';
@@ -5,7 +6,7 @@ import { observe } from './daily-recovery.mjs';
 export async function collectRoute(url, request = safePublicRequest) {
   let code;
   // A discovery read uses one attempt. Retry only the failed route, within
-  // the shared three-attempt budget, on a later continuation.
+  // the shared three-attempt budget, in this run or after a restart.
   const result = await observe(async () => {
     try {
       const response = await request(url, { signal: AbortSignal.timeout(9000),
@@ -38,7 +39,9 @@ export async function collectRoute(url, request = safePublicRequest) {
       return { title, links: [...links].sort((a,b)=>weight(b)-weight(a)).slice(0,100) };
     } catch (error) {
       const message = String(error.message);
-      code = /^(ENOTFOUND|EAI_AGAIN|ECONNRESET|ETIMEDOUT|ECONNREFUSED|ENETUNREACH|ABORT_ERR)$/.test(error.cause?.code ?? error.code)
+      // Request timeouts can wrap a numeric DOMException code in ABORT_ERR.
+      const transport = /^(ENOTFOUND|EAI_AGAIN|ECONNRESET|ETIMEDOUT|ECONNREFUSED|ENETUNREACH|ABORT_ERR)$/;
+      code = transport.test(error.code) || transport.test(error.cause?.code)
         || /^HTTP (502|503|504)$/.test(message) ? 'SOURCE_TRANSPORT'
         : /^HTTP \d{3}$/.test(message) ? message.replace(' ', '_') : 'SOURCE_UNAVAILABLE';
       throw error;
@@ -66,6 +69,14 @@ export function resumable(rows, jobs) {
   })) }));
 }
 
+const backoff = [2000,8000];
+function retryAt(hit) {
+  if (hit?.code !== 'SOURCE_TRANSPORT') return;
+  const count = hit.attempts ?? 1;
+  if (!Number.isInteger(count) || count < 1 || count > backoff.length) return;
+  return Date.parse(hit.checked_at) + backoff[count-1];
+}
+
 export function recoveryPlan(subjects, previous, now = Date.now()) {
   const rows = new Map(previous.map(r => [r.id, r]));
   return subjects.flatMap(subject => {
@@ -74,9 +85,7 @@ export function recoveryPlan(subjects, previous, now = Date.now()) {
     if (row.attempts.some(h => h.status === 'OK') || ![undefined,'PENDING','ACCESS_LIMITED'].includes(subject.scan_status)) return [];
     const routes = subject.routes.filter(route => {
       const hit = row.attempts.find(h => h.url === route.url);
-      const count = hit?.attempts ?? 1;
-      return hit?.code === 'SOURCE_TRANSPORT' && count < 3
-        && now - Date.parse(hit.checked_at) >= (count === 1 ? 2000 : 8000);
+      return retryAt(hit) <= now;
     });
     return routes.length ? [{ ...subject, routes }] : [];
   });
@@ -90,22 +99,24 @@ export function currentScans(scans, rows) {
     h.status === 'OK' && Date.parse(h.checked_at) > Date.parse(s.checked_at)));
 }
 
-export async function discover(subjects, previous, persist, read = collectRoute, current = () => true) {
+export async function discover(subjects, previous, persist, read = collectRoute, current = () => true, now = Date.now()) {
   const rows = new Map(previous.map(item => [item.id,item]));
-  const pending = recoveryPlan(subjects,previous);
+  const pending = recoveryPlan(subjects,previous,now);
   let writes = Promise.resolve();
   await Promise.all(Array.from({ length: 4 }, async () => {
     while (pending.length && current()) {
       const { id, routes } = pending.shift();
       const attempts = new Map((rows.get(id)?.attempts ?? []).map(hit => [hit.url,hit]));
       for (const route of routes) {
-        if (!current()) return;
+        if (!current()) break;
         const hit = await read(route.url);
         const prior = attempts.get(route.url);
         attempts.set(route.url, prior ? { ...hit, attempts: (prior.attempts ?? 1) + 1,
           previous_code: prior.previous_code ?? prior.code } : hit);
         if (hit.status === 'OK') break;
       }
+      // A cutoff between two routes must not erase the completed attempt.
+      if (routes.length && !attempts.size) return;
       rows.set(id, { id, attempts: [...attempts.values()] });
       const snapshot = [...rows.values()];
       writes = writes.then(() => persist(snapshot));
@@ -113,4 +124,49 @@ export async function discover(subjects, previous, persist, read = collectRoute,
     }
   }));
   return [...rows.values()];
+}
+
+// Count subjects, not requests. Cooling-down routes are still pending. No
+// discovery status grants a scan decision or substantive reading credit.
+export function discoveryHealth(subjects,rows) {
+  const saved = new Map(rows.map(row=>[row.id,row]));
+  const pending = new Set(recoveryPlan(subjects,rows,Infinity).map(s=>s.id));
+  const health = { recorded:0, pending:0, exhausted:0, readable:0, unresolved:0, limited:0 };
+  for (const subject of subjects) {
+    const row = saved.get(subject.id);
+    if (row) health.recorded++;
+    if (!subject.routes.length) health.unresolved++;
+    else if (row?.attempts.some(hit=>hit.status === 'OK')) health.readable++;
+    else if (pending.has(subject.id)) health.pending++;
+    else if (row?.attempts.some(hit=>hit.code === 'SOURCE_TRANSPORT' && hit.attempts >= 3)) health.exhausted++;
+    else health.limited++;
+  }
+  return health;
+}
+
+// Share the persisted per-URL budget across restarts. Try all available
+// alternatives before retrying a failed subject. Batch each retry round so
+// one hundred transport failures incur one backoff, not a hundred.
+export async function discoverWithRecovery(subjects,previous,persist,read = collectRoute,current = () => true,
+    { now = Date.now, sleep = wait } = {}) {
+  let rows = await discover(subjects,previous,persist,read,current,now());
+  for (let round=0; round<backoff.length && current(); round++) {
+    const pending = recoveryPlan(subjects,rows,Infinity);
+    if (!pending.length) break;
+    const saved = new Map(rows.map(row=>[row.id,row.attempts]));
+    const time = now();
+    let delay = 0;
+    for (const {id,routes} of pending) {
+      for (const route of routes) {
+        const hit = saved.get(id)?.find(h=>h.url === route.url);
+        const remaining = retryAt(hit) - time;
+        // A clock change or bad timestamp must not hold up other subjects.
+        if (remaining > delay && remaining <= backoff.at(-1)) delay = remaining;
+      }
+    }
+    if (delay) await sleep(delay);
+    if (!current()) break;
+    rows = await discover(subjects,rows,persist,read,current,now());
+  }
+  return rows;
 }
