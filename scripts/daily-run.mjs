@@ -161,6 +161,12 @@ async function drive() {
 
 try {
   job.outcome = await drive();
+  // Never let historical planning replace or revoke verified daily delivery.
+  if (job.outcome.state==='DELIVERED' && args.execute && lease && !finalOnly()) {
+    try {
+      job.outcome.supplement=commandJson('supplement-next',['--workspace-root',root,'--date',date]);
+    } catch { job.outcome.supplement={state:'RECHECK_SUPPLEMENT_PREFLIGHT',publication_authority:false}; }
+  }
 } catch (error) {
   job.outcome = {state:'BLOCKED',code:/^[A-Z_0-9]+$/.test(error.message) ? error.message : 'STEP_FAILED', phase:job.phase};
 } finally {
