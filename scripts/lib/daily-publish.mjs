@@ -4,6 +4,7 @@ import { mkdir } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 import { git, gh, assertRepository } from './github-scope.mjs';
 import { readJson, sha256, sha256File } from './files.mjs';
+import { verifyPreviewImages } from './preview-images.mjs';
 import { exportEditorialResearch, workspaceTimestamp } from './editorial-workspace.mjs';
 import { saveReleaseReceipt as persist } from './preview-handoff.mjs';
 import { observe, eligibleDelivery } from './daily-recovery.mjs';
@@ -168,6 +169,17 @@ export async function publish({ date, workspace, online, progress, mark }) {
   await mark('VERIFYING');
   script('editorial-check','--date',date,'--private-evidence',research.path);
   npm('ci'); npm('audit','--audit-level=high');
+  await mark('CHECKING_IMAGES');
+  let images;
+  try {
+    images = await verifyPreviewImages(manifest.stories.map(({id,media})=>({id,external_image_url:media.external_image_url})));
+  } catch (error) {
+    if (!error.message.startsWith('IMAGE_REPLACEMENT_REQUIRED ')) throw error;
+    console.error(error.message.slice(0,1200));
+    throw new Error('IMAGE_REPLACEMENT_REQUIRED');
+  }
+  await persist(path.join(target,'image-decodes.json'),{checked_at:workspaceTimestamp(), images});
+  await mark('VERIFYING');
   npm('run','verify');
   await mark('CHECKING_LINKS');
   const reportPath = path.join(target, 'health.json');
