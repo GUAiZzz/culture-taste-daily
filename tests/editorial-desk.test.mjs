@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { collectRoute, discover, currentScans, resumable, recoveryPlan } from '../scripts/lib/daily-discovery.mjs';
-import { overlap, makeDesk, backlog } from '../scripts/lib/editorial-desk.mjs';
+import { articleHint, overlap, makeDesk, backlog } from '../scripts/lib/editorial-desk.mjs';
 import { readJson } from '../scripts/lib/files.mjs';
 
 const route = {url:'https://example.org/news'}, stamp='2026-12-19T11:01:00+08:00';
@@ -39,6 +39,18 @@ test('ordinary denials, authentication and private hosts never receive transport
   }
   const hit=await collectRoute(route.url,async()=>({status:429,headers:{get:()=>''},body:{cancel:async()=>{}}}));
   assert.equal(hit.code,'HTTP_429');
+});
+test('an editorial permalink beats a navigation label and a stale explicit date',async()=>{
+  const date='2026-12-19';
+  for (const label of ['Skip to content','Newsletter','Generative AI Use Policy','Careers','2026.08.10 / NEWS','Extra 25% Off Select Styles']) {
+    assert.equal(articleHint('https://example.org/news/our-new-season-at-the-museum',label,date),null);
+  }
+  assert.equal(articleHint('https://example.org/news/a-new-song-by-the-band','read more',date).label,'a new song by the band');
+  const html='<title>Records</title>'+Array.from({length:130},(_,i)=>'<a href="/shop/'+i+'">menu</a>').join('')
+    +'<a href="/news/new-exhibition">An unusual release</a>';
+  const hit=await collectRoute(route.url,async()=>({status:200,headers:{get:()=> 'text/html'},body:{sample:async()=>html}}));
+  assert.equal(hit.value.links[0][1],'An unusual release');
+  assert.equal(hit.value.links.length,100);
 });
 const history=[{date:'2026-12-17',id:'blue-station-opens-20261217',window:'prior_two',tokens:['blue','station','open'],urls:[route.url]}];
 test('flag renamed events and known official URLs before drafting without adjudicating',()=>{

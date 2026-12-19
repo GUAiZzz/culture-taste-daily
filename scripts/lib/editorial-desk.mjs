@@ -80,6 +80,31 @@ function categoryFor(text, fallback) {
   if (/book|chair|toy|camera|watch|incense|craft|magazine|雑誌|家具|器物/i.test(text)) return 'objects';
   return fallback || 'fashion';
 }
+// Reject menus even when they came from a news page. Some publisher feeds use
+// "Read more" with a descriptive permalink. Keep the slug in that case.
+export function articleHint(url, title, date) {
+  const path = new URL(url).pathname.replace(/\/$/,'');
+  if (!path || /(?:\$\{|[<>]|&(?:lt|gt|nbsp);|terms and conditions|shipping|privacy|service notice|operating hours|customer service|membership|feedback|reports results|financial results|maintenance|newsletter|skip to|利用規約|メンテナンス|組織再編|営業時間変更)/i.test(title)
+    || /\/(?:account|policies|terms|jobs|legal|faqs?|help|careers|customers?|support|recruit|press-kit|shop|stores?|catalogue|genres|stockists|login|register|collections|search|checkout|cart|privacy|subscribe|shipping|profile|returns|accessibility|contact|about)(?:\/|$)/i.test(path)) return null;
+  if (/^(?:careers?|vouchers?|bags & backpacks|partners & collaboration.*|winter boots|seasonal catalogue|all accessories|recruit|enter|impact|profile|stores?|event|new arrivals|all accessories|partners & (collaborations?|partnerships?)|more info|read the story|extra \d+% off.*|.*(?:policy|guidelines|customer care|shipping guide|gift card|shipping returns))$/i.test(title)
+    || /(?:privacy|policy|cookie|guidelines|vouchers?|gift-cards?|discount|clearance|terms-of-use|investors?|sustainability|store-locator|recruitment)/i.test(path)) return null;
+  const slug = path.split('/').at(-1);
+  const detail = /\/(?:news|journal|features?|events?|stories|story|projects?|topics|press|exhibitions?|specialitem|whats-on|releases?|campaigns?|editorials?|detail|lookbooks?)\/[^/]+/i.test(path);
+  const collaboration = /[×✕]|\s+[xX]\s+|collaborat|コラボ|联名/i.test(title);
+  const descriptive = slug.length>18 && slug.split('-').length>=4;
+  const when = (title+' '+path).match(/\b(20\d\d)[./-](\d\d)[./-](\d\d)\b/);
+  const stamp = when?.slice(1).join('-');
+  const age = (Date.parse(date)-Date.parse(stamp))/86400000;
+  if (age > 7 || age < -30) return null;
+  if (!detail && !collaboration && !stamp && !(descriptive && (title.length>17 || /^read more$/i.test(title)))) return null;
+  const generic = /^(?:\(?read\)?|read more|more|view|watch|learn more|click here|lookbooks?|all|next|previous|magazine|home|see more|編集部|詳細|もっと見る)$/i.test(title);
+  if (generic && !descriptive) return null;
+  const label = generic ? slug.replaceAll('-',' ') : title.replace(/&#(?:x27|039);/gi,"'").replace(/&amp;/g,'&');
+  if (label.length<5 || !/\p{L}/u.test(label)) return null;
+  return { label, ...(stamp && {stamp}), score: Number(age>=0 && age<=3)*12
+    + Number(detail)*4 + Number(collaboration)*3 + Number(descriptive)*2 + Number(label.length>22) };
+}
+
 export function makeDesk({ date, rows, library, archive, lanes, leads = [], articles = [], focus, beats }) {
   const { history, counts, publishers, gaps } = archive;
   const subjects = [...library.subjects,...(library.additional_sources ?? [])];
@@ -87,19 +112,16 @@ export function makeDesk({ date, rows, library, archive, lanes, leads = [], arti
   const add = (lead, curated = false) => {
     const url = key(lead.url);
     if (!url || seen.has(url) || typeof lead.label !== 'string') return;
-    const label = lead.label.trim().slice(0,150);
-    if (!curated && (label.length < 5 || /^(?:lookbooks?|magazine|shop|new arrivals|collections?|book an appointment|information|shipping|interviews?|stores?|the brand|customer care|discover|music|events?|exhibitions?|new releases|accessories|about us|privacy policy|best .*)$/i.test(label)
-      || /^(?:view all|menu|search|home|contact|about|all |privacy|shop all|shipping|returns|sale$)/i.test(label)
-      || /\/(?:policies|legal|privacy|terms|customer-service|stores|faq|size-guide|collections\/all)(\/|$)/i.test(url))) return;
-    const category = categoryFor(label+' '+url,lead.category);
+    const title = lead.label.trim().slice(0,150);
+    const hint = curated ? { label:title, score:25 } : articleHint(url,title,date);
+    if (!hint?.label) return;
+    const {label,score} = hint;
+    const category = Object.hasOwn(lenses,lead.category) ? lead.category : categoryFor(label+' '+url);
     const match = overlap(lead,history);
     seen.add(url);
-    const row = { url,label,category,subject:lead.subject, curated };
+    const row = { url,label,category,subject:lead.subject, curated, ...(hint.stamp && {date_hint:hint.stamp}) };
     if (match) { reviews.push({...row,match}); return; }
-    const score = Number(curated)*12 + Number(lead.focus)*2
-      + Number(/news|editorial|journal|stories|collab|projects|press|exhibition|events|release|\/blogs\/|最新|発売/i.test(url+' '+label))*5
-      + Number(label.length>23)*2 + Number(/20\d\d/.test(label))*2 - Number(/\/products?\//.test(url));
-    candidates.push({ ...row,score });
+    candidates.push({ ...row, score:score+Number(Boolean(lead.focus))*2 });
   };
   for (const lead of leads) add(lead,true);
   for (const row of rows) {
@@ -111,12 +133,26 @@ export function makeDesk({ date, rows, library, archive, lanes, leads = [], arti
     }
   }
   const categories = Object.keys(lenses).sort((a,b)=>(counts[a]??0)-(counts[b]??0));
-  const pool = [], perHost = new Map(), day = Date.parse(date)/86400000;
+  const pool = [], perHost = new Map(), titles = new Set(), day = Date.parse(date)/86400000;
   candidates.sort((a,b)=>b.score-a.score || a.url.localeCompare(b.url));
+  // Reserve the first positions for screened proposals, without burying
+  // the weakest category under a single prolific host.
+  for (const item of candidates.filter(c=>c.curated)) {
+    if (pool.length>=20) break;
+    const identity=item.label.normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
+    if (titles.has(identity)) continue;
+    const host=new URL(item.url).hostname;
+    if ((perHost.get(host)??0)>=4) continue;
+    titles.add(identity);
+    perHost.set(host,(perHost.get(host)??0)+1);
+    pool.push(item);
+  }
   for (let n=0;n<4 && pool.length<50;n++) for (const category of categories) {
     for (const item of candidates.filter(c=>c.category===category)) {
       const host = new URL(item.url).hostname;
-      if ((perHost.get(host)??0)>n || pool.includes(item)) continue;
+      const identity = item.label.normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
+      if ((perHost.get(host)??0)>n || titles.has(identity)) continue;
+      titles.add(identity);
       pool.push(item);
       perHost.set(host,n+1);
       if (pool.length===50) break;
@@ -124,9 +160,13 @@ export function makeDesk({ date, rows, library, archive, lanes, leads = [], arti
     if (pool.length===50) break;
   }
   const exploration = lanes.map((lane,i)=>{
-    const category = categories[(i+day)%4];
+    const category = categories[i===4 ? 0 : (i+day)%4];
     const options = lenses[category];
-    return { lane, category, lens:options[(day+i)%options.length] };
+    const lens = options[(day+i)%options.length];
+    const regions = ['Lagos','Mexico City','São Paulo','Jakarta','Mumbai','Melbourne','Cape Town','Auckland'];
+    const area = lane==='rotating_global_lane' ? regions[day%regions.length] : lane.replaceAll('_',' ');
+    const since = new Date((day-3)*86400000).toISOString().slice(0,10);
+    return { lane, category, lens, query:area+' '+lens+' after:'+since };
   });
   return { date, discovery_only:true, publication_authority:false, focus, beats, exploration, recent_mix:counts,
     prior_origins:publishers, raw_unique:seen.size, pool, reviews, history, gaps,
