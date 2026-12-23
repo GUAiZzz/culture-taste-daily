@@ -15,12 +15,13 @@ import { optional, running } from './lib/daily-session.mjs';
 import { checkpoint } from './lib/daily-recovery.mjs';
 import { allowNewWrite } from './lib/daily-control.mjs';
 import { readEditorialWorkspace, editorialWorkspaceStatus, externalWorkspacePath, workspaceTimestamp } from './lib/editorial-workspace.mjs';
-import { verifyPreviewImages } from './lib/preview-images.mjs';
+import { inspectFallback } from './lib/desk-fallback.mjs';
+import { createCheck, resumeDraft, enableDraftChecks } from './lib/desk-check.mjs';
 import { editionDelivered } from './lib/daily-publish.mjs';
 import { verifyTone, assign, useAssignments, prepareDetails, failedWork } from './lib/desk-prep.mjs';
 import { nextScanBatch } from './lib/scan-decisions.mjs';
-import { instructions, runWorker, checkObservations, renderSheet } from './lib/desk-worker.mjs';
-import { supervise, makeTask, makePacket, lastPacket, shouldCollect, codeOf } from './lib/desk-control.mjs';
+import { instructions, runWorker, renderSheet } from './lib/desk-worker.mjs';
+import { supervise, makeTask, lastPacket, shouldCollect, codeOf } from './lib/desk-control.mjs';
 
 process.umask(0o077);
 const {values}=parseArgs({options:{'workspace-root':{type:'string'}}});
@@ -127,6 +128,13 @@ async function edit({work,state,articles}) {
     ...(task!=='scan'?{toneInfo,editorial_readonly:workspace}:{}),
     ...(task==='edition'?{plan_readonly:path.join(ops,'editorial-plan.json')}:{})};
   const images=[];
+  if (task==='story') {
+    const {image,...evidence}=await inspectFallback(date,articles.length);
+    await writeFile(path.join(dir,'fallback.png'),image,{flag:'wx'});
+    await writeFile(path.join(dir,'fallback.json'),JSON.stringify(evidence),{flag:'wx'});
+    const saved=await resumeDraft(prior,dir,date);
+    if (saved) {work.resume=saved;work.repair=saved.id;}
+  }
   if (task==='edition') {
     const image=path.join(dir,'final.jpg');
     await writeFile(image,await renderSheet(date,articles,await temp()),{flag:'wx'});
@@ -135,20 +143,13 @@ async function edit({work,state,articles}) {
   }
   await writeFile(path.join(dir,'input.json'),JSON.stringify(work),{flag:'wx'});
   const prompt=await instructions(task,context);
-  const result=await runWorker({task,dir,prompt,date,images,minutes:task==='scan'?5:17,
+  const check=createCheck(work,{state,policy,commit},dir);
+  const result=await runWorker({task,dir,prompt,date,images,check,minutes:task==='scan'?5:17,
     onStart:async pid=>{s.worker_pid=pid;await persist(status,s);}});
   delete s.worker_pid;
   if (!result.packet) return failedWork(work,dir,result,s);
-  try {
-    const packet=makePacket(work,result.packet,{state,policy,commit});
-    if (packet.stories) {
-      const row=packet.stories[0];
-      await checkObservations(row,dir,result.proof);
-      const [checked]=await verifyPreviewImages([{id:row.article.story_id,external_image_url:row.media.external_image_url}]);
-      if (Math.max(...checked.size)<960 || Math.min(...checked.size)<480) throw new Error('SEEK_LARGER_OR_REPLACE');
-    }
-    return {packet,usage:result.usage};
-  } catch(e) {return {reason:e.message.startsWith('IMAGE_REPLACEMENT_REQUIRED')?'IMAGE_REPLACEMENT_REQUIRED':codeOf(e),usage:result.usage};}
+  const checked=await check(result.packet,result.proof);
+  return {packet:checked.packet,usage:result.usage,reason:checked.reason};
 }
 
 async function stage(packet) {
@@ -177,6 +178,7 @@ async function verify(outcome) {
 async function main() {
   toneInfo=await verifyTone(repo,tone);
   await useAssignments(s);
+  await enableDraftChecks(s);
   if (identity.dirty && identity.branch!=='automation/culture-taste-'+date) throw new Error('PROTECT_DIRTY_WORKTREE');
   if (identity.branch!==PREVIEW_BASE && !/^automation\/culture-taste-\d{4}-\d\d-\d\d$/.test(identity.branch))
     throw new Error('UNEXPECTED_DESK_BRANCH');
