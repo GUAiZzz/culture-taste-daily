@@ -18,7 +18,10 @@ async function readRaster(url, request, headers, timeout, sleep) {
       }
       return await response.body.raster();
     } catch (error) {
-      const transient = /^(ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|ABORT_ERR|ERR_STREAM_PREMATURE_CLOSE)$/.test(error.cause?.code ?? error.code)
+      // Node can attach a DOMException (numeric code 23) as the cause
+      // of ABORT_ERR. Inspect both layers without retrying HTTP denials.
+      const transient = [error.code,error.cause?.code].some(code=>
+        /^(ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|ABORT_ERR|ERR_STREAM_PREMATURE_CLOSE)$/.test(code))
         || /^HTTP_(502|503|504)$/.test(error.message);
       if (attempt || !transient) throw error;
       await sleep(2000);

@@ -65,6 +65,7 @@ async function service(dir,date,proof,stop,check,work) {
             failedHosts.set(host,(failedHosts.get(host)??0)+1);
           await write(dir,key+'.review.json',JSON.stringify(review));
           if (!accepted.length) {
+            if (review.some(r=>r.reason && !r.reason.startsWith('DUPLICATE_'))) proof.failedBatches++;
             await write(dir,key+'.error','No usable image. Check .review.json, switch to another event immediately. Do not spend the remaining batches on this host.');
             continue;
           }
@@ -85,7 +86,7 @@ async function service(dir,date,proof,stop,check,work) {
 }
 
 export async function runWorker({task,dir,prompt,date,images=[],minutes,check,work,pages=[],bin='codex',onStart=async()=>{}}) {
-  const proof={sheets:[],attempted:[],browser:new Map(pages.map(p=>[p.url,p.verified_at]))}, stop={done:false};
+  const proof={sheets:[],attempted:[],failedBatches:0,browser:new Map(pages.map(p=>[p.url,p.verified_at]))}, stop={done:false};
   const end=Math.min(Date.now()+minutes*60000,Date.parse(date+'T18:00:00+08:00'));
   if (!allowNewWrite(date)) throw new Error('PUBLICATION_WINDOW_CLOSED');
   const scan=task==='scan';
@@ -169,5 +170,6 @@ export async function instructions(task,context) {
     task!=='story'?'': '用 view_image 实看当前目录 fallback.png 和 fallback.json，这是此稿真实失效回退的离线解码和可见性核验，确认双语提示、官方出处指引和链接实现后才可填 fallback_verified。若已有 draft.json，必须在这一份上就地修正，保留合格内容、ID、采集正文和来源。原图重新生成 sheet 并看图。普通草稿对旧 browser_verified_at 重新走 browser-N 核实后填本轮时间，不能照抄或臆测。repair 时仅完整保留的已入库原记录可沿用，详见 repair 规则。不要把旧数据当新证据。采用来源正文用 desk-read.mjs --text，标题、正文、时间保留，其他线索按需从 reads 缓存读取。保留内容深度，少用重复工具。',
     task!=='edition'?'':'这是整期复核。使用 editorial_readonly 里的已存稿、实读笔记和媒体记录，按需抽查原页面，避免重复抓取已读的全部正文。只交整期结构，保留已有十篇完整双语稿及来源。切勿在 order 中复用同一稿件。对照上期已验证的公开结构，核实末尾引用和对比度，视觉顺序见 visual_order。',
     task!=='story'?'':'recentlyPublished 是前两期的去重参考。articles 是本期已收录的禁选清单。先读 input.json 里的 articles、selected、categories。新选题先用 desk-compare.mjs 批量查重并验图；仅手动图版在精读和取图之前务必运行 node "' + context.repo + '/scripts/desk-topic.mjs" "官方URL" "拟用事件ID" 查重，退出码非零立即更换事件。禁止复用旧稿的活动、图或出处。前次如出现 DUPLICATE，整个旧稿都无效，勿沿用。不要另读完整状态或反复打印整篇。每条新增来源实读后首选短 ref，也能用 from_cache:true 和精确 url，程序补齐 accessed_at 和题名；仅实际读完本轮浏览器页面并写下 observation 才可用 use_browser_record:true 取其核实时刻。常规来源可只用 desk-read，不强制逐条浏览器复核。备用图需浏览核实。多条来源用同一小脚本合并，一次成稿。',
+    task!=='story'?'':'若 input.json 有 substitute，表示原项目经修复仍缺可用官方图。只提交一篇全新故事，类别和篇幅必须符合指定值，换独立事件、ID、来源和主图，在 articles 里避开原事件。照常进行实读、图审、双语写作和预检。不要删除旧稿、改档案或设置 retire_articles。宿主只在完全通过后一次替换。',
     JSON.stringify(context)].join('\n\n');
 }

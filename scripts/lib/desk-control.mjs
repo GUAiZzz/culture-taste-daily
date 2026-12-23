@@ -1,4 +1,5 @@
 import { identityConflict } from './desk-identity.mjs';
+import { finishAvailable,reserveFinish } from './desk-finish.mjs';
 import { articlePacket, requireEditionFields } from './daily-packets.mjs';
 import { editorialSourceReport } from './editorial-policy.mjs';
 import { validateScanBatch } from './scan-decisions.mjs';
@@ -64,17 +65,22 @@ export function alternateLane(s) {
 }
 export function budget(status) {
   const cap=allowance(status);
-  return ['turns','fresh','output'].some(k=>status[k]>=cap[k])?'EDITOR_BUDGET_LIMIT':
+  const reached=['fresh','output'].some(k=>status[k]>=cap[k]);
+  return status.turns>=cap.turns || ((reached || status.finish) && !finishAvailable(status))?'EDITOR_BUDGET_LIMIT':
     status.idle>=limits.idle && !alternateLane(status)?'NO_EDITORIAL_PROGRESS':null;
 }
 
-export function makeTask({batch,articles,progress,repair}) {
+export function makeTask({batch,articles,progress,repair,substitute}) {
   if (batch.length) return {task:'scan',batch};
   if (progress.checked_scan_records!==99) throw new Error('INCOMPLETE_DISCOVERY');
   const id=repair ?? progress.stories.find(s=>!s.source_ready_for_package)?.story_id;
   if (id) {
     const previous=articles.find(a=>a.id===id);
     if (!previous) throw new Error('MISSING_STORY_PACKET');
+    if (substitute) {
+      if (id!==substitute) throw new Error('REPLACEMENT_TARGET_MISMATCH');
+      return {task:'story',substitute:id,categories:[previous.category],level:previous.level};
+    }
     return {task:'story',repair:id,category:previous.category,level:previous.level};
   }
   const counts=['city','music','objects','fashion'].map(category=>({category,n:articles.filter(a=>a.category===category).length}));
@@ -112,6 +118,13 @@ export function makePacket(job,work,{state,policy,commit}) {
     const media=mediaProgress({media:[part.media],target_date,workspace_digest:'preview'},
       {workspace_digest:'preview',stories:[{story_id:id}]},target_date);
     if (media.unresolved.length) throw new Error('OFFICIAL_MEDIA_INCOMPLETE');
+    if (job.substitute) {
+      const prior=job.articles?.find(a=>a.id===job.substitute);
+      if (job.repair || !prior || prior.category!==row.story.category || prior.level!==row.story.level ||
+          !state.articles.some(a=>a.story_id===prior.id) || id===prior.id)
+        throw new Error('REPLACEMENT_TARGET_MISMATCH');
+      edit.retire_articles=[{story_id:prior.id,reason:'Original official image could not be verified after a targeted repair.'}];
+    }
     return {...edit,stories:[row]};
   }
   if (job.task!=='edition' || !work.edition || work.harrytone_commit!==commit
@@ -157,7 +170,7 @@ export async function supervise(io,s) {
       await io.pause(20000);outcome=await io.continue();continue;
     }
     if (outcome.code==='IMAGE_REPLACEMENT_REQUIRED' && outcome.stories?.length && !await io.packaged()) {
-      s.repair=outcome.stories[0];s.reason=outcome.code;
+      s.repair=outcome.stories[0];s.reason=outcome.code;s.retry=null;s.substitute=null;
     } else if (outcome.state!=='EDITORIAL_WORK') return stop(outcome.code||outcome.state);
     if (outcome.next?.action==='REPAIR_PUBLIC_PACKAGE' || await io.packaged()) return stop('PROTECT_EXISTING_PACKAGE');
     if (s.pending) {
@@ -169,7 +182,7 @@ export async function supervise(io,s) {
         if (outcome.revision!==s.pending.revision+1) return stop('REVISION_DRIFT');
         if (Number.isSafeInteger(outcome.ready)) s.ready=outcome.ready;
         if (Number.isSafeInteger(outcome.reads)) s.reads=outcome.reads;
-        s.idle=0;s.reason=null;s.repair=null;s.replace=null;s.retry=null;s.revision=outcome.revision;
+        s.idle=0;s.reason=null;s.repair=null;s.replace=null;s.retry=null;s.substitute=null;s.revision=outcome.revision;
       } else if (outcome.state==='EDITORIAL_WORK' || outcome.state==='BLOCKED') {
         s.reason=outcome.code??outcome.next?.action??'INCOMPLETE_REVIEW';s.idle++;
         if (s.reason==='DUPLICATE_CANONICAL_EVENT') s.retry=null;
@@ -183,6 +196,9 @@ export async function supervise(io,s) {
     const limit=budget(s);
     if (limit) return stop(limit);
     const job=await io.next();
+    if (!io.open()) return stop('PUBLICATION_WINDOW_CLOSED');
+    // report durably saves this reservation BEFORE any worker can start.
+    if (s.finish) reserveFinish(s,job);
     await io.report('EDITING',job.task);
     let result;
     try {result=await io.edit(job);}

@@ -2,6 +2,8 @@ import { isAllowedHealthUrl } from './health-url-safety.mjs';
 import { probeHealthTarget } from './site-health.mjs';
 import { browserRead } from './desk-browser.mjs';
 import { sha256,stableJson } from './files.mjs';
+import { preflightImages } from './edition-images.mjs';
+import { verifyPreviewImages } from './preview-images.mjs';
 
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const observed = source => text(source.browser_verified_at)
@@ -84,6 +86,25 @@ export async function planHealth(parts,probe,read=browserRead) {
   if (!blocked.length) return {pages};
   const part=parts.find(p=>p.story.sources.some(s=>blocked.includes(s.url)));
   return {repair:part.story.id,replace:part.story.sources.filter(s=>blocked.includes(s.url)).map(s=>s.url)};
+}
+
+// Re-evaluate transient health failures before asking for another paid edit.
+// A queued retirement is never an edit in itself. An unrelated failure must
+// not discard the existing story, and the final release rechecks all images.
+export async function reviewPlan(parts,date,status,{pages=planHealth,art=preflightImages}={}) {
+  const review={target_date:date,edition:{stories:parts.map(p=>p.story)},media:parts.map(p=>p.media),
+    media_backups:parts.flatMap(p=>p.media_backups??[]),browser_checks:parts.flatMap(p=>p.browser??[])};
+  const [links,images]=await Promise.all([pages(parts),art(review,rows=>verifyPreviewImages(rows,{timeout:20000})).catch(error=>{
+    if (error.code!=='IMAGE_REPLACEMENT_REQUIRED'||!error.story_ids?.length) throw error;
+    return {failed:error.story_ids};
+  })]);
+  if (!images.failed) return links.repair?links:{pages:links.pages,media:images.review.media};
+  const previous=status.repair;
+  const repeated=previous && images.failed.includes(previous) && status.retry?.revision===status.revision
+    && ['WORKER_EARLY_EXIT','REPAIR_EVIDENCE_UNRESOLVED'].includes(status.reason);
+  const repair=repeated?previous:images.failed[0];
+  if (!parts.some(p=>p.story.id===repair)) throw new Error('REPAIR_TARGET_MISSING');
+  return {repair,replace:links.repair===repair?links.replace:[],...(repeated?{substitute:repair}:{})};
 }
 
 // Reconstruct an accepted row from its revision-bound private operation.
