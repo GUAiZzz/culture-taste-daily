@@ -86,7 +86,13 @@ export async function runWorker({task,dir,prompt,date,images=[],minutes,bin='cod
   }
   const timer=setTimeout(()=>terminate('WORKER_TIMEOUT'),Math.max(1,end-Date.now()));
   const watch=task==='story' || task==='edition' ? service(dir,date,proof,stop).catch(()=>terminate('WORKER_REQUEST_INVALID')) : null;
-  child.stderr.resume();
+  let diagnostic;
+  child.stderr.on('data',chunk=>{
+    const text=chunk.toString();
+    if (/quota exceeded|usage limit|please sign in|401 Unauthorized/i.test(text)) diagnostic='WORKER_ACCOUNT_LIMIT';
+    else if (/operation not permitted|permission denied/i.test(text)) diagnostic='WORKER_PERMISSION';
+    else if (/network error|stream disconnected|failed to connect/i.test(text)) diagnostic='WORKER_NETWORK';
+  });
   child.stdin.on('error',()=>{});
   child.stdin.end(prompt);
   const stream=createInterface({input:child.stdout,crlfDelay:Infinity});
@@ -103,7 +109,7 @@ export async function runWorker({task,dir,prompt,date,images=[],minutes,bin='cod
   finished=true;clearTimeout(timer);stop.done=true;await watch;
   let packet;
   try {packet=await readOutput(dir,'result.json');}
-  catch(e) {failure ??= code ?? (e.code==='ENOENT'?'WORKER_EARLY_EXIT':'WORKER_INVALID_JSON');}
+  catch(e) {failure ??= diagnostic ?? code ?? (e.code==='ENOENT'?'WORKER_EARLY_EXIT':'WORKER_INVALID_JSON');}
   return {packet,usage,commands,proof,reason:failure??code,finished_at:workspaceTimestamp()};
 }
 

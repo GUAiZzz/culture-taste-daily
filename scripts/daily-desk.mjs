@@ -163,7 +163,10 @@ async function submit(pending) {
 async function verify(outcome) {
   const live=await readJson('.stage4/operations/live.json');
   const record=await readJson(receipt);
-  const manifest=JSON.parse(git(['show',outcome.sha+':src/issues/'+date+'/issue-manifest.public.json']));
+  // GitHub creates the merge remotely. Read the local, authorized PR head
+  // for the story list, while matching the live artifact to the merge.
+  if (!/^[a-f0-9]{40}$/.test(record.source_commit) || record.date!==date || !record.execution_authorized) return false;
+  const manifest=JSON.parse(git(['show',record.source_commit+':src/issues/'+date+'/issue-manifest.public.json']));
   return outcome.date===date && outcome.delivered===true && outcome.artifact===live.artifact_digest
     && outcome.sha===record.merge_commit && Date.parse(live.verified_at)>=Date.parse(s.started_at)
     && editionDelivered(live,date,outcome.sha,manifest.stories,record);
@@ -173,7 +176,7 @@ async function main() {
   if (identity.dirty && identity.branch!=='automation/culture-taste-'+date) throw new Error('PROTECT_DIRTY_WORKTREE');
   if (identity.branch!==PREVIEW_BASE && !/^automation\/culture-taste-\d{4}-\d\d-\d\d$/.test(identity.branch))
     throw new Error('UNEXPECTED_DESK_BRANCH');
-  return supervise({start:begin,open,pause,continue:()=>invoke(),report,verify,packaged,stage,submit,edit,next},s);
+  return supervise({start:begin,authorized:async()=>Boolean((await optional(receipt))?.execution_authorized),open,pause,continue:()=>invoke(),report,verify,packaged,stage,submit,edit,next},s);
 }
 // A kernel-held loopback lock expires even after SIGKILL. No request handler,
 // data or remote access. The dated workspace lease fences the actual writer.

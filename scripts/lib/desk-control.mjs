@@ -4,6 +4,11 @@ import { validateScanBatch } from './scan-decisions.mjs';
 import { mediaProgress } from './daily-recovery.mjs';
 import { RESEARCH_CHECKS } from './preview-policy.mjs';
 import { randomUUID } from 'node:crypto';
+import Ajv from 'ajv/dist/2020.js';
+import { readJson } from './files.mjs';
+
+const {$defs}=await readJson(new URL('../../schemas/issue-manifest.public.schema.json',import.meta.url));
+const artValid=new Ajv({strict:true}).compile({$defs,$ref:'#/$defs/artDirection'});
 
 export const limits={turns:40, fresh:1400000, output:200000, idle:3};
 export function shouldCollect(runs,hasDiscovery) {
@@ -74,6 +79,12 @@ export function makePacket(job,work,{state,policy,commit}) {
     || !work.loaded_at?.startsWith(target_date) || !(Date.parse(work.loaded_at)<=Date.now())
     || !RESEARCH_CHECKS.every(k=>typeof work.checks?.[k]==='string' && work.checks[k].trim().length>6)) throw new Error('EDITION_REVIEW_INCOMPLETE');
   const {order,harrytone_commit,loaded_at,checks,edition}=work;
+  if (!Array.isArray(order) || order.length!==state.articles.length || new Set(order).size!==order.length
+    || !order.every(id=>state.articles.some(a=>a.story_id===id))) throw new Error('EDITION_ORDER_REQUIRED');
+  if (!artValid(edition.art_direction) || !edition.art_direction.closing_quotation) throw new Error('EDITION_ART_DIRECTION');
+  if (!/^<svg\s/.test(edition.cover) || !/<\/svg>\s*$/.test(edition.cover)
+    || /<(?:script|foreignObject|image|use)\b|\bon\w+\s*=|href\s*=|url\(/i.test(edition.cover))
+    throw new Error('EDITION_STATIC_COVER_REQUIRED');
   return {target_date,expected_revision,order,harrytone_commit,loaded_at,checks,edition};
 }
 
@@ -86,6 +97,7 @@ export async function supervise(io,s) {
   for (;;) {
     if (outcome.state==='DELIVERED') {
       if (!await io.verify(outcome)) return stop('UNVERIFIED_DELIVERY');
+      s.pending=null;s.reason=null;
       s.release={sha:outcome.sha,artifact:outcome.artifact,routes:outcome.routes,pr:outcome.pr};
       return stop('DELIVERED');
     }
@@ -100,6 +112,10 @@ export async function supervise(io,s) {
       if (++waiting>3) return stop(outcome.state);
       await io.pause(20000);outcome=await io.continue();continue;
     }
+    if (outcome.state==='BLOCKED' && ['STEP_FAILED','RELEASE_UNCONFIRMED'].includes(outcome.code)
+      && await io.authorized() && ++waiting<=3) {
+      await io.pause(20000);outcome=await io.continue();continue;
+    }
     if (outcome.code==='IMAGE_REPLACEMENT_REQUIRED' && outcome.stories?.length && !await io.packaged()) {
       s.repair=outcome.stories[0];s.reason=outcome.code;
     } else if (outcome.state!=='EDITORIAL_WORK') return stop(outcome.code||outcome.state);
@@ -108,6 +124,7 @@ export async function supervise(io,s) {
       // Reissue the identical edit across the workspace/sidecar crash window.
       // For an edition, start() first reconciled any existing release.
       outcome=await io.submit(s.pending);
+      if (['ACCESS_UNCONFIRMED','BUSY','UNKNOWN'].includes(outcome.state)) continue;
       if (outcome.state==='EDITORIAL_WORK' && !s.pending.edition) {
         if (outcome.revision!==s.pending.revision+1) return stop('REVISION_DRIFT');
         s.idle=0;s.reason=null;s.repair=null;s.retry=null;s.revision=outcome.revision;

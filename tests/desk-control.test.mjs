@@ -101,3 +101,19 @@ test('scan, coverage, replacement and review are different tasks',()=>{
   assert.throws(()=>makePacket({task:'edition'},{edition:{}},{state:{},commit:'required'}),/EDITION_REVIEW/);
   assert.equal(budget({turns:limits.turns}), 'EDITOR_BUDGET_LIMIT');
 });
+
+test('an ambiguous submission is retained through access recovery and reuses its original packet',async()=>{
+  const {io,s}=fake();let submits=0;
+  s.pending={hash:'preserved',revision:4};
+  io.submit=async p=>{assert.equal(p.hash,'preserved');return {state:++submits===1?'ACCESS_UNCONFIRMED':'DELIVERED'};};
+  io.continue=async()=>({state:'EDITORIAL_WORK'});
+  assert.equal(await supervise(io,s),'DELIVERED');
+  assert.equal(s.turns,0);assert.equal(submits,2);assert.equal(s.pending,null);
+});
+test('a lost publication response is reconciled using the existing execution receipt',async()=>{
+  const {io,s}=fake();
+  io.start=async()=>({state:'BLOCKED',code:'STEP_FAILED'});
+  io.authorized=async()=>true;
+  io.continue=async()=>({state:'DELIVERED'});
+  assert.equal(await supervise(io,s),'DELIVERED');assert.equal(s.turns,0);
+});
