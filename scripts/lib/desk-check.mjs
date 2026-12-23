@@ -25,6 +25,18 @@ import { makePacket, codeOf } from './desk-control.mjs';
 import { checkObservations, readOutput } from './desk-worker.mjs';
 import { verifyPreviewImages } from './preview-images.mjs';
 import { feedback } from './desk-feedback.mjs';
+import { pageGaps } from './desk-health.mjs';
+
+export function editionObservations(required=[],observations=[],proof) {
+  if (!Array.isArray(observations) || observations.length!==required.length ||
+      new Set(observations.map(x=>x?.url)).size!==required.length) throw new Error('EDITION_BROWSER_REQUIRED');
+  return observations.map(row=>{
+    const verified_at=proof.browser.get(row?.url);
+    if (!required.includes(row?.url)||!verified_at||typeof row?.observation!=='string'||!row.observation.trim())
+      throw new Error('EDITION_BROWSER_REQUIRED');
+    return {url:row.url,observation:row.observation,verified_at};
+  });
+}
 
 // Feedback is private and non-authoritative. Only the supervisor can submit
 // exact checked bytes. Every regular package and release gate still runs.
@@ -38,11 +50,21 @@ export function createCheck(work,context,dir,verify=verifyPreviewImages) {
       if (work.task==='story' && input?.stories?.length===1)
         issues=feedback(input.stories[0],context.state.target_date);
       const packet=makePacket(work,input,context);
-      if (packet.edition) await checkClosing(packet,context.policy);
+      if (packet.edition) {
+        await checkClosing(packet,context.policy);
+        const extra=editionObservations(work.browser_required,input.browser_supplement,proof);
+        if (extra.length) packet.browser_supplement=extra;
+      }
       if (packet.stories) {
         const row=packet.stories[0];
-        await checkObservations(row,dir,proof);
-        const [image]=await verify([{id:row.article.story_id,external_image_url:row.media.external_image_url}]);
+        if (row.sources.some(source=>work.replace?.includes(source.url))) throw new Error('SOURCE_REPLACEMENT_REQUIRED');
+        await checkObservations(row,dir,proof,context.retained);
+        const [[image],gaps]=await Promise.all([
+          verify([{id:row.article.story_id,external_image_url:row.media.external_image_url}]),pageGaps(row.sources)
+        ]);
+        if (gaps.blocked.length) issues.push('请更换不可用的来源，序号 '+gaps.blocked.join('、'));
+        if (gaps.needsBrowser.length) issues.push('需本轮 browser-N 实读并补 observation 和 use_browser_record，或换来源。序号 '+gaps.needsBrowser.join('、'));
+        if (gaps.blocked.length||gaps.needsBrowser.length) throw new Error('SOURCE_HEALTH_REVIEW');
         if (Math.max(...image.size)<960 || Math.min(...image.size)<480) throw new Error('SEEK_LARGER_OR_REPLACE');
       }
       const result={ok:true,packet};
@@ -54,7 +76,8 @@ export function createCheck(work,context,dir,verify=verifyPreviewImages) {
       if (reason==='IMAGE_REPLACEMENT_REQUIRED') issues.push('主图在真实浏览器解码失败。选已核实的同篇备用图，重做图注和图片检查。');
       if (reason==='SEEK_LARGER_OR_REPLACE') issues.push('原图分辨率不足。重新选用核实的更大官方原图。');
       if (reason==='BROWSER_OBSERVATION_REQUIRED') issues.push('本轮浏览器记录时间不符。重新核对原页面，仅实读后使用本轮 verified_at。');
-      if (reason==='READ_DETAIL_REQUIRED') issues.push('核对每一条来源的精确 URL、当前目录 reads 缓存及 accessed_at。');
+      if (reason==='READ_DETAIL_REQUIRED') issues.push('请按实读缓存的精确 URL 填写，使用 from_cache:true 自动带入读取时间。');
+      if (e.sourceIndex) issues.unshift('核对第 '+e.sourceIndex+' 条来源。');
       return {ok:false,reason,issues:issues.slice(0,24)};
     }
   };

@@ -9,7 +9,7 @@ import { inventory, overlap } from './lib/editorial-desk.mjs';
 import { shanghaiDate } from './lib/preview-policy.mjs';
 import { checkpoint } from './lib/daily-recovery.mjs';
 
-const {values:{input,date,sheet}} = parseArgs({options:{input:{type:'string'},date:{type:'string'},sheet:{type:'boolean'}}});
+const {values:{input,date,sheet,cells}} = parseArgs({options:{input:{type:'string'},date:{type:'string'},sheet:{type:'boolean'},cells:{type:'boolean'}}});
 const allowed = () => date === shanghaiDate() && !checkpoint(date,11,Date.now()).reconcile_only;
 if (!allowed()) throw new Error('REVIEW_WINDOW_CLOSED');
 const choices = await readJson(await externalWorkspacePath(process.cwd(),input));
@@ -51,6 +51,7 @@ try {
     else seen.set(item.digest,item.index);
     delete item.digest;
   }
+  if (cells) process.stderr.write(JSON.stringify(result.map(({index,review,size,same_pixels_as})=>({index,review,size,same_pixels_as}))));
   if (sheet) process.stdout.write(await page.screenshot({type:'jpeg',quality:88}));
   else console.log(JSON.stringify({publication_authority:false,visual_review_required:true,result}));
 } finally { await browser.close(); }
