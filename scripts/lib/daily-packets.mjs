@@ -74,6 +74,24 @@ export async function applyPacket(context,packet,policy,now=new Date()) {
     next};
 }
 
+export const requireEditionFields=edition=>requireFields(edition,
+  ['title','titleEn','intro','introEn','position','positionEn','closingEn','variation','cover'],'EDITION');
+
+export function mergeBrowserChecks(chosen,extra=[],date,now=new Date()) {
+  const originals=chosen.flatMap(p=>p.browser);
+  const seen=new Set(originals.map(b=>b.url));
+  const allowed=new Set(chosen.flatMap(p=>p.story.sources.map(s=>s.url)));
+  if (!Array.isArray(extra)) throw new Error('INVALID_BROWSER_OBSERVATION');
+  for (const item of extra) {
+    if (!allowed.has(item?.url) || seen.has(item.url) || !text(item.observation)
+      || !item.verified_at?.startsWith(date+'T') || !/\+08:00$/.test(item.verified_at)
+      || !(Date.parse(item.verified_at)<=Number(now))) throw new Error('INVALID_BROWSER_OBSERVATION');
+    seen.add(item.url);
+    originals.push({url:item.url,verified_at:item.verified_at,observation:item.observation});
+  }
+  return originals;
+}
+
 export async function compileReview(context,packet,policy,now=new Date()) {
   const current=await readEditorialWorkspace(context);
   const {state,digest}=current;
@@ -82,7 +100,7 @@ export async function compileReview(context,packet,policy,now=new Date()) {
   const progress=editorialWorkspaceStatus({...current,policy,now});
   if (!progress.issue_source_ready_for_package) throw new Error('ARTICLE_WORK_INCOMPLETE');
   requireFields(checks,RESEARCH_CHECKS,'CHECK');
-  requireFields(edition,['title','titleEn','intro','introEn','position','positionEn','closingEn','variation','cover'],'EDITION');
+  requireEditionFields(edition);
   if (!edition.art_direction || !Array.isArray(order) || order.length!==state.articles.length
     || new Set(order).size!==order.length) throw new Error('EDITION_ORDER_REQUIRED');
   const parts=new Map();
@@ -99,7 +117,7 @@ export async function compileReview(context,packet,policy,now=new Date()) {
   });
   const review={target_date,workspace_digest:digest,harrytone_commit,loaded_at,checks,
     edition:{...edition,stories:chosen.map(p=>p.story)},media:chosen.map(p=>p.media),
-    media_backups:chosen.flatMap(p=>p.media_backups),browser_checks:chosen.flatMap(p=>p.browser)};
+    media_backups:chosen.flatMap(p=>p.media_backups),browser_checks:mergeBrowserChecks(chosen,packet.browser_supplement,target_date,now)};
   projectStories(state,review);
   return review;
 }

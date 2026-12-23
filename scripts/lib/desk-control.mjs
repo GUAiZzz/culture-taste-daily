@@ -1,5 +1,5 @@
 import { identityConflict } from './desk-identity.mjs';
-import { articlePacket } from './daily-packets.mjs';
+import { articlePacket, requireEditionFields } from './daily-packets.mjs';
 import { editorialSourceReport } from './editorial-policy.mjs';
 import { validateScanBatch } from './scan-decisions.mjs';
 import { mediaProgress } from './daily-recovery.mjs';
@@ -37,10 +37,21 @@ export function allowance(status) {
   const steps=count<5?0:count-3;
   return {...limits,fresh:limits.fresh+steps*120000,output:limits.output+steps*20000};
 }
+// Distinguish an already rejected duplicate from actually exhausting three
+// different assignments. Permit one alternate lane, without clearing idle
+// or the daily charge. A fourth failure, identical exits or no ledger stop.
+export function alternateLane(s) {
+  if (s.idle!==limits.idle || !s.ready || !s.failedUrls?.length || s.retry || s.repair ||
+      s.reason!=='RESELECT_FOR_EVIDENCE' || !Number.isSafeInteger(s.revision)) return false;
+  const recent=(s.history??[]).filter(h=>h.revision===s.revision &&
+    (h.phase==='CHECKPOINT' || h.phase==='RETRY_EDITOR')).slice(-limits.idle);
+  return recent.length===limits.idle && recent.every(h=>h.reason==='RESELECT_FOR_EVIDENCE' || h.reason?.startsWith('DUPLICATE_'))
+    && recent.some(h=>h.reason?.startsWith('DUPLICATE_')) && recent.at(-1).task==='story';
+}
 export function budget(status) {
   const cap=allowance(status);
   return ['turns','fresh','output'].some(k=>status[k]>=cap[k])?'EDITOR_BUDGET_LIMIT':
-    status.idle>=limits.idle?'NO_EDITORIAL_PROGRESS':null;
+    status.idle>=limits.idle && !alternateLane(status)?'NO_EDITORIAL_PROGRESS':null;
 }
 
 export function makeTask({batch,articles,progress,repair}) {
@@ -93,6 +104,7 @@ export function makePacket(job,work,{state,policy,commit}) {
     || !work.loaded_at?.startsWith(target_date) || !(Date.parse(work.loaded_at)<=Date.now())
     || !RESEARCH_CHECKS.every(k=>typeof work.checks?.[k]==='string' && work.checks[k].trim().length>6)) throw new Error('EDITION_REVIEW_INCOMPLETE');
   const {order,harrytone_commit,loaded_at,checks,edition}=work;
+  requireEditionFields(edition);
   if (!Array.isArray(order) || order.length!==state.articles.length || new Set(order).size!==order.length
     || !order.every(id=>state.articles.some(a=>a.story_id===id))) throw new Error('EDITION_ORDER_REQUIRED');
   if (!artValid(edition.art_direction) || !edition.art_direction.closing_quotation) throw new Error('EDITION_ART_DIRECTION');
@@ -143,7 +155,7 @@ export async function supervise(io,s) {
         if (outcome.revision!==s.pending.revision+1) return stop('REVISION_DRIFT');
         if (Number.isSafeInteger(outcome.ready)) s.ready=outcome.ready;
         if (Number.isSafeInteger(outcome.reads)) s.reads=outcome.reads;
-        s.idle=0;s.reason=null;s.repair=null;s.retry=null;s.revision=outcome.revision;
+        s.idle=0;s.reason=null;s.repair=null;s.replace=null;s.retry=null;s.revision=outcome.revision;
       } else if (outcome.state==='EDITORIAL_WORK' || outcome.state==='BLOCKED') {
         s.reason=outcome.code??outcome.next?.action??'INCOMPLETE_REVIEW';s.idle++;
         if (s.reason==='DUPLICATE_CANONICAL_EVENT') s.retry=null;

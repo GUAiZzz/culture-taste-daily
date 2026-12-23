@@ -16,13 +16,14 @@ import { checkpoint } from './lib/daily-recovery.mjs';
 import { allowNewWrite } from './lib/daily-control.mjs';
 import { readEditorialWorkspace, editorialWorkspaceStatus, externalWorkspacePath, workspaceTimestamp } from './lib/editorial-workspace.mjs';
 import { inspectFallback } from './lib/desk-fallback.mjs';
+import { planHealth,repairRow } from './lib/desk-health.mjs';
 import { createCheck, resumeDraft, enableDraftChecks } from './lib/desk-check.mjs';
 import { editionDelivered } from './lib/daily-publish.mjs';
 import { verifyTone, assign, useAssignments, prepareDetails, failedWork } from './lib/desk-prep.mjs';
 import { nextScanBatch } from './lib/scan-decisions.mjs';
 import { instructions, runWorker, renderSheet } from './lib/desk-worker.mjs';
 import { skipPrevious, identityConflict } from './lib/desk-identity.mjs';
-import { supervise, allowance, makeTask, lastPacket, shouldCollect, codeOf } from './lib/desk-control.mjs';
+import { supervise, allowance, makeTask, lastPacket, shouldCollect, codeOf, alternateLane } from './lib/desk-control.mjs';
 
 process.umask(0o077);
 const {values}=parseArgs({options:{'workspace-root':{type:'string'}}});
@@ -92,26 +93,45 @@ async function snapshot() {
   const current=await readEditorialWorkspace({repoRoot:repo,workspace});
   const {state}=current;
   const progress=editorialWorkspaceStatus({...current,policy});
-  const articles=[];
+  const articles=[],parts=[],bindings=new Map();
   for (const op of [...state.operations].reverse()) {
     const record=await optional(path.join(workspace,'packet-'+op.revision+'-'+sha256(op.operation_id)+'.json'));
     for (const part of record?.parts??[]) {
       const item=state.articles.find(a=>a.story_id===part.story.id);
-      if (item&&!articles.some(a=>a.id===part.story.id)) articles.push({id:item.story_id,title:item.title,event:item.canonical_event_id,
+      if (!item||articles.some(a=>a.id===part.story.id)) continue;
+      parts.push(part);
+      bindings.set(item.story_id,{record,op});
+      articles.push({id:item.story_id,title:item.title,event:item.canonical_event_id,
         category:part.story.category,level:part.story.level,origin_url:part.media.origin_url,external_image_url:part.media.external_image_url});
     }
   }
   if (articles.length!==state.articles.length) throw new Error('MISSING_STORY_PACKET');
-  return {state,articles,progress};
+  return {state,articles,progress,parts,bindings};
 }
 async function next() {
-  const {state,articles,progress}=await snapshot();
+  const {state,articles,progress,parts,bindings}=await snapshot();
   const inbox=await readJson(path.join(ops,'scan-inbox.json'));
   const rows=await readJson(path.join(ops,'discovery.json'));
   const batch=nextScanBatch(inbox,state,rows);
   Object.assign(s,{revision:state.revision,scanned:progress.checked_scan_records,ready:progress.source_ready_for_package,
     reads:progress.qualifying_read_sources,found:state.source_scan.filter(r=>r.result==='FOUND').length});
-  const work=makeTask({batch,articles,progress,repair:s.repair});
+  let work=makeTask({batch,articles,progress,repair:s.repair});
+  let retained,pages=[];
+  if (work.task==='edition') {
+    const plan=await planHealth(parts);
+    if (plan.repair) {
+      s.repair=plan.repair;s.replace=plan.replace;s.retry=null;
+      work=makeTask({batch,articles,progress,repair:s.repair});
+    } else {
+      pages=plan.pages;
+      work.browser_required=pages.map(p=>p.url);
+    }
+  }
+  if (work.repair) {
+    const {record,op}=bindings.get(work.repair);
+    retained=repairRow(record,op,work.repair,date);
+    work.replace=s.replace??[];
+  }
   if (work.task!=='scan') {
     const plan=await readJson(path.join(ops,'editorial-plan.json'));
     const recentlyPublished=[];
@@ -126,9 +146,14 @@ async function next() {
   }
   if (s.reason?.startsWith('DUPLICATE_')) s.retry=null;
   const assignment=assign(work,s);
-  return {work:work.task==='story'?skipPrevious(assignment):assignment,state,articles,task:work.task};
+  if (work.task==='story' && alternateLane(s)) {
+    assignment.alternate_lane=true;
+    assignment.excluded=s.failedUrls;
+    assignment.expansion=assign({...work,pool:[],found:[]},s).expansion;
+  }
+  return {work:work.task==='story'?skipPrevious(assignment):assignment,state,articles,task:work.task,retained,pages};
 }
-async function edit({work,state,articles}) {
+async function edit({work,state,articles,retained,pages}) {
   const {task}=work;
   const dir=await temp();
   const prior=!s.reason?.startsWith('DUPLICATE_')&&s.retry?.revision===state.revision?s.retry.dir:undefined;
@@ -140,10 +165,13 @@ async function edit({work,state,articles}) {
     ...(task==='edition'?{plan_readonly:path.join(ops,'editorial-plan.json')}:{})};
   const images=[];
   if (task==='story') {
-    const {image,...evidence}=await inspectFallback(date,articles.length);
+    const {image,...evidence}=await inspectFallback(date,work.repair?state.articles.findIndex(a=>a.story_id===work.repair):articles.length);
     await writeFile(path.join(dir,'fallback.png'),image,{flag:'wx'});
     await writeFile(path.join(dir,'fallback.json'),JSON.stringify(evidence),{flag:'wx'});
     const saved=await resumeDraft(prior,dir,date);
+    if (!saved && retained) {
+      await writeFile(path.join(dir,'draft.json'),JSON.stringify({stories:[retained]}),{flag:'wx'});
+    }
     if (saved) {
       if (identityConflict(saved.candidate,articles,work.repair)) {
         s.retry=null;
@@ -153,6 +181,7 @@ async function edit({work,state,articles}) {
     }
   }
   if (task==='edition') {
+    if (pages.length) await writeFile(path.join(dir,'browser-required.json'),JSON.stringify(pages),{flag:'wx'});
     const image=path.join(dir,'final.jpg');
     await writeFile(image,await renderSheet(date,articles,await temp()),{flag:'wx'});
     images.push(image);
@@ -160,8 +189,8 @@ async function edit({work,state,articles}) {
   }
   await writeFile(path.join(dir,'input.json'),JSON.stringify(work),{flag:'wx'});
   const prompt=await instructions(task,context);
-  const check=createCheck(work,{state,policy,commit},dir);
-  const result=await runWorker({task,dir,prompt,date,images,check,work,minutes:task==='scan'?5:17,
+  const check=createCheck(work,{state,policy,commit,retained},dir);
+  const result=await runWorker({task,dir,prompt,date,images,check,work,pages,minutes:task==='scan'?5:17,
     onStart:async pid=>{s.worker_pid=pid;await persist(status,s);}});
   delete s.worker_pid;
   if (!result.packet) return failedWork(work,dir,result,s);
