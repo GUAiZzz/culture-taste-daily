@@ -6,12 +6,13 @@ import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { setTimeout as pause } from 'node:timers/promises';
 import { readOutput } from './lib/desk-worker.mjs';
+import { expandCitations } from './lib/desk-citations.mjs';
 import { sha256 } from './lib/files.mjs';
 
 const dir=await realpath(process.cwd());
 if (path.dirname(dir)!==await realpath(tmpdir()) || !/^ct-editor-[a-zA-Z0-9]+$/.test(path.basename(dir))
   || (await lstat(dir)).mode&0o077) throw new Error('ISOLATED_EDITOR_ONLY');
-const raw=await readOutput(dir,'draft.json');
+const raw=await expandCitations(await readOutput(dir,'draft.json'),dir);
 const data=JSON.stringify(raw);
 const n=(await readdir(dir)).filter(s=>/^check-\d\.json$/.test(s)).length+1;
 if (n>5) throw new Error('CHECK_LIMIT');

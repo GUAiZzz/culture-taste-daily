@@ -49,3 +49,16 @@ test('a retained draft is not auto-approved and prior media evidence is not inve
     await rm(dir,{recursive:true,force:true});await rm(prev,{recursive:true,force:true});
   }
 });
+
+test('the desk reuses the actual build checks before approving edition colors or quotation', async()=>{
+  const {checkClosing}=await import('../scripts/lib/desk-check.mjs');
+  const {readJson}=await import('../scripts/lib/files.mjs');
+  const policy=await readJson('automation/daily-policy.json');
+  const art_direction=await readJson('src/issues/2026-12-19/art-direction.json');
+  const packet={target_date:'2026-12-19',edition:{art_direction}};
+  await checkClosing(packet,policy);
+  art_direction.closing_quotation.text='different';
+  await assert.rejects(checkClosing(packet,policy),/QUOTATION_POOL/);
+  art_direction.closing_palette.foreground=art_direction.closing_palette.background;
+  await assert.rejects(checkClosing(packet,policy),/PALETTE_CONTRAST/);
+});

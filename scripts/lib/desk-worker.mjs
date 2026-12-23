@@ -6,6 +6,7 @@ import { open, writeFile, readFile, mkdtemp, lstat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { identityConflict } from './desk-identity.mjs';
 import { browserRead } from './desk-browser.mjs';
 import { sha256 } from './files.mjs';
 import { allowNewWrite } from './daily-control.mjs';
@@ -32,7 +33,7 @@ export async function renderSheet(date, rows, scratch) {
     {timeout:110000,maxBuffer:4000000,encoding:'buffer'});
   return stdout;
 }
-async function service(dir,date,proof,stop,check) {
+async function service(dir,date,proof,stop,check,work) {
   const jobs = new Set();
   while (!stop.done && allowNewWrite(date)) {
     for (const type of ['sheet','browser','check']) for (let i=1;i<=(type==='check'?5:4);i++) {
@@ -50,6 +51,10 @@ async function service(dir,date,proof,stop,check) {
         }
         if (!Array.isArray(input)||!input.length||input.length>6) throw new Error('BATCH_SIZE');
         if (type==='sheet') {
+          if (input.some(c=>identityConflict({origin_url:c.origin_url,external_image_url:c.external_image_url},(work?.articles??[]).filter(a=>a.id!==work?.repair)))) {
+            await write(dir,key+'.error','DUPLICATE_ORIGIN_OR_IMAGE: change the event, not the URL.');
+            continue;
+          }
           const scratch=await mkdtemp(path.join(tmpdir(),'ct-sheet-'));
           const image=await renderSheet(date,input,scratch);
           await write(dir,key+'.jpg',image);
@@ -68,7 +73,7 @@ async function service(dir,date,proof,stop,check) {
   }
 }
 
-export async function runWorker({task,dir,prompt,date,images=[],minutes,check,bin='codex',onStart=async()=>{}}) {
+export async function runWorker({task,dir,prompt,date,images=[],minutes,check,work,bin='codex',onStart=async()=>{}}) {
   const proof={sheets:[],browser:new Map()}, stop={done:false};
   const end=Math.min(Date.now()+minutes*60000,Date.parse(date+'T18:00:00+08:00'));
   if (!allowNewWrite(date)) throw new Error('PUBLICATION_WINDOW_CLOSED');
@@ -90,7 +95,7 @@ export async function runWorker({task,dir,prompt,date,images=[],minutes,check,bi
     setTimeout(()=>{if(!finished)try{process.kill(-child.pid,'SIGKILL');}catch{}},5000).unref();
   }
   const timer=setTimeout(()=>terminate('WORKER_TIMEOUT'),Math.max(1,end-Date.now()));
-  const watch=task==='story' || task==='edition' ? service(dir,date,proof,stop,check).catch(()=>terminate('WORKER_REQUEST_INVALID')) : null;
+  const watch=task==='story' || task==='edition' ? service(dir,date,proof,stop,check,work).catch(()=>terminate('WORKER_REQUEST_INVALID')) : null;
   let diagnostic;
   child.stderr.on('data',chunk=>{
     const text=chunk.toString();
@@ -145,5 +150,7 @@ export async function instructions(task,context) {
     task==='scan'?'只用已采集的 input.json 中 batch 判读，禁止网络。':'每条采用的来源都要以 desk-read 实读，accessed_at 精确照录缓存的时间。需要浏览器证据时将精确 URL 字符串数组（最多六个）原子写为 browser-1.json，等待 browser-1.done，阅读 browser-1.result.json 的实际页面正文后才可采信其中 verified_at，最多四批，编号递增。不要伪造缓存或通过其他路径替代。无法取得十个实质来源或官方图请在本轮尽早换题。可保存 notes.json 给下次续用。',
     task==='scan'?'': '执行顺序很重要。先写 draft.json。用 node "' + context.repo + '/scripts/desk-submit.mjs" 等待本轮预检，accepted=true 后它会代为生成 result.json，然后立即结束。若未通过，按 issues 在同一稿中只改未通过项并重交，最多五次，禁止另起一份稿件、复制伪证或直接跳过预检。',
     task!=='story'?'': '用 view_image 实看当前目录 fallback.png 和 fallback.json，这是此稿真实失效回退的离线解码和可见性核验，确认双语提示、官方出处指引和链接实现后才可填 fallback_verified。若已有 draft.json，必须在这一份上就地修正，保留合格内容、ID、采集正文和来源。原图重新生成 sheet 并看图。对旧 browser_verified_at 重新走 browser-N 核实后填本轮时间，不能照抄或臆测。不要把旧数据当新证据。采用来源正文用 desk-read.mjs --compact，标题、正文、时间保留，其他线索按需从 reads 缓存读取。保留内容深度，少用重复工具。',
+    task!=='edition'?'':'这是整期复核。使用 editorial_readonly 里的已存稿、实读笔记和媒体记录，按需抽查原页面，避免重复抓取已读的全部正文。只交整期结构，保留已有十篇完整双语稿及来源。切勿在 order 中复用同一稿件。对照上期已验证的公开结构，核实末尾引用和对比度，视觉顺序见 visual_order。',
+    task!=='story'?'':'recentlyPublished 是前两期的去重参考。articles 是本期已收录的禁选清单。先读 input.json 里的 articles、selected、categories。新选题的官方详情确认后，精读和取图之前务必运行 node "' + context.repo + '/scripts/desk-topic.mjs" "官方URL" "拟用事件ID" 查重，退出码非零立即更换事件。禁止复用旧稿的活动、图或出处。前次如出现 DUPLICATE，整个旧稿都无效，勿沿用。不要另读完整状态或反复打印整篇。每条来源实读之后可设 from_cache:true 并用 url 精确匹配，程序补齐 accessed_at 和题名；仅实际读完本轮浏览器页面并写下 observation 才可用 use_browser_record:true 取其核实时刻。常规来源可只用 desk-read，不强制逐条浏览器复核。备用图需浏览核实。多条来源用同一小脚本合并，一次成稿。',
     JSON.stringify(context)].join('\n\n');
 }

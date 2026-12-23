@@ -50,7 +50,7 @@ export function contrastRatio(first, second) {
   return (light + 0.05) / (dark + 0.05);
 }
 
-function validateClosingPalette({ issueId, artDirection, manifestArtDirection, gate }) {
+export function validateClosingPalette({ issueId, artDirection, manifestArtDirection, gate }) {
   for (const [key, value] of Object.entries(manifestArtDirection)) {
     if (stableJson(artDirection[key]) !== stableJson(value)) {
       throw new Error(`${issueId} public art direction does not mirror art-direction.json field ${key}`);
@@ -69,7 +69,7 @@ function validateClosingPalette({ issueId, artDirection, manifestArtDirection, g
   }
 }
 
-function validateClosingQuotation({ issueId, artDirection, gate, pool }) {
+export function validateClosingQuotation({ issueId, artDirection, gate, pool }) {
   if (!gate?.required || issueId < gate.effective_from) return;
   const quotation = artDirection.closing_quotation;
   if (!quotation) throw new Error(`${issueId} requires a locked closing quotation`);
