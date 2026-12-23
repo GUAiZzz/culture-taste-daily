@@ -15,6 +15,16 @@ test('browser image gate rejects unsafe URLs without connecting',async()=>{
   assert.equal(calls,0);
 });
 
+test('an outer request timeout is retried even with a numeric DOMException cause',async()=>{
+  let calls=0;
+  const request=async()=>{
+    if (!calls++) throw Object.assign(new Error('timeout'),{code:'ABORT_ERR',cause:{code:23}});
+    return response();
+  };
+  const [verified]=await verifyPreviewImages([img('transient')],{request,sleep:async()=>{}});
+  assert.equal(calls,2);assert.deepEqual(verified.size,[1,1]);
+});
+
 test('embedded image must fully decode, no cookie or referrer, retry only transient failures',async()=>{
   const calls=[], headers=[];
   const request=async (url,opts)=>{

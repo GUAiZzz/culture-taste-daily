@@ -146,3 +146,34 @@ test('real daily CLI forwards date and lease to offline edit and final packet ha
     assert.equal(result.workspace_digest,(await readEditorialWorkspace(c)).digest);
   } finally { await rm(root,{recursive:true,force:true}); }
 });
+
+import { makePacket } from '../scripts/lib/desk-control.mjs';
+test('a complete different event replaces a failed story atomically and retains the full original in the archive',t=>setup(async c=>{
+  t.mock.timers.enable({apis:['Date'],now:now.getTime()});
+  const start=structuredClone(packet);
+  start.stories[0].story.level='major';
+  await applyPacket(c,start,policy,now);
+  const {state}=await readEditorialWorkspace(c);
+  const articles=[{id:'story-0',category:'fashion',level:'major',event:'story-0'}];
+  const job={task:'story',substitute:'story-0',categories:['fashion'],level:'major',articles};
+  const row=article(11);
+  row.story.level='major';
+  row.sources[6].url='https://other.example.org/work/11';
+  Object.assign(row.media,{external_image_url:'https://example.org/new/11.jpg',visual_description:'A new work',
+    provenance_verified_at:at,health_verified:true,fallback_verified:true,production_rights:'unknown'});
+  const edit=()=>makePacket(job,{stories:[row]},{state,policy});
+  row.sources[2].actually_read=false;
+  assert.throws(edit,/READ_SOURCE/);
+  assert.equal((await readEditorialWorkspace(c)).state.archived_articles.length,0);
+  row.sources[2].actually_read=true;
+  const replacement=edit();
+  assert.deepEqual(replacement.retire_articles.map(a=>a.story_id),['story-0']);
+  const result=await applyPacket(c,replacement,policy,now);
+  assert.equal(result.ready,10);
+  const saved=(await readEditorialWorkspace(c)).state;
+  assert.equal(saved.articles.length,10);
+  assert.equal(saved.archived_articles[0].article.story_id,'story-0');
+  assert.equal(saved.archived_articles[0].article_sources.sources.length,10);
+  assert.ok(saved.articles.some(a=>a.story_id==='story-11'));
+  assert.ok((await applyPacket(c,replacement,policy,now)).replayed);
+}));

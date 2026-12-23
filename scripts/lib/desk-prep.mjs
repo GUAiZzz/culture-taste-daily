@@ -52,9 +52,19 @@ export async function prepareDetails(work,state,dir,read=readPages) {
 }
 
 export async function failedWork(work,dir,result,status) {
-  if (work.task!=='story'||work.repair||result.packet) return result;
+  if (work.task!=='story'||result.packet) return result;
   if (['WORKER_EXEC_FAILED','WORKER_ACCOUNT_LIMIT','WORKER_STATE_WRITE_FAILED'].includes(result.reason)) return result;
   const notes=await readOutput(dir,'notes.json').catch(()=>null);
+  if (work.repair) {
+    // The worker cannot retire a story by requesting it in notes. Confirm
+    // failed image batches in the supervisor, then require a full new story.
+    if (result.proof?.failedBatches>=2 && !result.proof.sheets.length && status.repair===work.repair) {
+      status.substitute=work.repair;
+      status.retry=null;
+      result.reason='REPAIR_MEDIA_UNAVAILABLE';
+    } else if (notes && result.reason==='WORKER_EARLY_EXIT') result.reason='REPAIR_EVIDENCE_UNRESOLVED';
+    return result;
+  }
   if (notes || status.idle>0) {
     // Explicitly rejected or repeatedly empty. Rotate to new evidence instead
     // of replaying a reject note as if it were an assignment.

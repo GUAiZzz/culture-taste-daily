@@ -95,3 +95,28 @@ test('repair retains only unchanged evidence from the accepted operation of the 
   parts[0].browser[0].observation='changed';
   assert.throws(()=>repairRow({operation,parts},op,'one','2026-12-23'),/PACKET_BINDING_FAILED/);
 });
+
+import { reviewPlan } from '../scripts/lib/desk-health.mjs';
+import { failedWork } from '../scripts/lib/desk-prep.mjs';
+import { makeTask } from '../scripts/lib/desk-control.mjs';
+test('recovering links proceed to edition without an edit, repeat loss of the same official photo can commission a substitute',async()=>{
+  const parts=[{story:{id:'music'},media:{story_id:'music'}},{story:{id:'city'},media:{story_id:'city'}}];
+  const s={repair:'music',retry:{revision:3},revision:3,reason:'WORKER_EARLY_EXIT'};
+  const pages=async()=>({pages:[]});
+  const fail=id=>async()=>{throw Object.assign(new Error('unverified'),{code:'IMAGE_REPLACEMENT_REQUIRED',story_ids:[id]});};
+  assert.deepEqual((await reviewPlan(parts,'2026-12-23',s,{pages,art:async review=>({review})})).pages,[]);
+  assert.deepEqual(await reviewPlan(parts,'2026-12-23',s,{pages,art:fail('music')}),{repair:'music',replace:[],substitute:'music'});
+  assert.deepEqual(await reviewPlan(parts,'2026-12-23',s,{pages,art:fail('city')}),{repair:'city',replace:[]});
+  assert.equal((await reviewPlan(parts,'2026-12-23',{...s,revision:4},{pages,art:fail('music')})).substitute,undefined);
+  await assert.rejects(reviewPlan(parts,'2026-12-23',s,{pages,art:fail('missing')}),/REPAIR_TARGET/);
+});
+test('a real repair can switch directions only on supervisor-observed picture failures',async()=>{
+  const work={task:'story',repair:'old'},state={repair:'old',retry:{revision:1}};
+  const fail=async(failedBatches,sheets)=>failedWork(work,'/missing',{reason:'WORKER_EARLY_EXIT',proof:{failedBatches,sheets}},state);
+  await fail(1,[]);await fail(2,[{}]);assert.equal(state.substitute,undefined);
+  assert.equal((await fail(2,[])).reason,'REPAIR_MEDIA_UNAVAILABLE');
+  assert.equal(state.retry,null);
+  const task={batch:[],articles:[{id:'old',category:'objects',level:'major'}],progress:{checked_scan_records:99},...state};
+  assert.deepEqual(makeTask(task),{task:'story',categories:['objects'],level:'major',substitute:'old'});
+  assert.throws(()=>makeTask({...task,substitute:'unrelated'}),/REPLACEMENT_TARGET_MISMATCH/);
+});

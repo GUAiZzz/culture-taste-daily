@@ -16,7 +16,8 @@ import { checkpoint } from './lib/daily-recovery.mjs';
 import { allowNewWrite } from './lib/daily-control.mjs';
 import { readEditorialWorkspace, editorialWorkspaceStatus, externalWorkspacePath, workspaceTimestamp } from './lib/editorial-workspace.mjs';
 import { inspectFallback } from './lib/desk-fallback.mjs';
-import { planHealth,repairRow } from './lib/desk-health.mjs';
+import { reviewPlan,repairRow } from './lib/desk-health.mjs';
+import { loadFinish } from './lib/desk-finish.mjs';
 import { createCheck, resumeDraft, enableDraftChecks } from './lib/desk-check.mjs';
 import { editionDelivered } from './lib/daily-publish.mjs';
 import { verifyTone, assign, useAssignments, prepareDetails, failedWork } from './lib/desk-prep.mjs';
@@ -115,16 +116,24 @@ async function next() {
   const batch=nextScanBatch(inbox,state,rows);
   Object.assign(s,{revision:state.revision,scanned:progress.checked_scan_records,ready:progress.source_ready_for_package,
     reads:progress.qualifying_read_sources,found:state.source_scan.filter(r=>r.result==='FOUND').length});
-  let work=makeTask({batch,articles,progress,repair:s.repair});
+  let work=makeTask({batch,articles,progress,repair:s.repair,substitute:s.substitute});
   let retained,pages=[];
-  if (work.task==='edition') {
-    const plan=await planHealth(parts);
+  if (work.task==='edition' || (work.repair && s.retry && s.replace?.length && progress.issue_source_ready_for_package)) {
+    const plan=await reviewPlan(parts,date,s);
     if (plan.repair) {
-      s.repair=plan.repair;s.replace=plan.replace;s.retry=null;
-      work=makeTask({batch,articles,progress,repair:s.repair});
+      if (s.repair!==plan.repair || plan.substitute) s.retry=null;
+      s.repair=plan.repair;s.replace=plan.replace;s.substitute=plan.substitute;
+      work=makeTask({batch,articles,progress,repair:s.repair,substitute:s.substitute});
     } else {
+      if (s.repair) s.retry=null;
+      s.repair=null;s.replace=null;s.substitute=null;
+      work=makeTask({batch,articles,progress});
       pages=plan.pages;
       work.browser_required=pages.map(p=>p.url);
+      for (const article of articles) {
+        const media=plan.media.find(m=>m.story_id===article.id);
+        article.origin_url=media.origin_url;article.external_image_url=media.external_image_url;
+      }
     }
   }
   if (work.repair) {
@@ -147,7 +156,7 @@ async function next() {
   if (s.reason?.startsWith('DUPLICATE_')) s.retry=null;
   const assignment=assign(work,s);
   if (work.task==='story' && !work.repair) {
-    assignment.plan=reportingPlan(s);
+    assignment.plan=work.substitute?{remaining_stories:1,input_target:80000,output_target:14000}:reportingPlan(s);
     if (s.reason==='RESELECT_FOR_EVIDENCE') {
       assignment.excluded=s.failedUrls;
       assignment.expansion=assign({...work,pool:[],found:[]},s).expansion;
@@ -171,7 +180,7 @@ async function edit({work,state,articles,retained,pages}) {
     ...(task==='edition'?{plan_readonly:path.join(ops,'editorial-plan.json')}:{})};
   const images=[];
   if (task==='story') {
-    const {image,...evidence}=await inspectFallback(date,work.repair?state.articles.findIndex(a=>a.story_id===work.repair):articles.length);
+    const {image,...evidence}=await inspectFallback(date,work.repair?state.articles.findIndex(a=>a.story_id===work.repair):articles.length-Number(!!work.substitute));
     await writeFile(path.join(dir,'fallback.png'),image,{flag:'wx'});
     await writeFile(path.join(dir,'fallback.json'),JSON.stringify(evidence),{flag:'wx'});
     const saved=await resumeDraft(prior,dir,date);
@@ -238,6 +247,7 @@ async function main() {
   if (identity.dirty && identity.branch!=='automation/culture-taste-'+date) throw new Error('PROTECT_DIRTY_WORKTREE');
   if (identity.branch!==PREVIEW_BASE && !/^automation\/culture-taste-\d{4}-\d\d-\d\d$/.test(identity.branch))
     throw new Error('UNEXPECTED_DESK_BRANCH');
+  await loadFinish(desk,s,date);
   return supervise({start:begin,authorized:async()=>Boolean((await optional(receipt))?.execution_authorized),open,pause,continue:()=>invoke(),report,verify,packaged,stage,submit,edit,next},s);
 }
 // A kernel-held loopback lock expires even after SIGKILL. No request handler,
