@@ -10,7 +10,7 @@ const json = value => JSON.stringify(value,null,2)+'\n';
 const pick = (object,fields) => Object.fromEntries(fields.map(key=>[key,object[key]]));
 const publicSource = source => ({ ...pick(source,['title','publisher','url']),
   published_date: source.published_date ?? null, event_date:source.event_date ?? null });
-const fallback = (index,date) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="图片暂不可用，点击打开官方来源">
+export const fallback = (index,date) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="图片暂不可用，点击打开官方来源">
 <rect width="1200" height="800" fill="#F5F0E7"/><path d="M90 98h1020M90 701h1020" stroke="#492D43" stroke-width="3"/>
 <g fill="#392336" font-family="sans-serif"><text x="94" y="186" font-size="28">CULTURE &amp; TASTE · ${date} · ${String(index+1).padStart(2,'0')}</text>
 <text x="94" y="412" font-size="52">图片暂不可用，请打开官方来源</text>

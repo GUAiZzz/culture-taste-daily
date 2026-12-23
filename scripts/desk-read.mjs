@@ -135,6 +135,7 @@ export async function readPages(urls, {cwd=process.cwd(),offset=0,request=safePu
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const {positionals,values} = parseArgs({allowPositionals:true,options:{offset:{type:'string'}}});
-  console.log(JSON.stringify(await readPages(positionals,{offset:Number(values.offset ?? 0)})));
+  const {positionals,values} = parseArgs({allowPositionals:true,options:{offset:{type:'string'},compact:{type:'boolean'}}});
+  const pages=await readPages(positionals,{offset:Number(values.offset ?? 0)});
+  console.log(JSON.stringify(values.compact?pages.map(({links,images,...body})=>body):pages));
 }
