@@ -7,6 +7,10 @@ const safe=url=>typeof url==='string' && isAllowedHealthUrl(url) && !new URL(url
 const usable=size=>Array.isArray(size) && size.length===2 && size.every(Number.isSafeInteger)
   && Math.min(...size)>=480 && Math.max(...size)>=960;
 
+export function diversifiedBatch(rows,failedHosts) {
+  return rows.some(row=>safe(row?.origin_url) && (failedHosts.get(new URL(row.origin_url).hostname)??0)<2);
+}
+
 // Inspect the precise pairs requested by the editor. Contact sheet cells
 // alone are not evidence of availability from a reader's browser.
 export async function screenImages(rows,work,{verify=verifyPreviewImages,probe=probeHealthTarget,render}={}) {

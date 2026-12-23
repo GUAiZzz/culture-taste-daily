@@ -94,11 +94,18 @@ async function readCache(file, url, today) {
   } finally { await handle.close(); }
 }
 
-async function requestPage(url, dir, request) {
+async function requestPage(url, dir, request,scout) {
   if (!safe(url)) return {status:'UNSAFE_TARGET_BLOCKED'};
   const file = path.join(dir,sha256(url)+'.json');
   const cached = await readCache(file,url,workspaceTimestamp().slice(0,10));
-  if (cached) return cached;
+  if (cached) {
+    if (cached.discovery_only && !scout) {
+      delete cached.discovery_only;
+      cached.accessed_at=workspaceTimestamp();
+      await saveReleaseReceipt(file,cached);
+    }
+    return cached;
+  }
   let page;
   try {
     const response = await request(url,{signal:AbortSignal.timeout(15000),
@@ -113,12 +120,12 @@ async function requestPage(url, dir, request) {
   } catch {
     return {url,status:'UNAVAILABLE'};
   }
-  const record = {url,status:'OK',http_status:200,accessed_at:workspaceTimestamp(),...page};
+  const record = {url,status:'OK',http_status:200,accessed_at:workspaceTimestamp(),...page,...(scout?{discovery_only:true}:{})};
   await saveReleaseReceipt(file,record);
   return record;
 }
 
-export async function readPages(urls, {cwd=process.cwd(),offset=0,request=safePublicRequest}={}) {
+export async function readPages(urls, {cwd=process.cwd(),offset=0,request=safePublicRequest,scout=false}={}) {
   if (!Array.isArray(urls) || !urls.length || urls.length > 6 || !Number.isSafeInteger(offset) || offset < 0)
     throw new Error('INVALID_READ_ARGUMENTS');
   const workspace = await externalWorkspacePath(root,cwd);
@@ -126,7 +133,7 @@ export async function readPages(urls, {cwd=process.cwd(),offset=0,request=safePu
   await mkdir(dir,{mode:0o700}).catch(e => { if (e.code !== 'EEXIST') throw e; });
   if (!(await lstat(dir)).isDirectory()) throw new Error('UNSAFE_READ_CACHE');
   return Promise.all([...new Set(urls)].map(async url => {
-    const record = await requestPage(url,dir,request);
+    const record = await requestPage(url,dir,request,scout);
     if (record.status !== 'OK') return record;
     const {text,...metadata} = record;
     return {...metadata,text:text.slice(offset,offset+chunk),offset,
@@ -134,8 +141,26 @@ export async function readPages(urls, {cwd=process.cwd(),offset=0,request=safePu
   }));
 }
 
+// The short reference identifies a local response, never reading credit.
+export function textPages(pages) {
+  return pages.map(({url,status,http_status,title,dates,accessed_at,text,offset,next_offset,truncated})=>{
+    if (status!=='OK'||http_status!==200||!text?.trim()) return {url,status,http_status,offset,next_offset,truncated};
+    return {ref:sha256(url).slice(0,12),url,status,title,dates,accessed_at,text,offset,next_offset,truncated};
+  });
+}
+
+export function scoutPages(pages) {
+  return textPages(pages).map(({ref,url,status,title,dates,text},i)=>({
+    ref,url,status,title,dates,excerpt:text?.slice(0,360),discovery_only:true,
+    images:(pages[i].images??[]).map((src,index)=>{
+      const parsed=new URL(src);
+      return [index+1,parsed.hostname,parsed.pathname.slice(-64)];
+    })
+  }));
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const {positionals,values} = parseArgs({allowPositionals:true,options:{offset:{type:'string'},compact:{type:'boolean'}}});
-  const pages=await readPages(positionals,{offset:Number(values.offset ?? 0)});
-  console.log(JSON.stringify(values.compact?pages.map(({links,images,...body})=>body):pages));
+  const {positionals,values} = parseArgs({allowPositionals:true,options:{offset:{type:'string'},compact:{type:'boolean'},text:{type:'boolean'},scout:{type:'boolean'}}});
+  const pages=await readPages(positionals,{offset:Number(values.offset ?? 0),scout:values.scout});
+  console.log(JSON.stringify(values.scout?scoutPages(pages):values.text?textPages(pages):values.compact?pages.map(({links,images,...body})=>body):pages));
 }

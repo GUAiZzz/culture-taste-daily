@@ -23,7 +23,7 @@ import { verifyTone, assign, useAssignments, prepareDetails, failedWork } from '
 import { nextScanBatch } from './lib/scan-decisions.mjs';
 import { instructions, runWorker, renderSheet } from './lib/desk-worker.mjs';
 import { skipPrevious, identityConflict } from './lib/desk-identity.mjs';
-import { supervise, allowance, makeTask, lastPacket, shouldCollect, codeOf, alternateLane } from './lib/desk-control.mjs';
+import { supervise, allowance, makeTask, lastPacket, shouldCollect, codeOf, alternateLane, reportingPlan } from './lib/desk-control.mjs';
 
 process.umask(0o077);
 const {values}=parseArgs({options:{'workspace-root':{type:'string'}}});
@@ -146,10 +146,15 @@ async function next() {
   }
   if (s.reason?.startsWith('DUPLICATE_')) s.retry=null;
   const assignment=assign(work,s);
+  if (work.task==='story' && !work.repair) {
+    assignment.plan=reportingPlan(s);
+    if (s.reason==='RESELECT_FOR_EVIDENCE') {
+      assignment.excluded=s.failedUrls;
+      assignment.expansion=assign({...work,pool:[],found:[]},s).expansion;
+    }
+  }
   if (work.task==='story' && alternateLane(s)) {
     assignment.alternate_lane=true;
-    assignment.excluded=s.failedUrls;
-    assignment.expansion=assign({...work,pool:[],found:[]},s).expansion;
   }
   return {work:work.task==='story'?skipPrevious(assignment):assignment,state,articles,task:work.task,retained,pages};
 }
@@ -160,6 +165,7 @@ async function edit({work,state,articles,retained,pages}) {
   s.retry={revision:state.revision,dir,selected:work.selected};
   if (task==='story'&&!prior&&!work.repair) work.previews=await prepareDetails(work,state,dir);
   const context={date,task,repo,tone,commit,now:now(),reason:s.reason,previous_attempt_readonly:prior,
+    ...(work.plan?{plan:work.plan}:{}),
     ...(task!=='scan'?{toneInfo}:{}),
     ...(task==='edition'||work.repair?{editorial_readonly:workspace}:{}),
     ...(task==='edition'?{plan_readonly:path.join(ops,'editorial-plan.json')}:{})};

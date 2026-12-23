@@ -3,7 +3,7 @@ import test from 'node:test';
 import { mkdtemp,rm,readdir,stat,symlink } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import { readPages } from '../scripts/desk-read.mjs';
+import { readPages,textPages } from '../scripts/desk-read.mjs';
 import { sha256,readJson } from '../scripts/lib/files.mjs';
 
 const source = 'https://example.org/exhibitions/paper/';
@@ -43,6 +43,11 @@ test('returns bounded editorial text and safe leads, keeps one same-day private 
   assert.deepEqual(page.images,['https://example.org/paper.jpg',source+'large.jpg',source+'small.jpg']);
   const [rest] = await readPages([source],{cwd,request,offset:page.next_offset});
   assert.equal(rest.next_offset,null);
+  const texts=textPages([page,rest]);
+  for (const [i,part] of [page,rest].entries()) {
+    const {images,links,http_status,...expected}=part;
+    assert.deepEqual(texts[i],{ref:sha256(source).slice(0,12),...expected});
+  }
   assert.equal(calls,1);
   const file = path.join(cwd,'reads',sha256(source)+'.json');
   assert.equal((await stat(file)).mode & 0o777,0o600);
@@ -69,6 +74,7 @@ test('denials, redirect targets, walls and non-HTML never receive cache entries'
   assert.equal(pages[0].status,'UNSAFE_TARGET_BLOCKED');
   assert.equal(pages[1].http_status,302);
   assert.ok(pages.every(r=>r.status!=='OK' && !r.text));
+  assert.ok(textPages(pages).every(r=>!r.ref && !r.text));
   assert.deepEqual(await readdir(path.join(cwd,'reads')),[]);
 }));
 

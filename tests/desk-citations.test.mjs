@@ -70,3 +70,41 @@ test('browser time requires a same-URL visible page plus an actual observation',
   assert.deepEqual(await expandCitations(draft(browserSource),dir),
     draft({url,observation:browserSource.observation,browser_verified_at:stamp}));
 });
+
+test('short references resolve exact cached metadata only, and still require a browser observation',async t=>{
+  const {dir,cache,browser}=await fixture(t);
+  const ref=sha256(url).slice(0,12);
+  await save(cache,{...record,publisher:'excluded',actually_read:true,reading_notes:'excluded',substantive:true});
+  assert.deepEqual(await expandCitations(draft({ref}),dir),draft({url,title:record.title,accessed_at:stamp}));
+  const item={ref,url,title:'Chosen title',use_browser_record:true,observation:'Rendered detail'};
+  await assert.rejects(expandCitations(draft(item),dir),/BROWSER_OBSERVATION_REQUIRED/);
+  await save(browser,[page]);
+  assert.deepEqual(await expandCitations(draft(item),dir),draft({
+    url,title:item.title,accessed_at:stamp,observation:item.observation,browser_verified_at:stamp
+  }));
+});
+
+test('short references fail closed on missing, stale, forged, ambiguous or linked records and paths',async t=>{
+  const {dir,cache}=await fixture(t);
+  const ref=sha256(url).slice(0,12);
+  const reject=(fields={})=>assert.rejects(expandCitations(draft({ref,...fields}),dir),/READ_DETAIL_REQUIRED/);
+  await reject();
+  for (const change of [{url:url+'/'},{accessed_at:'2000-01-01T00:00:00+08:00'},{status:'UNAVAILABLE'},{text:''}]) {
+    await save(cache,{...record,...change});
+    await reject();
+  }
+  await save(cache,record);
+  for (const bad of [null,123,ref.toUpperCase(),ref.slice(1),'../'+ref,ref+'.json',cache]) await reject({ref:bad});
+  await reject({url:url+'/'});
+  await reject({from_cache:false});
+  const second=path.join(dir,'reads',ref+'0'.repeat(52)+'.json');
+  await save(second,record);
+  await reject();
+  await rm(cache);
+  await reject();
+  await rm(second);
+  const outside=path.join(dir,'outside.json');
+  await save(outside,record);
+  await symlink(outside,cache);
+  await reject();
+});

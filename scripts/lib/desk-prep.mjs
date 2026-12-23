@@ -46,7 +46,7 @@ export async function prepareDetails(work,state,dir,read=readPages) {
   const approved=new Set(state.source_scan.filter(s=>s.result==='FOUND').flatMap(s=>s.detail_urls));
   const urls=work.selected.filter(s=>approved.has(s.url)).map(s=>s.url).slice(0,5);
   if (!urls.length) return [];
-  const pages=await read(urls,{cwd:dir});
+  const pages=await read(urls,{cwd:dir,scout:true});
   return pages.map(({url,status,title,dates,text,images})=>({url,status,title,dates,
     excerpt:text?.slice(0,340),image_candidates:images?.length??0}));
 }
@@ -58,7 +58,10 @@ export async function failedWork(work,dir,result,status) {
   if (notes || status.idle>0) {
     // Explicitly rejected or repeatedly empty. Rotate to new evidence instead
     // of replaying a reject note as if it were an assignment.
-    const links=(work.selected??[]).map(s=>s.url);
+    // A request to the image service identifies which event actually failed.
+    // Do not throw away an entire untouched assignment after one bad CDN.
+    const attempted=result.proof?.attempted??[];
+    const links=attempted.length?attempted:(work.selected??[]).map(s=>s.url);
     status.failedUrls=[...new Set([...(status.failedUrls??[]),...links])];
     status.retry=null;
     if (notes) result.reason='RESELECT_FOR_EVIDENCE';
