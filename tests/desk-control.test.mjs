@@ -4,7 +4,7 @@ import { mkdtemp, writeFile, rm, symlink } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { readOutput,runWorker } from '../scripts/lib/desk-worker.mjs';
-import { lastPacket,shouldCollect,makeTask,makePacket,supervise,budget,limits } from '../scripts/lib/desk-control.mjs';
+import { lastPacket,shouldCollect,makeTask,makePacket,supervise,budget,limits,allowance } from '../scripts/lib/desk-control.mjs';
 
 function fake() {
   const events=[];
@@ -116,4 +116,15 @@ test('a lost publication response is reconciled using the existing execution rec
   io.authorized=async()=>true;
   io.continue=async()=>({state:'DELIVERED'});
   assert.equal(await supervise(io,s),'DELIVERED');assert.equal(s.turns,0);
+});
+
+test('only verified progress unlocks a limited finishing allowance, never retries or a duplicate packet',()=>{
+  const s={ready:4,revision:15,turns:20,fresh:1400000,output:200000,restarts:12};
+  assert.equal(budget(s),'EDITOR_BUDGET_LIMIT');
+  assert.equal(budget({...s,ready:5}),null);
+  assert.equal(budget({...s,ready:5,output:240000}),'EDITOR_BUDGET_LIMIT');
+  assert.equal(budget({...s,ready:10,turns:40}),'EDITOR_BUDGET_LIMIT');
+  assert.equal(allowance({ready:11}).fresh,2240000);
+  assert.equal(allowance({ready:1000}).output,340000);
+  assert.equal(budget({...s,ready:10,idle:3}),'NO_EDITORIAL_PROGRESS');
 });

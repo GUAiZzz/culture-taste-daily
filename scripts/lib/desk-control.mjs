@@ -1,3 +1,4 @@
+import { identityConflict } from './desk-identity.mjs';
 import { articlePacket } from './daily-packets.mjs';
 import { editorialSourceReport } from './editorial-policy.mjs';
 import { validateScanBatch } from './scan-decisions.mjs';
@@ -28,8 +29,17 @@ export function charge(status,usage={}) {
   status.cached+=cached;
   status.output+=usage.output_tokens??0;
 }
+// A failed submission, a restart or additional scans cannot earn capacity.
+// Reserve room for the second half only after the ledger qualifies five
+// stories. Usage is accumulated from the first worker, even across upgrades.
+export function allowance(status) {
+  const count=Number.isSafeInteger(status.ready)?Math.min(status.ready,10):0;
+  const steps=count<5?0:count-3;
+  return {...limits,fresh:limits.fresh+steps*120000,output:limits.output+steps*20000};
+}
 export function budget(status) {
-  return ['turns','fresh','output'].some(k=>status[k]>=limits[k])?'EDITOR_BUDGET_LIMIT':
+  const cap=allowance(status);
+  return ['turns','fresh','output'].some(k=>status[k]>=cap[k])?'EDITOR_BUDGET_LIMIT':
     status.idle>=limits.idle?'NO_EDITORIAL_PROGRESS':null;
 }
 
@@ -62,6 +72,10 @@ export function makePacket(job,work,{state,policy,commit}) {
     const row=work.stories[0];
     const {article,reads,part}=articlePacket(row,target_date);
     const id=article.story_id;
+    const collision=identityConflict({id,event:article.canonical_event_id,title:article.title,
+      origin_url:row.media.origin_url,external_image_url:row.media.external_image_url},[...(job.articles??[]),...(job.recentlyPublished??[])],job.repair);
+    if (collision) throw new Error(collision);
+    if (job.resume && id!==job.resume.id) throw new Error('STORY_ID_MISMATCH');
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) || (job.repair ? id!==job.repair : state.articles.some(a=>a.story_id===id)))
       throw new Error('STORY_ID_MISMATCH');
     if (job.level!==row.story.level || !(job.categories??[job.category]).includes(row.story.category))
@@ -127,9 +141,12 @@ export async function supervise(io,s) {
       if (['ACCESS_UNCONFIRMED','BUSY','UNKNOWN'].includes(outcome.state)) continue;
       if (outcome.state==='EDITORIAL_WORK' && !s.pending.edition) {
         if (outcome.revision!==s.pending.revision+1) return stop('REVISION_DRIFT');
+        if (Number.isSafeInteger(outcome.ready)) s.ready=outcome.ready;
+        if (Number.isSafeInteger(outcome.reads)) s.reads=outcome.reads;
         s.idle=0;s.reason=null;s.repair=null;s.retry=null;s.revision=outcome.revision;
       } else if (outcome.state==='EDITORIAL_WORK' || outcome.state==='BLOCKED') {
         s.reason=outcome.code??outcome.next?.action??'INCOMPLETE_REVIEW';s.idle++;
+        if (s.reason==='DUPLICATE_CANONICAL_EVENT') s.retry=null;
         if (/^(CHECK_|EDITION_|ARTICLE_|STORY_|SOURCE_SCAN_|BILINGUAL_|WORKSPACE_DRAFT_|INVALID_STORY_|DUPLICATE_CANONICAL_EVENT)/.test(s.reason))
           outcome={state:'EDITORIAL_WORK'};
       }
@@ -147,6 +164,7 @@ export async function supervise(io,s) {
     charge(s,result.usage);
     if (!io.open()) return stop('PUBLICATION_WINDOW_CLOSED');
     if (!result.packet) {
+      if (result.reason?.startsWith('DUPLICATE_')) s.retry=null;
       s.reason=result.reason||'WORKER_EARLY_EXIT';s.idle++;s.restarts++;
       await io.report('RETRY_EDITOR',job.task);
       if (['WORKER_ACCOUNT_LIMIT','WORKER_EXEC_FAILED','WORKER_STATE_WRITE_FAILED'].includes(s.reason)) return stop(s.reason);

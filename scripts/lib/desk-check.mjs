@@ -1,7 +1,26 @@
 import { lstat, mkdir, realpath, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { sha256 } from './files.mjs';
+import { sha256, readJson } from './files.mjs';
+import { validateClosingPalette, validateClosingQuotation, assertClosingPaletteVariation } from './build.mjs';
+import { readdir } from 'node:fs/promises';
+
+export async function checkClosing(packet,policy) {
+  const issueId=packet.target_date;
+  const artDirection=packet.edition.art_direction;
+  const pool=await readJson(policy.closing_quotation_gate.pool);
+  const gate=policy.closing_palette_gate;
+  const dates=(await readdir('src/issues')).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d) && d<issueId).sort()
+    .slice(-gate.comparison_window_issues);
+  const past=await Promise.all(dates.map(async d=>({issueId:d,manifest:await readJson('src/issues/'+d+'/issue-manifest.public.json')})));
+  try {
+    validateClosingPalette({issueId,artDirection,manifestArtDirection:artDirection,gate});
+    assertClosingPaletteVariation([...past,{issueId,manifest:{art_direction:artDirection}}],gate);
+  } catch { throw new Error('EDITION_PALETTE_CONTRAST_OR_REPEAT'); }
+  try { validateClosingQuotation({issueId,artDirection,pool,gate:policy.closing_quotation_gate}); }
+  catch { throw new Error('EDITION_QUOTATION_POOL_MISMATCH'); }
+}
+
 import { makePacket, codeOf } from './desk-control.mjs';
 import { checkObservations, readOutput } from './desk-worker.mjs';
 import { verifyPreviewImages } from './preview-images.mjs';
@@ -19,6 +38,7 @@ export function createCheck(work,context,dir,verify=verifyPreviewImages) {
       if (work.task==='story' && input?.stories?.length===1)
         issues=feedback(input.stories[0],context.state.target_date);
       const packet=makePacket(work,input,context);
+      if (packet.edition) await checkClosing(packet,context.policy);
       if (packet.stories) {
         const row=packet.stories[0];
         await checkObservations(row,dir,proof);
@@ -30,6 +50,7 @@ export function createCheck(work,context,dir,verify=verifyPreviewImages) {
       return result;
     } catch (e) {
       const reason=e.message.startsWith('IMAGE_REPLACEMENT_REQUIRED')?'IMAGE_REPLACEMENT_REQUIRED':codeOf(e);
+      if (reason.startsWith('DUPLICATE_')) issues.push('与本期已收稿选题、图片或官方来源重合。须更换事件，禁止仅改标题、ID、URL 或图注。');
       if (reason==='IMAGE_REPLACEMENT_REQUIRED') issues.push('主图在真实浏览器解码失败。选已核实的同篇备用图，重做图注和图片检查。');
       if (reason==='SEEK_LARGER_OR_REPLACE') issues.push('原图分辨率不足。重新选用核实的更大官方原图。');
       if (reason==='BROWSER_OBSERVATION_REQUIRED') issues.push('本轮浏览器记录时间不符。重新核对原页面，仅实读后使用本轮 verified_at。');
@@ -62,7 +83,8 @@ export async function resumeDraft(previous,dir,day) {
     }
   }
   await writeFile(path.join(dir,'draft.json'),JSON.stringify(draft),{flag:'wx',mode:0o600});
-  return {id:row.article.story_id,checks:feedback(row,day)};
+  return {id:row.article.story_id,checks:feedback(row,day),candidate:{id:row.article.story_id,
+    event:row.article.canonical_event_id,title:row.article.title,origin_url:row.media?.origin_url,external_image_url:row.media?.external_image_url}};
 }
 
 export async function enableDraftChecks(status,read=readOutput) {

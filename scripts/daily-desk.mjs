@@ -21,7 +21,8 @@ import { editionDelivered } from './lib/daily-publish.mjs';
 import { verifyTone, assign, useAssignments, prepareDetails, failedWork } from './lib/desk-prep.mjs';
 import { nextScanBatch } from './lib/scan-decisions.mjs';
 import { instructions, runWorker, renderSheet } from './lib/desk-worker.mjs';
-import { supervise, makeTask, lastPacket, shouldCollect, codeOf } from './lib/desk-control.mjs';
+import { skipPrevious, identityConflict } from './lib/desk-identity.mjs';
+import { supervise, allowance, makeTask, lastPacket, shouldCollect, codeOf } from './lib/desk-control.mjs';
 
 process.umask(0o077);
 const {values}=parseArgs({options:{'workspace-root':{type:'string'}}});
@@ -46,7 +47,7 @@ const temp=async()=>realpath(await mkdtemp(path.join(tmpdir(),'ct-editor-')));
 const ownerFile=path.join(workspace,'.daily-owner.json');
 let owner,toneInfo;
 async function report(phase,task) {
-  s.phase=phase;s.task=task;s.updated_at=now();
+  s.allowance=allowance(s);s.phase=phase;s.task=task;s.updated_at=now();
   s.history.push({at:s.updated_at,phase,task,revision:s.revision,reason:s.reason});
   await persist(status,s);
   console.log(JSON.stringify({date,at:s.updated_at,phase,task,revision:s.revision,reason:s.reason}));
@@ -113,19 +114,29 @@ async function next() {
   const work=makeTask({batch,articles,progress,repair:s.repair});
   if (work.task!=='scan') {
     const plan=await readJson(path.join(ops,'editorial-plan.json'));
-    Object.assign(work,{articles,pool:plan.pool,focus:plan.focus,beats:plan.beats,exploration:plan.exploration,
+    const recentlyPublished=[];
+    for (const d of [...new Set(plan.history.filter(r=>r.window==='prior_two').map(r=>r.date))]) {
+      if (!/^\d{4}-\d\d-\d\d$/.test(d)) throw new Error('INVALID_PRIOR_ISSUE_DATE');
+      const past=await readJson('src/issues/'+d+'/issue-manifest.public.json');
+      for (const row of past.stories) recentlyPublished.push({id:row.id,title:row.title,
+        origin_url:row.media?.origin_url,external_image_url:row.media?.external_image_url});
+    }
+    Object.assign(work,{articles,recentlyPublished,pool:plan.pool,focus:plan.focus,beats:plan.beats,exploration:plan.exploration,
       found:state.source_scan.filter(r=>r.result==='FOUND'),previous:plan.history.map(({id,date,angle,category})=>({id,date,angle,category}))});
   }
-  return {work:assign(work,s),state,articles,task:work.task};
+  if (s.reason?.startsWith('DUPLICATE_')) s.retry=null;
+  const assignment=assign(work,s);
+  return {work:work.task==='story'?skipPrevious(assignment):assignment,state,articles,task:work.task};
 }
 async function edit({work,state,articles}) {
   const {task}=work;
   const dir=await temp();
-  const prior=s.retry?.revision===state.revision?s.retry.dir:undefined;
+  const prior=!s.reason?.startsWith('DUPLICATE_')&&s.retry?.revision===state.revision?s.retry.dir:undefined;
   s.retry={revision:state.revision,dir,selected:work.selected};
   if (task==='story'&&!prior&&!work.repair) work.previews=await prepareDetails(work,state,dir);
   const context={date,task,repo,tone,commit,now:now(),reason:s.reason,previous_attempt_readonly:prior,
-    ...(task!=='scan'?{toneInfo,editorial_readonly:workspace}:{}),
+    ...(task!=='scan'?{toneInfo}:{}),
+    ...(task==='edition'||work.repair?{editorial_readonly:workspace}:{}),
     ...(task==='edition'?{plan_readonly:path.join(ops,'editorial-plan.json')}:{})};
   const images=[];
   if (task==='story') {
@@ -133,7 +144,13 @@ async function edit({work,state,articles}) {
     await writeFile(path.join(dir,'fallback.png'),image,{flag:'wx'});
     await writeFile(path.join(dir,'fallback.json'),JSON.stringify(evidence),{flag:'wx'});
     const saved=await resumeDraft(prior,dir,date);
-    if (saved) {work.resume=saved;work.repair=saved.id;}
+    if (saved) {
+      if (identityConflict(saved.candidate,articles,work.repair)) {
+        s.retry=null;
+        return {reason:'DUPLICATE_EVENT'};
+      }
+      work.resume=saved;
+    }
   }
   if (task==='edition') {
     const image=path.join(dir,'final.jpg');
@@ -144,7 +161,7 @@ async function edit({work,state,articles}) {
   await writeFile(path.join(dir,'input.json'),JSON.stringify(work),{flag:'wx'});
   const prompt=await instructions(task,context);
   const check=createCheck(work,{state,policy,commit},dir);
-  const result=await runWorker({task,dir,prompt,date,images,check,minutes:task==='scan'?5:17,
+  const result=await runWorker({task,dir,prompt,date,images,check,work,minutes:task==='scan'?5:17,
     onStart:async pid=>{s.worker_pid=pid;await persist(status,s);}});
   delete s.worker_pid;
   if (!result.packet) return failedWork(work,dir,result,s);
@@ -179,6 +196,10 @@ async function main() {
   toneInfo=await verifyTone(repo,tone);
   await useAssignments(s);
   await enableDraftChecks(s);
+  if (await exists(path.join(workspace,'state.json'))) {
+    const {progress}=await snapshot();
+    s.ready=progress.source_ready_for_package;s.reads=progress.qualifying_read_sources;
+  } else s.ready=0;
   if (identity.dirty && identity.branch!=='automation/culture-taste-'+date) throw new Error('PROTECT_DIRTY_WORKTREE');
   if (identity.branch!==PREVIEW_BASE && !/^automation\/culture-taste-\d{4}-\d\d-\d\d$/.test(identity.branch))
     throw new Error('UNEXPECTED_DESK_BRANCH');
