@@ -24,7 +24,7 @@ import { verifyTone, assign, useAssignments, prepareDetails, failedWork } from '
 import { nextScanBatch } from './lib/scan-decisions.mjs';
 import { instructions, runWorker, renderSheet } from './lib/desk-worker.mjs';
 import { skipPrevious, identityConflict } from './lib/desk-identity.mjs';
-import { supervise, allowance, makeTask, lastPacket, shouldCollect, codeOf, alternateLane, reportingPlan } from './lib/desk-control.mjs';
+import { supervise, allowance, makeTask, lastPacket, shouldCollect, codeOf, alternateLane, reportingPlan, automaticRestarts } from './lib/desk-control.mjs';
 
 process.umask(0o077);
 const {values}=parseArgs({options:{'workspace-root':{type:'string'}}});
@@ -51,6 +51,7 @@ let owner,toneInfo;
 async function report(phase,task) {
   s.allowance=allowance(s);s.phase=phase;s.task=task;s.updated_at=now();
   s.history.push({at:s.updated_at,phase,task,revision:s.revision,reason:s.reason});
+  s.automatic_restarts=automaticRestarts(s.history);
   await persist(status,s);
   console.log(JSON.stringify({date,at:s.updated_at,phase,task,revision:s.revision,reason:s.reason}));
 }

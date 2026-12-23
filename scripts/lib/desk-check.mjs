@@ -24,7 +24,7 @@ export async function checkClosing(packet,policy) {
 import { makePacket, codeOf } from './desk-control.mjs';
 import { checkObservations, readOutput } from './desk-worker.mjs';
 import { verifyPreviewImages } from './preview-images.mjs';
-import { feedback } from './desk-feedback.mjs';
+import { feedback,replacementIssues } from './desk-feedback.mjs';
 import { pageGaps } from './desk-health.mjs';
 
 export function editionObservations(required=[],observations=[],proof) {
@@ -47,8 +47,12 @@ export function createCheck(work,context,dir,verify=verifyPreviewImages) {
     if (approved.has(hash)) return approved.get(hash);
     let issues=[];
     try {
-      if (work.task==='story' && input?.stories?.length===1)
-        issues=feedback(input.stories[0],context.state.target_date);
+      if (work.task==='story' && input?.stories?.length===1) {
+        const row=input.stories[0];
+        const blocked=replacementIssues(row,work.replace);
+        issues=[...blocked,...feedback(row,context.state.target_date)];
+        if (blocked.length) throw new Error('SOURCE_REPLACEMENT_REQUIRED');
+      }
       const packet=makePacket(work,input,context);
       if (packet.edition) {
         await checkClosing(packet,context.policy);
@@ -57,7 +61,6 @@ export function createCheck(work,context,dir,verify=verifyPreviewImages) {
       }
       if (packet.stories) {
         const row=packet.stories[0];
-        if (row.sources.some(source=>work.replace?.includes(source.url))) throw new Error('SOURCE_REPLACEMENT_REQUIRED');
         await checkObservations(row,dir,proof,context.retained);
         const [[image],gaps]=await Promise.all([
           verify([{id:row.article.story_id,external_image_url:row.media.external_image_url}]),pageGaps(row.sources)
@@ -78,6 +81,8 @@ export function createCheck(work,context,dir,verify=verifyPreviewImages) {
       if (reason==='BROWSER_OBSERVATION_REQUIRED') issues.push('本轮浏览器记录时间不符。重新核对原页面，仅实读后使用本轮 verified_at。');
       if (reason==='READ_DETAIL_REQUIRED') issues.push('请按实读缓存的精确 URL 填写，使用 from_cache:true 自动带入读取时间。');
       if (e.sourceIndex) issues.unshift('核对第 '+e.sourceIndex+' 条来源。');
+      if (reason==='IMAGE_INSPECTION_MISSING') issues.unshift((e.imageIndex?'第 '+e.imageIndex+' 张备用图':'主图')+
+        '缺少本轮图版核验。按同一组出处和图片地址重新核图，确认 eligible 和 cell 后实看。');
       return {ok:false,reason,issues:issues.slice(0,24)};
     }
   };
