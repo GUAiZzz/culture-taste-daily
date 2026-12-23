@@ -17,6 +17,7 @@ import { allowNewWrite } from './lib/daily-control.mjs';
 import { readEditorialWorkspace, editorialWorkspaceStatus, externalWorkspacePath, workspaceTimestamp } from './lib/editorial-workspace.mjs';
 import { verifyPreviewImages } from './lib/preview-images.mjs';
 import { editionDelivered } from './lib/daily-publish.mjs';
+import { verifyTone, assign, useAssignments, prepareDetails, failedWork } from './lib/desk-prep.mjs';
 import { nextScanBatch } from './lib/scan-decisions.mjs';
 import { instructions, runWorker, checkObservations, renderSheet } from './lib/desk-worker.mjs';
 import { supervise, makeTask, makePacket, lastPacket, shouldCollect, codeOf } from './lib/desk-control.mjs';
@@ -42,7 +43,7 @@ const s=await optional(status)??{date,started_at:now(),turns:0,cached:0,fresh:0,
 const open=()=>allowNewWrite(date);
 const temp=async()=>realpath(await mkdtemp(path.join(tmpdir(),'ct-editor-')));
 const ownerFile=path.join(workspace,'.daily-owner.json');
-let owner;
+let owner,toneInfo;
 async function report(phase,task) {
   s.phase=phase;s.task=task;s.updated_at=now();
   s.history.push({at:s.updated_at,phase,task,revision:s.revision,reason:s.reason});
@@ -114,15 +115,17 @@ async function next() {
     Object.assign(work,{articles,pool:plan.pool,focus:plan.focus,beats:plan.beats,exploration:plan.exploration,
       found:state.source_scan.filter(r=>r.result==='FOUND'),previous:plan.history.map(({id,date,angle,category})=>({id,date,angle,category}))});
   }
-  return {work,state,articles,task:work.task};
+  return {work:assign(work,s),state,articles,task:work.task};
 }
 async function edit({work,state,articles}) {
   const {task}=work;
   const dir=await temp();
   const prior=s.retry?.revision===state.revision?s.retry.dir:undefined;
-  s.retry={revision:state.revision,dir};
+  s.retry={revision:state.revision,dir,selected:work.selected};
+  if (task==='story'&&!prior&&!work.repair) work.previews=await prepareDetails(work,state,dir);
   const context={date,task,repo,tone,commit,now:now(),reason:s.reason,previous_attempt_readonly:prior,
-    ...(task!=='scan'?{editorial_readonly:workspace,plan_readonly:path.join(ops,'editorial-plan.json')}:{})};
+    ...(task!=='scan'?{toneInfo,editorial_readonly:workspace}:{}),
+    ...(task==='edition'?{plan_readonly:path.join(ops,'editorial-plan.json')}:{})};
   const images=[];
   if (task==='edition') {
     const image=path.join(dir,'final.jpg');
@@ -135,7 +138,7 @@ async function edit({work,state,articles}) {
   const result=await runWorker({task,dir,prompt,date,images,minutes:task==='scan'?5:17,
     onStart:async pid=>{s.worker_pid=pid;await persist(status,s);}});
   delete s.worker_pid;
-  if (!result.packet) return result;
+  if (!result.packet) return failedWork(work,dir,result,s);
   try {
     const packet=makePacket(work,result.packet,{state,policy,commit});
     if (packet.stories) {
@@ -172,7 +175,8 @@ async function verify(outcome) {
     && editionDelivered(live,date,outcome.sha,manifest.stories,record);
 }
 async function main() {
-  if (git(['rev-parse','HEAD'],tone)!==commit || git(['status','--porcelain'],tone)) throw new Error('TONE_PIN');
+  toneInfo=await verifyTone(repo,tone);
+  await useAssignments(s);
   if (identity.dirty && identity.branch!=='automation/culture-taste-'+date) throw new Error('PROTECT_DIRTY_WORKTREE');
   if (identity.branch!==PREVIEW_BASE && !/^automation\/culture-taste-\d{4}-\d\d-\d\d$/.test(identity.branch))
     throw new Error('UNEXPECTED_DESK_BRANCH');
