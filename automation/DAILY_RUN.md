@@ -2,7 +2,7 @@
 
 Status: `AUTHORIZED DAILY PREVIEW / PRODUCTION DISABLED`
 
-The owner's 2026-10-27 reliability instruction is implemented in [Editorial operations](../docs/EDITORIAL_OPERATIONS.md). Start the one daily run using `daily:run` in [Daily recovery](DAILY_RECOVERY.md). It invokes `daily:cycle` and the online state check. Resume its persisted article/source plan; do not restart an unchanged inventory of old PRs. The current-day issue takes priority over the historical queue. Read `docs/READING_SYSTEM.md` and A3; the shared renderer owns the stable UI and required `reading_system_contract` check.
+The owner's 2026-10-27 reliability instruction is implemented in [Editorial operations](../docs/EDITORIAL_OPERATIONS.md). Start the one daily run through the passive `scripts/daily-desk.mjs` supervisor, which invokes `daily:run` in [Daily recovery](DAILY_RECOVERY.md). It invokes `daily:cycle` and the online state check. Resume its persisted article/source plan; do not restart an unchanged inventory of old PRs. The current-day issue takes priority over the historical queue. Read `docs/READING_SYSTEM.md` and A3; the shared renderer owns the stable UI and required `reading_system_contract` check.
 
 For the owner-authorized 26-date historical supplement queue, additionally read `docs/HISTORICAL_SUPPLEMENTS.md` and its fixed authorization record. Use the explicit supplement path; ordinary daily date/scope checks remain in force.
 
