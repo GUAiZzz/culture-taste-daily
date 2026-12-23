@@ -34,8 +34,22 @@ export function charge(status,usage={}) {
 // stories. Usage is accumulated from the first worker, even across upgrades.
 export function allowance(status) {
   const count=Number.isSafeInteger(status.ready)?Math.min(status.ready,10):0;
+  // Hold back one compact reporting turn for each subsequent missing
+  // article plus the final review. This never increases the daily ceiling.
+  if (count>=7) {
+    const later=Math.max(0,9-count);
+    return {...limits,fresh:2240000-(count<10?80000:0)-later*80000,
+      output:340000-(count<10?20000:0)-later*14000};
+  }
   const steps=count<5?0:count-3;
   return {...limits,fresh:limits.fresh+steps*120000,output:limits.output+steps*20000};
+}
+export function reportingPlan(s) {
+  const end=allowance({ready:10});
+  const left=Math.max(1,10-s.ready);
+  const share=(field,review)=>Math.max(0,Math.floor((end[field]-s[field]-review)/left));
+  return {remaining_stories:left,input_target:Math.min(80000,share('fresh',80000)),
+    output_target:Math.min(14000,share('output',20000))};
 }
 // Distinguish an already rejected duplicate from actually exhausting three
 // different assignments. Permit one alternate lane, without clearing idle
