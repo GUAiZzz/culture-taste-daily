@@ -70,6 +70,13 @@ export function budget(status) {
     status.idle>=limits.idle && !alternateLane(status)?'NO_EDITORIAL_PROGRESS':null;
 }
 
+// A rejection is not necessarily a retry: a cap, terminal blocker or a
+// separate human-initiated relaunch can intervene. Count observed handoffs.
+export function automaticRestarts(history) {
+  return history.filter((h,i)=>h.phase==='EDITING' && history[i-1]?.phase==='RETRY_EDITOR'
+    && history[i-1].revision===h.revision && history[i-1].task===h.task).length;
+}
+
 export function makeTask({batch,articles,progress,repair,substitute}) {
   if (batch.length) return {task:'scan',batch};
   if (progress.checked_scan_records!==99) throw new Error('INCOMPLETE_DISCOVERY');
@@ -150,7 +157,7 @@ export async function supervise(io,s) {
   for (;;) {
     if (outcome.state==='DELIVERED') {
       if (!await io.verify(outcome)) return stop('UNVERIFIED_DELIVERY');
-      s.pending=null;s.reason=null;
+      s.pending=null;s.reason=null;s.next_action=null;
       s.release={sha:outcome.sha,artifact:outcome.artifact,routes:outcome.routes,pr:outcome.pr};
       return stop('DELIVERED');
     }
@@ -173,6 +180,7 @@ export async function supervise(io,s) {
       s.repair=outcome.stories[0];s.reason=outcome.code;s.retry=null;s.substitute=null;
     } else if (outcome.state!=='EDITORIAL_WORK') return stop(outcome.code||outcome.state);
     if (outcome.next?.action==='REPAIR_PUBLIC_PACKAGE' || await io.packaged()) return stop('PROTECT_EXISTING_PACKAGE');
+    if (outcome.next?.action) s.next_action=outcome.next.action;
     if (s.pending) {
       // Reissue the identical edit across the workspace/sidecar crash window.
       // For an edition, start() first reconciled any existing release.
@@ -182,6 +190,7 @@ export async function supervise(io,s) {
         if (outcome.revision!==s.pending.revision+1) return stop('REVISION_DRIFT');
         if (Number.isSafeInteger(outcome.ready)) s.ready=outcome.ready;
         if (Number.isSafeInteger(outcome.reads)) s.reads=outcome.reads;
+        s.next_action=outcome.next?.action??null;
         s.idle=0;s.reason=null;s.repair=null;s.replace=null;s.retry=null;s.substitute=null;s.revision=outcome.revision;
       } else if (outcome.state==='EDITORIAL_WORK' || outcome.state==='BLOCKED') {
         s.reason=outcome.code??outcome.next?.action??'INCOMPLETE_REVIEW';s.idle++;
@@ -199,6 +208,8 @@ export async function supervise(io,s) {
     if (!io.open()) return stop('PUBLICATION_WINDOW_CLOSED');
     // report durably saves this reservation BEFORE any worker can start.
     if (s.finish) reserveFinish(s,job);
+    s.next_action=job.task==='edition'?'COMPLETE_EDITION_REVIEW':job.work?.repair?'REPAIR_STORY':
+      job.work?.substitute?'REPLACE_STORY':job.task==='story'?'COMPLETE_STORY':'COMPLETE_REQUIRED_SOURCE_SCAN';
     await io.report('EDITING',job.task);
     let result;
     try {result=await io.edit(job);}

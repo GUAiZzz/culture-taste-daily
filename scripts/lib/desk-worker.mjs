@@ -47,7 +47,8 @@ async function service(dir,date,proof,stop,check,work) {
       try {
         if (type==='check') {
           const {ok,reason,issues}=await check(input,proof);
-          if (ok) stop.approved=input;
+          stop.approved=ok?input:undefined;
+          stop.lastRejected=!ok && /^[A-Z][A-Z0-9_]{2,100}$/.test(reason)?reason:undefined;
           await write(dir,key+'.reply.json',JSON.stringify({ok,reason,issues,hash:sha256(JSON.stringify(input))}));
           continue;
         }
@@ -136,6 +137,7 @@ export async function runWorker({task,dir,prompt,date,images=[],minutes,check,wo
   // An editor may terminate between a successful preflight and its local
   // rename. Preserve only the exact bytes checked in this supervisor.
   if (!packet && stop.approved && failure!=='WORKER_STATE_WRITE_FAILED') packet=stop.approved;
+  if (!packet && stop.lastRejected && failure==='WORKER_EARLY_EXIT') failure=stop.lastRejected;
   return {packet,usage,commands,proof,reason:failure??code,finished_at:workspaceTimestamp()};
 }
 
@@ -150,9 +152,9 @@ export async function checkObservations(row,dir,proof,retained) {
     if (s.browser_verified_at && proof.browser.get(s.url)!==s.browser_verified_at)
       throw Object.assign(new Error('BROWSER_OBSERVATION_REQUIRED'),{sourceIndex:i+1});
   }
-  for (const m of [row.media,...(row.media_backups??[])])
+  for (const [i,m] of [row.media,...(row.media_backups??[])].entries())
     if (!proof.sheets.some(s=>s.origin_url===m.origin_url && s.external_image_url===m.external_image_url))
-      throw new Error('IMAGE_INSPECTION_MISSING');
+      throw Object.assign(new Error('IMAGE_INSPECTION_MISSING'),{imageIndex:i});
 }
 
 export async function instructions(task,context) {

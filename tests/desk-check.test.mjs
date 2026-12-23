@@ -62,3 +62,50 @@ test('the desk reuses the actual build checks before approving edition colors or
   art_direction.closing_palette.foreground=art_direction.closing_palette.background;
   await assert.rejects(checkClosing(packet,policy),/PALETTE_CONTRAST/);
 });
+
+import { replacementIssues } from '../scripts/lib/desk-feedback.mjs';
+import { checkObservations } from '../scripts/lib/desk-worker.mjs';
+import { automaticRestarts,supervise } from '../scripts/lib/desk-control.mjs';
+test('local rejection preserves all five challenges and the supervisor still independently rejects a changed assignment file',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-23T12:00:00+08:00')});
+  const dir=await scratch();
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const url='https://example.org/old';
+  const row={sources:[{url:'https://example.org/fresh'},{url}],media_backups:[{origin_url:url}]};
+  const issues=replacementIssues(row,[url]);
+  assert.match(issues[0],/第 2 条来源/);assert.match(issues[0],/第 1 张备用图/);
+  assert.ok(!issues[0].includes(url));
+  const job={task:'story',replace:[url]};
+  const input={stories:[row]};
+  const check=createCheck(job,{state:{target_date:'2026-12-23'}},dir);
+  const client=path.resolve('scripts/desk-submit.mjs');
+  await writeFile(path.join(dir,'input.json'),JSON.stringify(job));
+  await writeFile(path.join(dir,'draft.json'),JSON.stringify(input));
+  const bin=path.join(dir,'fixture');
+  await writeFile(bin,'#!/bin/sh\ncat >/dev/null\nnode "'+client+'" > reply || test $? -eq 2 || exit 4\n'+
+    'grep -q \'"remaining":5\' reply || exit 5\ntest ! -e check-1.json || exit 6\n'+
+    'echo \'{}\' > input.json\nnode "'+client+'" || test $? -eq 2 || exit 7\n',{mode:0o700});
+  const result=await runWorker({bin,dir,task:'story',date:'2026-12-23',minutes:1,check,prompt:'test',work:job});
+  assert.equal(result.packet,undefined);
+  assert.equal(result.reason,'SOURCE_REPLACEMENT_REQUIRED');
+  const response=JSON.parse(await readFile(path.join(dir,'check-1.reply.json')));
+  assert.equal(response.ok,false);assert.equal(response.issues[0],issues[0]);
+});
+test('missing backup diagnostics identify the exact inspection with no page content',async()=>{
+  const primary={origin_url:'https://example.org/work',external_image_url:'https://example.org/main.jpg'};
+  const second={...primary,external_image_url:'https://example.org/second.jpg'};
+  await assert.rejects(checkObservations({sources:[],media:primary,media_backups:[second]},'/absent',{sheets:[primary]}),
+    e=>e.message==='IMAGE_INSPECTION_MISSING'&&e.imageIndex===1);
+});
+test('a blocked review reports the next required action without counting a relaunch as automatic recovery',async()=>{
+  const s={ready:9,turns:20,idle:0,fresh:2150000,output:300000,cached:0,history:[]};
+  const io={start:async()=>({state:'EDITORIAL_WORK'}),open:()=>true,packaged:async()=>false,
+    report:async(phase,task)=>s.history.push({phase,task}),next:async()=>({task:'story'}),
+    edit:async()=>({packet:{},usage:{input_tokens:100000}}),stage:async()=>({revision:16}),
+    submit:async()=>({state:'EDITORIAL_WORK',ready:10,revision:17,next:{action:'COMPLETE_EDITION_REVIEW'}})};
+  assert.equal(await supervise(io,s),'EDITOR_BUDGET_LIMIT');
+  assert.equal(s.next_action,'COMPLETE_EDITION_REVIEW');
+  const retry={phase:'RETRY_EDITOR',revision:4,task:'story'},start={...retry,phase:'EDITING'};
+  assert.equal(automaticRestarts([retry,start,retry,{phase:'RECONCILING'},start,retry]),1);
+  assert.equal(automaticRestarts([retry,{...start,revision:5},retry,{...start,task:'edition'}]),0);
+});

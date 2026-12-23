@@ -8,6 +8,19 @@ const publicUrl = v => text(v) && isAllowedHealthUrl(v) && !new URL(v).port;
 const captions = ['alt','altEn','caption','captionEn'];
 const sameDay = (stamp,date,now) => validEditorialTimestamp(stamp,now) && stamp.startsWith(date+'T');
 
+// Never echo URLs from a worker. Recompute positions after every edit,
+// including when a blocked URL moves to a different citation or backup.
+export function replacementIssues(row,replace) {
+  if (!Array.isArray(replace)||!replace.length) return [];
+  const rejected=new Set(replace),positions=[];
+  if (Array.isArray(row?.sources)) for(const [i,source] of row.sources.entries())
+    if (rejected.has(source?.url)) positions.push('第 '+(i+1)+' 条来源');
+  if (rejected.has(row?.media?.origin_url)) positions.push('主图出处');
+  if (Array.isArray(row?.media_backups)) for (const [i,image] of row.media_backups.entries())
+    if (rejected.has(image?.origin_url)) positions.push('第 '+(i+1)+' 张备用图出处');
+  return positions.length?['需替换的旧网址仍在'+positions.join('、')+'。请用新的实读依据，核对正文、图注和官方出处，保持至少十条有效来源。']:[];
+}
+
 // Private, one-based diagnostics only. No input values are echoed, no evidence
 // is created, and a clean result never replaces the independent submission gates.
 export function feedback(row,date,now=new Date()) {
