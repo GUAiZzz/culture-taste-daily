@@ -119,3 +119,12 @@
 }
 @media(prefers-reduced-motion:reduce){.home-full-directory .directory-chevron{transition:none}}
 @media(forced-colors:active){.home-bookmarks,.home-further-signals,.home-read-back,.home-quiet-quote{--home-line:CanvasText!important}.home-photo,.signal-entry .signal-photo,.bookmark-number{background:Canvas!important;border:1px solid CanvasText;color:CanvasText}.home-photo-fallback{color:CanvasText}}
+.christmas-special-entry{display:flex;align-items:center;gap:18px;max-width:950px;margin:20px auto 0;padding:12px 18px 12px 12px;background:#173b30;color:#fff2dc!important;text-decoration:none;border:1px solid #476758;border-radius:12px}
+.christmas-special-entry img{display:block;flex:none;width:78px;height:78px;object-fit:cover;object-position:center 72%;border-radius:7px}
+.christmas-special-copy{display:grid;gap:2px;text-align:left;line-height:1.4}
+.christmas-special-copy small{font-size:10px;letter-spacing:.13em;color:#eac294}
+.christmas-special-copy strong{font-family:Songti SC,STSong,Georgia,serif;font-size:22px}
+.christmas-special-copy>span{font-size:12px;color:#e5e2d0}
+.christmas-special-entry:hover{border-color:#e1b983}
+.christmas-special-entry:focus-visible{outline:3px solid #d98264;outline-offset:4px}
+@media(max-width:700px){.christmas-special-entry{margin:14px 20px 0;gap:14px;padding:10px}.christmas-special-entry img{width:64px;height:64px}.christmas-special-copy strong{font-size:19px}}

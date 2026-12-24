@@ -10,6 +10,10 @@ import { renderFurtherSignals, renderReadBack, renderHomeQuote } from './lower-h
 const internal = (href, content, classes = '', attributes = '') => `<a data-internal href="${esc(href)}"${classes ? ` class="${classes}"` : ''}${attributes ? ` ${attributes}` : ''}>${content}</a>`;
 const external = (href, content, attributes = '') => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"${attributes ? ` ${attributes}` : ''}>${content}</a>`;
 const number = n => String(n).padStart(2, '0');
+export function christmasSpecialMarkup(date) {
+  if(date!=='2026-12-24')return '';
+  return internal('/assets/specials/christmas-eve-2026/',`<img src="/assets/specials/christmas-eve-2026/cover.jpg" alt=""><span class="christmas-special-copy"><small>24 DECEMBER · SPECIAL</small><strong>${pair('平安夜，灯亮着','A Little More Christmas')}</strong><span>${pair('五个节日故事，送给今晚 ↗','Five festive stories for tonight ↗')}</span></span>`,'christmas-special-entry');
+}
 const storyHref = (story, from = 'issue') => `${story.url}?from=${from}`;
 const pair = (zh, en, html = false) => `<${html ? 'div' : 'span'} data-locale-variant="zh">${html ? zh : esc(zh)}</${html ? 'div' : 'span'}><${html ? 'div' : 'span'} data-locale-variant="en" lang="en">${html ? en : esc(en)}</${html ? 'div' : 'span'}>`;
 const attrs = (name, zh, en) => `${name}="${esc(zh)}" data-l10n-${name}-zh="${esc(zh)}" data-l10n-${name}-en="${esc(en)}"`;
@@ -144,7 +148,8 @@ export async function buildReadingSystem({repoRoot,outDir,validatedIssues,public
   async function page(url,html){const file=url==='/'?'index.html':url.slice(1)+'index.html',depth=url==='/'?0:url.split('/').filter(Boolean).length,prefix=depth?'../'.repeat(depth):'./';html=normalizeHtml(html).replace(/(href|src)="\/rooms\/([^"]+)"/g,(_,attribute,name)=>`${attribute}="/rooms/${name}${revisions[name]?'?v='+revisions[name]:''}"`).replace(/(href|src)="\/(?!\/)([^"]*)"/g,(_,attribute,value)=>`${attribute}="${prefix}${value}"`);await mkdir(path.dirname(path.join(outDir,file)),{recursive:true});await writeFile(path.join(outDir,file),html);routes.push(url);}
   function intro(issue){return `<section class="issue-intro issue-heading"><div class="hero-copy"><p class="eyebrow">${dateLabel(issue.date)} · ${pair(`${issue.stories.length} 篇${issue.preview||issue.manifest?.visibility==='published_preview'?'':'正式'}文章`,`${issue.stories.length} stories`)}</p><h1>${pair(issue.title,issue.en)}</h1><p class="issue-position">${pair(issue.position,issue.locale?.positionEn||issue.en)}</p></div></section>`;}
   const living=await livingEditionMarkup({repoRoot,issue:latest,variant:process.env.CT_LIVING_EDITION||'space'});
-  await page('/',shell('最新一期',`${living}${renderFurtherSignals(latest)}${renderReadBack(issues.slice(0,-1).reverse().slice(0,3))}`,{titleEn:'Latest edition'}));
+  const christmasSpecial=christmasSpecialMarkup(latest.date);
+  await page('/',shell('最新一期',`${christmasSpecial}${living}${renderFurtherSignals(latest)}${renderReadBack(issues.slice(0,-1).reverse().slice(0,3))}`,{titleEn:'Latest edition'}));
   for(const issue of issues){
     const toc=`<nav class="issue-toc" id="issue-contents" ${attrs('aria-label','本期目录','Edition contents')}><details class="issue-toc-disclosure ct-details"><summary><strong>${pair('本期目录','Contents')}</strong><span>${pair(`${issue.stories.length} 篇`,`${issue.stories.length} stories`)}</span></summary><div class="issue-toc-list">${issue.stories.map(story=>`<a href="#story-${story.id}"><span>${number(story.index+1)}</span><span>${storyTitle(story)}</span><small>${category(story.category)}</small></a>`).join('')}</div></details></nav>`;
     const articles=issue.stories.map(story=>`<article class="issue-story" id="story-${story.id}" data-story-category="${story.category}"><header class="article-header"><p class="eyebrow">${number(story.index+1)} · ${category(story.category)}</p><h2 class="title-zh">${esc(story.title)}</h2><h2 class="title-en" lang="en">${esc(story.english.title)}</h2></header>${mainFigure(story)}${languageBodies(story,{issue:true})}${storyActions(story,{issue:true})}</article>`).join('');
