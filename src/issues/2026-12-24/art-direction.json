@@ -1,0 +1,27 @@
+{
+  "dominant_mood": "冬日的清醒与一点活泼：让一条线加速，也让一张绢慢下来。",
+  "background_logic": "封面上方用浅纸给刊头留白，下方深蓝接住红色动线和半透明蓝圆。",
+  "palette_logic": "深蓝与浅纸承载文字，红色来自球鞋的首发配色，蓝色圆回应馆方公布的绢本作品。",
+  "type_scale_logic": "中文刊名占据封面上方，英文斜体和地名退后一层；日期与杂志名在顶栏两端。",
+  "image_behavior": "保留官方原图与原文来源；示意图、作品图和现场摄影在双语图注里明确区分。",
+  "page_density_and_tempo": "球鞋开场后切到古物，再去看米兰街头；音乐节、笔、服装、展览和唱片交错，最后留给松饼与孩子的动作。",
+  "core_visual_action": "一条红色速度线斜向穿过浅色的弧面，与一组蓝色半透明圆相遇。",
+  "cover_composition": "浅纸刊头居上；深蓝底上放红色速度线和叠合的蓝圆，所有图形均为原创静态矢量。",
+  "desktop_interaction_mechanic": "沿用共享目录、单篇导航和来源链接，让读者从图注回到作品原文。",
+  "behance_viewing_arc": "从 Luka 的一步转向绢上的手绘圆，再走到立川一摞可以被翻动的松饼。",
+  "mobile_translation": "封面完整缩放，正文单列，配图与双语图注保持相邻。",
+  "mobbin_usability_constraint": "沿用共享阅读系统的键盘、焦点、减少动态及无脚本阅读路径，发布时以完整验收确认。",
+  "quiet_ending": "把最后一块松饼放回那一摞。",
+  "closing_quotation": {
+    "id": "ct-en-006",
+    "language": "en",
+    "text": "Culture lives where an object finds its public.",
+    "credit": "Culture & Taste Editorial"
+  },
+  "closing_palette": {
+    "background": "#182C47",
+    "foreground": "#F2E8D7",
+    "accent": "#F5A96E",
+    "rationale": "深蓝呼应封面的底色，浅纸文字保持清晰，暖橙作为少量标记。"
+  }
+}
