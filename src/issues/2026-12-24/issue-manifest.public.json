@@ -1,0 +1,1065 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-24",
+  "publication_date": "2026-12-24",
+  "visibility": "published_preview",
+  "timezone": "Asia/Shanghai",
+  "candidate_created_at": "2026-12-24T11:00:56.307+08:00",
+  "research_locked_at": "2026-12-24T13:27:53.813+08:00",
+  "content_locked_at": "2026-12-24T13:27:53.813+08:00",
+  "status": "BLOCKED",
+  "media_required": true,
+  "contract": {
+    "repository": "GUAiZzz/culture-taste-daily",
+    "path": "docs/PRODUCTION_CONTRACT_V3.md",
+    "commit": "83982d543bb845819b3412cd5b10b273ec3fcf25",
+    "activation_commit": "da3842bcd72b6966a35826a38b737f12c9042667"
+  },
+  "core_version": "v2",
+  "content_lock": {
+    "status": "locked",
+    "sha256": "aced2236546909f72712f719f45314de289ab8ec89ec9a90bd0c8b7e5e59e151",
+    "locked_at": "2026-12-24T13:27:53.813+08:00"
+  },
+  "source_hashes": {
+    "content_sha256": "aced2236546909f72712f719f45314de289ab8ec89ec9a90bd0c8b7e5e59e151",
+    "art_direction_sha256": "4d5ff1de46765a15f504488a3c8e4a29f6e66616af863905577cd6b2e613e61b",
+    "issue_style_sha256": "ed089ec9e2877dd687df534ec0249bd1a97e4c9c8a0885b2292bc548aad653e1"
+  },
+  "harrytone": {
+    "repository": "GUAiZzz/harry-tone",
+    "branch": "main",
+    "commit": "13cd6b7046bd81be396810d2923f3a5dc818e93f",
+    "loaded_at": "2026-12-24T13:25:45+08:00"
+  },
+  "language_mode": "zh-CN_full__en_title_deck_abstract",
+  "editorial_position": "从一双鞋、一只表和一张画出发，看作品怎样进入真实的使用、观看与相聚。新消息要交代清楚，旧故事也要放回它自己的时间。",
+  "art_direction": {
+    "dominant_mood": "冬日的清醒与一点活泼：让一条线加速，也让一张绢慢下来。",
+    "background_logic": "封面上方用浅纸给刊头留白，下方深蓝接住红色动线和半透明蓝圆。",
+    "palette_logic": "深蓝与浅纸承载文字，红色来自球鞋的首发配色，蓝色圆回应馆方公布的绢本作品。",
+    "type_scale_logic": "中文刊名占据封面上方，英文斜体和地名退后一层；日期与杂志名在顶栏两端。",
+    "image_behavior": "保留官方原图与原文来源；示意图、作品图和现场摄影在双语图注里明确区分。",
+    "page_density_and_tempo": "球鞋开场后切到古物，再去看米兰街头；音乐节、笔、服装、展览和唱片交错，最后留给松饼与孩子的动作。",
+    "core_visual_action": "一条红色速度线斜向穿过浅色的弧面，与一组蓝色半透明圆相遇。",
+    "cover_composition": "浅纸刊头居上；深蓝底上放红色速度线和叠合的蓝圆，所有图形均为原创静态矢量。",
+    "desktop_interaction_mechanic": "沿用共享目录、单篇导航和来源链接，让读者从图注回到作品原文。",
+    "behance_viewing_arc": "从 Luka 的一步转向绢上的手绘圆，再走到立川一摞可以被翻动的松饼。",
+    "mobile_translation": "封面完整缩放，正文单列，配图与双语图注保持相邻。",
+    "mobbin_usability_constraint": "沿用共享阅读系统的键盘、焦点、减少动态及无脚本阅读路径，发布时以完整验收确认。",
+    "quiet_ending": "把最后一块松饼放回那一摞。",
+    "closing_quotation": {
+      "id": "ct-en-006",
+      "language": "en",
+      "text": "Culture lives where an object finds its public.",
+      "credit": "Culture & Taste Editorial"
+    },
+    "closing_palette": {
+      "background": "#182C47",
+      "foreground": "#F2E8D7",
+      "accent": "#F5A96E",
+      "rationale": "深蓝呼应封面的底色，浅纸文字保持清晰，暖橙作为少量标记。"
+    }
+  },
+  "variation_review": {
+    "comparison_mode": "prior_issues",
+    "compared_issue_dates": [
+      "2026-12-19",
+      "2026-12-17",
+      "2026-12-11",
+      "2026-12-10",
+      "2026-11-27",
+      "2026-11-25",
+      "2026-11-24"
+    ],
+    "repeated_mechanisms": [
+      "Shared reading system",
+      "Linked first-party media with local fallbacks"
+    ],
+    "exception_reason": "红色速度线与蓝色几何圆形成封面；阅读顺序在球场、展厅、米兰街头、赛道和日常物件之间交替，最后落到立川展览里可以叠起来的松饼。"
+  },
+  "rights_summary": {
+    "required_assets": 10,
+    "unknown_required_assets": 10,
+    "status": "blocked"
+  },
+  "artifact_digests": {
+    "issue_payload_sha256": null
+  },
+  "evidence_refs": {
+    "technical": [],
+    "editorial_visual": [],
+    "gate": []
+  },
+  "qa": {
+    "html_parse": "unavailable",
+    "assets": "unavailable",
+    "internal_links": "unavailable",
+    "no_js_reading": "unavailable",
+    "desktop_render": "unavailable",
+    "mobile_render": "unavailable",
+    "reduced_motion": "unavailable"
+  },
+  "limitations": [
+    "Preview only. Official images are linked externally. Reuse rights remain unconfirmed."
+  ],
+  "stories": [
+    {
+      "id": "jordan-luka-6-rojo-20261223",
+      "title": "Luka 6 在一片红色里收起了多余的线条",
+      "level": "cover",
+      "english": {
+        "title": "Luka 6 pares the design back in red",
+        "deck": "Jordan’s sixth Dončić signature shoe puts a cleaner shape around changes of pace.",
+        "abstract": "The Rojo launch links a streamlined shoe to Dončić’s footwork, past wear tests and the brand’s longer relationship with China."
+      },
+      "sources": [
+        {
+          "title": "Move the Game in the Jordan Brand Luka 6",
+          "publisher": "Nike / Jordan Brand",
+          "url": "https://about.nike.com/en/newsroom/releases/move-the-game-in-the-jordan-brand-luka-6-built-for-luka-doncic-and-creative-playmakers-everywhere",
+          "published_date": "2026-12-23",
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Jordan Luka 6 現身臺灣 Nike 官網",
+          "publisher": "KENLU",
+          "url": "https://kenlu.net/2026/12/news-jordan-luka-6-rojo/",
+          "published_date": "2026-12-23",
+          "event_date": null
+        },
+        {
+          "title": "On teste la Jordan Luka 5 de Luka Doncic",
+          "publisher": "Basketpack",
+          "url": "https://www.basketpack.fr/34555-on-teste-la-jordan-luka-5-de-doncic",
+          "published_date": "2026-05-05",
+          "event_date": null
+        },
+        {
+          "title": "Test Jordan Luka 5 : la paire sous-cotée taillée pour les joueurs lourds",
+          "publisher": "Rookicks",
+          "url": "https://rookicks.com/actus-news/test-jordan-luka-5/",
+          "published_date": "2026-12-04",
+          "event_date": null
+        },
+        {
+          "title": "Is Luka Doncic the Most Prolific Jump Shooter Ever?",
+          "publisher": "The Ringer",
+          "url": "https://www.theringer.com/2026/12/23/nba/luka-doncic-los-angeles-lakers-jump-shot-mvp",
+          "published_date": "2026-12-23",
+          "event_date": null
+        },
+        {
+          "title": "Luka Dončić Lives to Put on a Show",
+          "publisher": "Sports Illustrated",
+          "url": "https://www.si.com/nba/2018/11/29/luka-doncic-mavericks-real-madrid-dirk-nowizki-rick-carlisle",
+          "published_date": "2018-11-29",
+          "event_date": null
+        },
+        {
+          "title": "Luka Doncic's step-back jumper - how'd he do that?",
+          "publisher": "Sky Sports",
+          "url": "https://www.skysports.com/nba/news/12007736/luka-doncics-step-back-jumper-howd-he-do-that",
+          "published_date": "2020-06-16",
+          "event_date": null
+        },
+        {
+          "title": "Luka Doncic dévoile ses secrets pour disséquer une défense",
+          "publisher": "Basket USA",
+          "url": "https://www.basketusa.com/news/713591/luka-doncic-devoile-ses-secrets-pour-dissequer-une-defense/",
+          "published_date": "2024-02-11",
+          "event_date": null
+        },
+        {
+          "title": "Adidas, Li-Ning Stick With Basketball Shoes as China's Marathon Craze Grows",
+          "publisher": "Yicai Global",
+          "url": "https://www.yicaiglobal.com/news/adidas-li-ning-stick-with-basketball-shoes-as-chinas-marathon-craze-grows",
+          "published_date": "2025-09-01",
+          "event_date": null
+        },
+        {
+          "title": "Jordan Brand: Shaping Basketball Culture in China",
+          "publisher": "Boardroom",
+          "url": "https://boardroom.tv/jordan-brand-china-tatum-doncic-zion-banchero/",
+          "published_date": "2024-10-02",
+          "event_date": null
+        },
+        {
+          "title": "Jordan Brand Unveils Luka 6 Signature Shoe: Release Date, Price, Features And More",
+          "publisher": "Lakers Nation",
+          "url": "https://lakersnation.com/jordan-brand-luka-6-signature-shoe-release-date-price-features-and-more/",
+          "published_date": "2026-12-23",
+          "event_date": "2026-12-23"
+        }
+      ],
+      "image_credit": "Jordan Brand / Nike",
+      "media": {
+        "asset": "assets/jordan-luka-6-rojo-20261223-fallback.svg",
+        "origin_url": "https://about.nike.com/en/newsroom/releases/move-the-game-in-the-jordan-brand-luka-6-built-for-luka-doncic-and-creative-playmakers-everywhere",
+        "external_image_url": "https://nmp.about.nike.com/about/prod/2ca65d9e-a6ce-4453-b27e-26088599eac8/jordan-brand-luka-6-rojo-1.jpg?m=eyJlZGl0cyI6eyJqcGVnIjp7InF1YWxpdHkiOjEwMH0sIndlYnAiOnsicXVhbGl0eSI6MTAwfSwiZXh0cmFjdCI6eyJsZWZ0IjowLCJ0b3AiOjAsIndpZHRoIjozMjAwLCJoZWlnaHQiOjIxMzN9LCJyZXNpemUiOnsid2lkdGgiOjM4NDB9fX0%3D&s=389f832712f0c5d79b5383ef9e4224528682cb4f67de9674aad5fa1d1202e7a5",
+        "credit": "Jordan Brand / Nike",
+        "origin_authority": "first_party_official",
+        "alt": "黑色背景前，一双红色 Luka 6 球鞋正面并排。",
+        "caption": "Jordan Brand 公布的 Luka 6 Rojo 官方产品照。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "fengxian-syria-antiquities-exhibition-20261223",
+      "title": "在奉贤，先从一只陶刺猬认识叙利亚",
+      "level": "major",
+      "english": {
+        "title": "Meet Syria through a ceramic hedgehog in Fengxian",
+        "deck": "A newly opened Shanghai exhibition brings a long-traveling collection together again.",
+        "abstract": "A hedgehog-shaped vessel, clay tablets and a rolling-seal activity offer different ways into Syrian antiquities at Fengxian Museum."
+      },
+      "sources": [
+        {
+          "title": "奉博新展 | 首次来沪！这个冬天感受来自大马士革玫瑰的芬芳_便民提示",
+          "publisher": "上海市奉贤区人民政府 / 奉贤博物馆",
+          "url": "https://www.fengxian.gov.cn/bmts/20261216/117415.html",
+          "published_date": "2026-12-16",
+          "event_date": "2026-12-23",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "“文明十字路口”迎来上海首展，叙利亚古代文物精品展今日奉贤开幕_政务要闻",
+          "publisher": "上海市奉贤区人民政府",
+          "url": "https://www.fengxian.gov.cn/zwyw/20261223/117747.html",
+          "published_date": "2026-12-23",
+          "event_date": "2026-12-23"
+        },
+        {
+          "title": "近200件叙利亚文物首次在沪亮相 品读楔形文字 观赏亚述石雕",
+          "publisher": "解放日报 / 上海市人民政府",
+          "url": "https://www.shanghai.gov.cn/nw4411/20261224/048df53e1c2f496c9c8ebea966523253.html",
+          "published_date": "2026-12-24",
+          "event_date": "2026-12-23"
+        },
+        {
+          "title": "「叙」写传奇：叙利亚古代文物展 - 每日环球展览 - iMuseum",
+          "publisher": "iMuseum",
+          "url": "https://art.idai.ly/events/7mvz7j7",
+          "published_date": null,
+          "event_date": "2026-12-23"
+        },
+        {
+          "title": "资讯 - 最新动态 - 无锡博物院",
+          "publisher": "无锡博物院",
+          "url": "https://www.wxmuseum.cn/Wap/News/Details/09162db1-e93c-4f24-878b-7995b8fc0b12",
+          "published_date": "2026-07-21",
+          "event_date": null
+        },
+        {
+          "title": "成都金沙遗址博物馆",
+          "publisher": "成都金沙遗址博物馆",
+          "url": "https://www.jinshasitemuseum.com/seardetail/3829",
+          "published_date": "2021-12-21",
+          "event_date": null
+        },
+        {
+          "title": "叙利亚文物首次来川！今日起，到金沙遗址博物馆，感受跨越万年的文明的万花筒_四川在线",
+          "publisher": "四川在线",
+          "url": "https://sichuan.scol.com.cn/ggxw/202112/58380769.html",
+          "published_date": "2021-12-30",
+          "event_date": null
+        },
+        {
+          "title": "A clay tablet from Mesopotamia | State Library of South Australia",
+          "publisher": "State Library of South Australia",
+          "url": "https://www.slsa.sa.gov.au/a-clay-tablet-from-mesopotamia",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mesopotamian Cylinder Seals Collection, Notable Collections, Collections, Spurlock Museum, U of I",
+          "publisher": "Spurlock Museum, University of Illinois",
+          "url": "https://www.spurlock.illinois.edu/collections/notable-collections/profiles/cylinder-seals.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Cylinder Seal with Running Animals, late 4th-early 3rd millennium BCE (Late Uruk-Jemdet Nasr). Museum purchase [formerly part of the Walters Collection], 1941, 42.667 | The Walters Art Museum",
+          "publisher": "Walters Art Museum",
+          "url": "https://art.thewalters.org/object/42.667/",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "奉贤博物馆 / 上海市奉贤区人民政府",
+      "media": {
+        "asset": "assets/fengxian-syria-antiquities-exhibition-20261223-fallback.svg",
+        "origin_url": "https://www.fengxian.gov.cn/bmts/20261216/117415.html",
+        "external_image_url": "https://www.fengxian.gov.cn/bmts/20261216/117415/51d7cf6b10904eef877f15275594ae77.jpg",
+        "credit": "奉贤博物馆 / 上海市奉贤区人民政府",
+        "origin_authority": "first_party_official",
+        "alt": "深蓝色展览海报上，一件浅色古代人物造型文物位于中央。",
+        "caption": "奉贤博物馆叙利亚古代文物展官方海报。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "maxco-spring-summer-2027-paninarette-20261222",
+      "title": "一件短夹克，穿回米兰的三明治年代",
+      "level": "major",
+      "english": {
+        "title": "A cropped jacket travels back to Milan's sandwich-bar years",
+        "deck": "MAX&Co.'s new collection revisits a street style whose clothes once signaled belonging.",
+        "abstract": "The brand's Paninarette idea opens a look at 1980s Milanese youth, the women behind the labels and what survives when a street code returns as fashion."
+      },
+      "sources": [
+        {
+          "title": "マックスアンドコー 「⾃由な感性を楽しむ」をテーマにした2027年春夏コレクションを発表 | 株式会社マックスマーラ ジャパンのプレスリリース",
+          "publisher": "Max Mara Japan / MAX&Co.",
+          "url": "https://prtimes.com/main/html/rd/p/000000389.000008758.html",
+          "published_date": "2026-12-22",
+          "event_date": "2026-12-22",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "The italian archive stories Paninari edition",
+          "publisher": "nss magazine / Italy Segreta",
+          "url": "https://vault.nssmag.com/en/the-italian-archive-stories-paninari-edition",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "14:24 British Youth Culture - Exhibiting Fashion",
+          "publisher": "The Christian Science Monitor / Exhibiting Fashion",
+          "url": "https://fashionexhibitionmaking.arts.ac.uk/1424-british-youth-culture/",
+          "published_date": "1986-08-19",
+          "event_date": null
+        },
+        {
+          "title": "Moda Anni 80, come vestivano i paninari. FOTO",
+          "publisher": "Sky TG24",
+          "url": "https://tg24.sky.it/spettacolo/2022/11/30/moda-paninari-anni-80",
+          "published_date": "2022-12-04",
+          "event_date": null
+        },
+        {
+          "title": "Paninari - Phänomene - Output von Studierenden - Magazin - Professur Kulturen romanischer Länder - Universität Potsdam",
+          "publisher": "University of Potsdam",
+          "url": "https://www.uni-potsdam.de/de/romanistik-kimminich/kif/kif-phaenomene/kif-paninari",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Gli intramontabili tornano a Milano: \"Il 20 giugno all’Ippodromo ci sarò. Simon? Sempre affettuoso con me\"",
+          "publisher": "Il Giorno",
+          "url": "https://www.ilgiorno.it/speciali/eventi-e-fiere/gli-intramontabili-tornano-a-milano-27f1dd78",
+          "published_date": "2025-06-04",
+          "event_date": null
+        },
+        {
+          "title": "Italia, anni Ottanta: immagini, corpi, storie - Centro Sperimentale di Cinematografia",
+          "publisher": "Centro Sperimentale di Cinematografia",
+          "url": "https://www.fondazionecsc.it/evento/italia-anni-ottanta-immagini-corpi-storie/",
+          "published_date": null,
+          "event_date": "2016-12-11"
+        },
+        {
+          "title": "Storia d’Italia attraverso la TV. Corriere della Sera Magazine 8 marzo 2007. 1983. Neocomici in tv: in principio fu Drive in - Cinquantamila.it",
+          "publisher": "Corriere della Sera Magazine / Cinquantamila archive",
+          "url": "https://www.cinquantamila.it/storyTellerArticolo.php?storyId=0000000133268",
+          "published_date": "2007-03-08",
+          "event_date": null
+        },
+        {
+          "title": "\"I paninari siamo noi. Con stile e profondità\"",
+          "publisher": "Il Giorno",
+          "url": "https://www.ilgiorno.it/milano/cronaca/i-paninari-siamo-noi-con-stile-e-profondita-4124ffb4",
+          "published_date": "2021-07-04",
+          "event_date": null
+        },
+        {
+          "title": "Everyday Heroes: MAX&Co at 40 — Because Magazine",
+          "publisher": "Because Magazine",
+          "url": "https://www.becauselondon.com/articles/fashion/2026-summer/maxco-at-40/",
+          "published_date": "2026-09-16",
+          "event_date": null
+        }
+      ],
+      "image_credit": "MAX&Co. / Max Mara Japan",
+      "media": {
+        "asset": "assets/maxco-spring-summer-2027-paninarette-20261222-fallback.svg",
+        "origin_url": "https://prtimes.com/main/html/rd/p/000000389.000008758.html",
+        "external_image_url": "https://prcdn.freetls.fastly.net/release_image/8758/389/8758-389-b9130cb13d07eb2a29220f256ade0cf2-3900x2925.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+        "credit": "MAX&Co. / Max Mara Japan",
+        "origin_authority": "first_party_official",
+        "alt": "官方形象图中，两人站在城市街头，一人穿米色外套与浅蓝色长裤，另一人戴绿色帽子、穿灰色套装。",
+        "caption": "MAX&Co. 发布的 2027 春夏系列官方形象图。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "beyond-wonderland-midwest-2027-first-wave-20261222",
+      "title": "一场湖边音乐节，明年搬进赛道",
+      "level": "major",
+      "english": {
+        "title": "A lakefront Wonderland moves to the speedway",
+        "deck": "Beyond Wonderland Midwest reveals its first names for a longer weekend outside Chicago.",
+        "abstract": "The first 2027 lineup gives a new shape to a festival moving from the Chicago lakefront to a speedway with camping, and returns to a venue with a complicated music history."
+      },
+      "sources": [
+        {
+          "title": "Beyond Wonderland Midwest Expands To Three Days, Debuts New Venue For 2027 Edition",
+          "publisher": "Insomniac",
+          "url": "https://press.insomniac.com/blog/beyond-wonderland-midwest-expands-to-three-days-debuts-new-venue-for-2027-edition",
+          "published_date": "2026-06-17",
+          "event_date": "2027-06-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Beyond Wonderland Midwest Announces First Lineup Names For 2027",
+          "publisher": "EDM Maniac",
+          "url": "https://edmmaniac.com/beyond-wonderland-midwest-lineup-2027/",
+          "published_date": "2026-12-22",
+          "event_date": "2027-06-11"
+        },
+        {
+          "title": "Beyond Wonderland Chicago 2026: Down the rabbit hole at Northerly Island",
+          "publisher": "Exron Music",
+          "url": "https://exronmusic.com/2026/06/24/beyond-wonderland-chicago-2026/",
+          "published_date": "2026-06-24",
+          "event_date": "2026-06-06"
+        },
+        {
+          "title": "EDC Chicago day one recap + photos",
+          "publisher": "Electronic Midwest",
+          "url": "https://electronicmidwest.com/news/edc-chicago-day-one-recap-photos/",
+          "published_date": "2013-05-25",
+          "event_date": "2013-05-24"
+        },
+        {
+          "title": "EDC Chicago not likely to return in 2014",
+          "publisher": "Electronic Midwest",
+          "url": "https://electronicmidwest.com/news/edc-chicago-not-return-2014/",
+          "published_date": "2013-12-04",
+          "event_date": null
+        },
+        {
+          "title": "Interview: Alison Wonderland",
+          "publisher": "TNT Magazine",
+          "url": "https://www.tntmagazine.com/leisure-entertainment/interviews/interview-alison-wonderland/",
+          "published_date": "2012-10-26",
+          "event_date": null
+        },
+        {
+          "title": "Alison Wonderland Talks Whyte Fang, Motherhood, Advice for New Artists & More",
+          "publisher": "BPM Music",
+          "url": "https://blog.bpmmusic.io/news/alison-wonderland-talks-whyte-fang-motherhood-advice-for-new-artists-more/",
+          "published_date": "2023-09-07",
+          "event_date": null
+        },
+        {
+          "title": "Club Princess VTSS Tells Us How She Pregames for the Rave",
+          "publisher": "Interview Magazine",
+          "url": "https://www.interviewmagazine.com/music/club-princess-vtss-tells-us-how-she-pregames-for-the-rave",
+          "published_date": "2024-11-11",
+          "event_date": null
+        },
+        {
+          "title": "Boys Noize über DJ-Kultur",
+          "publisher": "Musikexpress",
+          "url": "https://www.musikexpress.de/und-amerika-macht-daraus-eben-was-es-am-besten-kann-ein-business-boys-noize-uber-dj-kultur-569873/",
+          "published_date": "2016-06-09",
+          "event_date": null
+        },
+        {
+          "title": "New Gold Standard: An Interview with WORSHIP",
+          "publisher": "Goldenvoice",
+          "url": "https://goldenvoice.com/worship/",
+          "published_date": "2026-04-17",
+          "event_date": null
+        }
+      ],
+      "image_credit": "Beyond Wonderland Midwest / Insomniac",
+      "media": {
+        "asset": "assets/beyond-wonderland-midwest-2027-first-wave-20261222-fallback.svg",
+        "origin_url": "https://press.insomniac.com/blog/beyond-wonderland-midwest-expands-to-three-days-debuts-new-venue-for-2027-edition",
+        "external_image_url": "https://framerusercontent.com/images/4vyLVz0RgOyMa7vrpUbQ63WP98.png?width=1080&height=1350",
+        "credit": "Beyond Wonderland Midwest / Insomniac",
+        "origin_authority": "first_party_official",
+        "alt": "Beyond Wonderland Midwest 2027 官方海报：彩色蘑菇、时钟和林间人物围绕活动名称。",
+        "caption": "Beyond Wonderland Midwest 2027 官方宣传海报；主节目计划于 6 月 11 日至 13 日举行。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "caran-dache-849-goat-2027-20261223",
+      "title": "把一只羊，藏进写字的地方",
+      "level": "major",
+      "english": {
+        "title": "A sheep hidden in the place where you write",
+        "deck": "Caran d’Ache turns a zodiac motif into a pair of lines on its familiar 849 pen.",
+        "abstract": "The Japanese release pairs a sheep-horn pattern with a familiar hexagonal pen, inviting a look at design, price and the limits of older reviews."
+      },
+      "sources": [
+        {
+          "title": "100年以上の歴史を刻む、スイスの筆記具・画材ブランド『カランダッシュ』が2027年の干支、未年にちなんだ限定品「849™ゴート 2027 」を発表 | カランダッシュジャパン株式会社のプレスリリース",
+          "publisher": "Caran d’Ache Japan",
+          "url": "https://prtimes.com/main/html/rd/p/000000014.000173931.html",
+          "published_date": "2026-12-22",
+          "event_date": "2026-12-23",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Caran d'Ache reissues stationery icon 849 ballpoint pen - OnOffice | Design at Work",
+          "publisher": "OnOffice",
+          "url": "https://www.onofficemagazine.com/design/caran-d-ache-reissue-stationery-icon-849-ballpoint-pen",
+          "published_date": "2019-04-04",
+          "event_date": null
+        },
+        {
+          "title": "Caran D'ache 849 Ballpoint Review — The Pen Addict",
+          "publisher": "The Pen Addict",
+          "url": "https://www.penaddict.com/blog/2013/4/11/caran-dache-849-ballpoint-review",
+          "published_date": "2013-04-11",
+          "event_date": null
+        },
+        {
+          "title": "Cult Pens x Caran d'Ache 849 Ballpoint Pen Review — The Pen Addict",
+          "publisher": "The Pen Addict",
+          "url": "https://www.penaddict.com/blog/2020/8/19/cult-pens-x-caran-dache-849-ballpoint-pen-review",
+          "published_date": "2020-08-19",
+          "event_date": null
+        },
+        {
+          "title": "Caran d'Ache 849 Fluo Review - Pen Vibe",
+          "publisher": "Pen Vibe",
+          "url": "https://penvibe.com/caran-dache-849-fluo-review/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Caran d'Ache 849 Goat 2027: Year of the Sheep Edition",
+          "publisher": "Stationery Times",
+          "url": "https://stationerytimes.com/news/caran-dache-849-goat-2027/",
+          "published_date": "2026-12-22",
+          "event_date": null
+        },
+        {
+          "title": "Chinese zodiac",
+          "publisher": "timeanddate.com",
+          "url": "https://www.timeanddate.com/calendar/chinese-zodiac-signs.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Mechanical Pencil 849™ Horse Black (0.5mm) | Caran d'Ache US",
+          "publisher": "Caran d’Ache",
+          "url": "https://www.carandache.com/us/en/mechanical-pencil/mechanical-pencil-849-horse-black-0-5mm-p-11638.htm",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "YEAR OF THE GOAT Fountain Pen Limited Edition | Caran d'Ache US",
+          "publisher": "Caran d’Ache",
+          "url": "https://www.carandache.com/us/en/fountain-pen/year-of-the-goat-fountain-pen-limited-edition-p-11199.htm",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Refill Goliath Blue for Ballpoint Pen (F, M, L Tip) M | Caran d'Ache US",
+          "publisher": "Caran d’Ache",
+          "url": "https://www.carandache.com/us/en/cartridges/refill-goliath-blue-for-ballpoint-pen-f-m-l-tip-p-10222.htm",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "Caran d’Ache Japan",
+      "media": {
+        "asset": "assets/caran-dache-849-goat-2027-20261223-fallback.svg",
+        "origin_url": "https://prtimes.com/main/html/rd/p/000000014.000173931.html",
+        "external_image_url": "https://prcdn.freetls.fastly.net/release_image/173931/14/173931-14-c52f9998f3a6d468b05d1f86e8b86d3b-1801x2700.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+        "credit": "Caran d’Ache Japan",
+        "origin_authority": "first_party_official",
+        "alt": "两支米白色六角笔并排放在红色背景上，笔身饰有红金色弯线。",
+        "caption": "Caran d’Ache 日本发布的 849 Goat 2027 圆珠笔与自动铅笔。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "visvim-wmv-ss27-everyday-sunday-20261222",
+      "title": "visvim 的周日，藏在一件洗过的衬衫里",
+      "level": "major",
+      "english": {
+        "title": "A washed shirt holds visvim’s idea of Sunday",
+        "deck": "A new season sets the patient work of making beside the feeling of wearing something at ease.",
+        "abstract": "The December launch of visvim and WMV's Spring/Summer 2027 collection connects a washed wool-linen shirt, a silk beach jacket and two accounts of what Sunday can feel like."
+      },
+      "sources": [
+        {
+          "title": "visvim / WMV Spring and Summer 2027",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/topics/information/topic_26122201.html",
+          "published_date": "2026-12-22",
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "visvim Spring and Summer 2027",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/dissertation/philosophy/visvim_spring_and_summer_2027.html",
+          "published_date": "2026-12-22",
+          "event_date": null
+        },
+        {
+          "title": "WMV Spring and Summer 2027",
+          "publisher": "visvim / WMV",
+          "url": "https://www.visvim.tv/dissertation/philosophy/wmv_spring_and_summer_2027.html",
+          "published_date": "2026-12-22",
+          "event_date": null
+        },
+        {
+          "title": "Information about distribution of our seasonal catalog",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/topics/information/topic_26121601.html",
+          "published_date": "2026-12-16",
+          "event_date": null
+        },
+        {
+          "title": "POPEYE 2027 January Issue",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/pr/media/pr_26121501.html",
+          "published_date": "2026-12-15",
+          "event_date": null
+        },
+        {
+          "title": "WMV Fall and Winter 2026",
+          "publisher": "visvim / WMV",
+          "url": "https://www.visvim.tv/dissertation/philosophy/wmv_fall_and_winter_2026.html",
+          "published_date": "2026-07-28",
+          "event_date": null
+        },
+        {
+          "title": "visvim Hiroki Nakamura 1/2: Creating personal things that resonate with the heart",
+          "publisher": "Fashion Headline",
+          "url": "https://www.fashion-headline.com/en/article/4603",
+          "published_date": "2014-03-26",
+          "event_date": null
+        },
+        {
+          "title": "Slow and Steady",
+          "publisher": "W Magazine",
+          "url": "https://www.wmagazine.com/story/visvim-womenswear-line",
+          "published_date": "2014-05-15",
+          "event_date": null
+        },
+        {
+          "title": "Gian Jonathan, Visvim Is The Only One For Me",
+          "publisher": "SEVENSTORE",
+          "url": "https://www.sevenstore.com/editorial/visvim-is-the-only-one-for-me/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Urban Outdoor: Take a closer look at Visvim",
+          "publisher": "The Spin Off",
+          "url": "https://www.the-spin-off.com/news/stories/Urban-Outdoor-Take-a-closer-look-at-Visvim-14234",
+          "published_date": "2018-08-17",
+          "event_date": null
+        }
+      ],
+      "image_credit": "visvim / Keisuke Fukamizu",
+      "media": {
+        "asset": "assets/visvim-wmv-ss27-everyday-sunday-20261222-fallback.svg",
+        "origin_url": "https://www.visvim.tv/topics/information/topic_26122201.html",
+        "external_image_url": "https://www.visvim.tv/jp/topics/img/topic261222_2.jpg",
+        "credit": "visvim / Keisuke Fukamizu",
+        "origin_authority": "first_party_official",
+        "alt": "一名戴深色帽子、穿深色外套和浅色裤子的人站在有窗的浅色建筑前。",
+        "caption": "visvim 与 WMV 2027 春夏系列官方画面，摄影：深水敬介。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "shen-cai-third-tone-guangzhou-20261222",
+      "title": "一张绢上，留住画线时的偏差",
+      "level": "major",
+      "english": {
+        "title": "The small deviations left on a piece of silk",
+        "deck": "A new Guangzhou exhibition follows artist Shen Cai between geometry, the hand and the unexpected.",
+        "abstract": "Silk paintings and new installations in The Third Tone Player trace how an artist lets precise structures meet materials, perception and chance."
+      },
+      "sources": [
+        {
+          "title": "The Third Tone Player——Shen Cai Solo Exhibition - 广东美术馆",
+          "publisher": "Guangdong Museum of Art",
+          "url": "https://www.gdmoa.org/english/Exhibition/Exhibitions/202612/t20261223_18556.shtml",
+          "published_date": "2026-12-23",
+          "event_date": "2026-12-22",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Combination_Tones",
+          "publisher": "Simon Fraser University Sonic Studio",
+          "url": "https://www.sfu.ca/sonic-studio-webdav/cmns/Handbook5/handbook/Combination_Tones.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "破壳计划｜沈采的“多重身份”探讨",
+          "publisher": "Artron / artist's statement",
+          "url": "https://m-news.artron.net/news/20260623/n1353750.html",
+          "published_date": "2019-06-27",
+          "event_date": null
+        },
+        {
+          "title": "“光晕——沈采X刘禹君双个展”开幕 传统水墨与新科技的碰撞_展览_作品_材料",
+          "publisher": "Artzww / Sohu",
+          "url": "https://www.sohu.com/a/773754757_99935345",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "雅昌现场 | “光晕” 水墨面向人工智能时代的回应",
+          "publisher": "Artron",
+          "url": "https://m-news.artron.net/news/20250607/n2036253.html",
+          "published_date": "2024-04-23",
+          "event_date": null
+        },
+        {
+          "title": "现场 | “意识涌现”人工智能研究小组首展-市场观察-雅昌艺术市场监测中心",
+          "publisher": "Artron",
+          "url": "https://amma.artron.net/observation_shownews.php?newid=1134605",
+          "published_date": "2024-09-06",
+          "event_date": null
+        },
+        {
+          "title": "现场 | “逐帧燃烧：沈采个人项目”于南艺美术馆零空间启幕",
+          "publisher": "Artron",
+          "url": "https://m-news.artron.net/news/20260511/n2062484.html",
+          "published_date": "2025-06-17",
+          "event_date": null
+        },
+        {
+          "title": "《一切皆为关系性》&《答案的问题》——Chloe 罗衣、沈采双个展-市场观察-雅昌艺术市场监测中心",
+          "publisher": "Changjiang Art Museum / Artron",
+          "url": "https://amma.artron.net/observation_shownews.php?newid=1148675",
+          "published_date": "2026-03-22",
+          "event_date": null
+        },
+        {
+          "title": "现场 | 罗衣“一切皆为关系型”&沈采“答案的问题”双个展于千渡长江美术馆正式启幕-市场观察-雅昌艺术市场监测中心",
+          "publisher": "Artron",
+          "url": "https://amma.artron.net/observation_shownews.php?newid=1149109",
+          "published_date": "2026-04-06",
+          "event_date": null
+        },
+        {
+          "title": "王萌：艺术创新的青春力量——以“2026全国中青年创新艺术展”为例-市场观察-雅昌艺术市场监测中心",
+          "publisher": "China Culture News / Artron",
+          "url": "https://amma.artron.net/observation_shownews.php?newid=1152820",
+          "published_date": "2026-08-02",
+          "event_date": null
+        }
+      ],
+      "image_credit": "沈采 / 广东美术馆",
+      "media": {
+        "asset": "assets/shen-cai-third-tone-guangzhou-20261222-fallback.svg",
+        "origin_url": "https://www.gdmoa.org/english/Exhibition/Exhibitions/202612/t20261223_18556.shtml",
+        "external_image_url": "https://www.gdmoa.org/english/Exhibition/Exhibitions/202612/W020261223529337190050.jpg",
+        "credit": "沈采 / 广东美术馆",
+        "origin_authority": "first_party_official",
+        "alt": "半透明蓝色圆形与细线叠在浅色绢面上，画面下方有蓝色晕染。",
+        "caption": "沈采，《ideal-eye+》，2026，绢本。广东美术馆发布的作品图。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "ado-utattemita-album-2-release-20261223",
+      "title": "Ado 把一间小房间，唱成世界点歌台",
+      "level": "major",
+      "english": {
+        "title": "Ado turns a small room into a global request line",
+        "deck": "A new covers album starts with listeners' requests and a view from one Tokyo window.",
+        "abstract": "Ado's second fan-requested covers collection brings together a Spanish-language first, online-singing roots and an intimate recording process."
+      },
+      "sources": [
+        {
+          "title": "Ado、ボカロ・J-POP・洋楽の名曲を歌い上げる「Adoの歌ってみたアルバム その２」 12月23日（水）発売！ | ユニバーサル ミュージック合同会社のプレスリリース",
+          "publisher": "Universal Music Japan",
+          "url": "https://prtimes.com/main/html/rd/p/000002268.000000664.html",
+          "published_date": "2026-12-23",
+          "event_date": "2026-12-23"
+        },
+        {
+          "title": "『Adoの歌ってみたアルバム その２』ジャケット写真を公開！ - Ado",
+          "publisher": "Universal Music Japan",
+          "url": "https://www.universal-music.co.jp/ado/news/2026-11-02/",
+          "published_date": "2026-11-02",
+          "event_date": null,
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "「Adoの歌ってみたアルバム」第2弾が今冬発売決定！「Adoに歌ってほしい曲」を大募集！ - Ado",
+          "publisher": "Universal Music Japan",
+          "url": "https://www.universal-music.co.jp/ado/news/2026-06-12/",
+          "published_date": "2026-06-12",
+          "event_date": null
+        },
+        {
+          "title": "『Adoの歌ってみたアルバム』12月13日に発売決定！収録曲も一部解禁！ - Ado",
+          "publisher": "Universal Music Japan",
+          "url": "https://www.universal-music.co.jp/ado/news/2023-09-15/",
+          "published_date": "2023-09-15",
+          "event_date": "2023-12-13"
+        },
+        {
+          "title": "12月23日(水)発売『Adoの歌ってみたアルバム その２』収録曲、第二弾が公開！さらに店舗別CD購入特典詳細も決定！ - Ado",
+          "publisher": "Universal Music Japan",
+          "url": "https://www.universal-music.co.jp/ado/news/2026-10-08/",
+          "published_date": "2026-10-08",
+          "event_date": null
+        },
+        {
+          "title": "全世界のファンから寄せられたリクエストをもとにボカロ・J-POP・洋楽の名曲を歌い上げる『Adoの歌ってみたアルバム その２』12月23日(水)発売決定！ - Ado",
+          "publisher": "Universal Music Japan",
+          "url": "https://www.universal-music.co.jp/ado/news/2026-10-02/",
+          "published_date": "2026-10-02",
+          "event_date": null
+        },
+        {
+          "title": "Ado、6年間の“宅録”秘話を明かす「もう嫌だ！」となったら近くの… | J-WAVE NEWS",
+          "publisher": "J-WAVE NEWS",
+          "url": "https://news.j-wave.co.jp/2026/12/content-5813.html",
+          "published_date": "2026-12-22",
+          "event_date": null
+        },
+        {
+          "title": "【インタビュー】Ado、『歌ってみたアルバム その２』は「声で巡る遊園地」。 | madameFIGARO.jp（フィガロジャポン）",
+          "publisher": "Figaro Japon",
+          "url": "https://madamefigaro.jp/culture/261221-ado-interview/",
+          "published_date": "2026-12-21",
+          "event_date": null
+        },
+        {
+          "title": "‘I express purely through my songs and silhouette’: Ado, the platinum-selling pop star with a secret identity | Pop and rock | The Guardian",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/music/2024/mar/11/ado-platinum-selling-pop-star-secret-identity-troxy-london",
+          "published_date": "2024-03-11",
+          "event_date": null
+        },
+        {
+          "title": "Get To Know Ado, The J-Pop Vocaloid Star Condemning Conformity | Grammy",
+          "publisher": "Recording Academy",
+          "url": "https://www.grammy.com/news/get-to-know-ado-j-pop-vocaloid-star-new-album-zanmu/",
+          "published_date": "2024-07-17",
+          "event_date": null
+        }
+      ],
+      "image_credit": "M.B / Universal Music Japan",
+      "media": {
+        "asset": "assets/ado-utattemita-album-2-release-20261223-fallback.svg",
+        "origin_url": "https://www.universal-music.co.jp/ado/news/2026-11-02/",
+        "external_image_url": "https://www.universal-music.co.jp/ado/wp-content/uploads/sites/3692/2026/11/Ado_%E6%AD%8C%E3%81%BF%E3%81%9F_%E9%80%9A%E5%B8%B8_S-2-1440x1440.jpg",
+        "credit": "M.B / Universal Music Japan",
+        "origin_authority": "first_party_official",
+        "alt": "Ado 的插画形象站在窗边，窗外是蓝紫色东京夜景。",
+        "caption": "插画师 M.B 为《Adoの歌ってみたアルバム その２》绘制的普通版封面。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "transformers-seiko-movie-40th-watch-20261222",
+      "title": "汽车人和霸天虎，在一块表盘上碰面",
+      "level": "major",
+      "english": {
+        "title": "Autobots and Decepticons meet on one watch dial",
+        "deck": "A new Seiko collaboration puts two rival colors on a 1986 film anniversary watch.",
+        "abstract": "The limited preorder joins red and purple subdials, earlier character-themed watches and a history of toys that hide stories in everyday shapes."
+      },
+      "sources": [
+        {
+          "title": "【トランスフォーマー ザ・ムービー】セイコー製腕時計が300本限定で登場。オートボットの赤、ディセプティコンの紫を左右のサブダイヤルに表現 | 株式会社ユートレジャーのプレスリリース",
+          "publisher": "U-TREASURE",
+          "url": "https://prtimes.com/main/html/rd/p/000001057.000037605.html",
+          "published_date": "2026-12-22",
+          "event_date": "2026-12-22",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "トランスフォーマー：セイコーコラボ腕時計 オプティマスプライムカラー オートボットのエンブレムも - MANTANWEB（まんたんウェブ）",
+          "publisher": "MANTANWEB",
+          "url": "https://mantan-web.jp/article/20230905dog00m200014000c.html",
+          "published_date": "2023-09-05",
+          "event_date": null
+        },
+        {
+          "title": "＜セイコー＞＜トランスフォーマー＞｜NEWS｜セイコー 法人様向けオリジナルウオッチ｜腕時計",
+          "publisher": "Seiko Watch Corporation",
+          "url": "https://original.seiko-watch.co.jp/news/1944",
+          "published_date": "2025-06-10",
+          "event_date": null
+        },
+        {
+          "title": "Seiko unveils limited-edition Transformers anniversary watch - Notebookcheck News",
+          "publisher": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/Seiko-unveils-limited-edition-Transformers-anniversary-watch.1486535.0.html",
+          "published_date": "2026-12-22",
+          "event_date": "2026-12-22"
+        },
+        {
+          "title": "How to operate your chronograph watch – Brew Watches",
+          "publisher": "Brew Watches",
+          "url": "https://www.brew-watches.com/pages/how-to-operate-your-chronograph-watch",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "The Seiko Brand 100 STORIES Innovation",
+          "publisher": "Seiko Watch Corporation",
+          "url": "https://www.seikowatches.com/us-en/special/100stories/innovation/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "More Than Meets the Eye: Transformers, me and the MoC • V&A Blog",
+          "publisher": "Victoria and Albert Museum",
+          "url": "https://www.vam.ac.uk/blog/museum-of-childhood/more-than-meets-the-eye-transformers-me-and-the-moc",
+          "published_date": "2016-06-30",
+          "event_date": null
+        },
+        {
+          "title": "How we made Transformers | Comics and graphic novels | The Guardian",
+          "publisher": "The Guardian",
+          "url": "https://www.theguardian.com/culture/2017/jan/17/how-we-made-transformers-comic-film-bob-budiansky-bryce-malek-interview",
+          "published_date": "2017-01-17",
+          "event_date": null
+        },
+        {
+          "title": "【全米公開40周年】伝説の劇場版アニメーション『トランスフォーマー ザ・ムービー』が\"日本初\"劇場公開！2026年11月27日(金)より全国のローソン・ユナイテッドシネマの30劇場にて上映決定！ | 株式会社ローソンエンタテインメントのプレスリリース",
+          "publisher": "Lawson Entertainment / Lawson United Cinemas",
+          "url": "https://prtimes.com/main/html/rd/p/000000715.000034304.html",
+          "published_date": "2026-09-14",
+          "event_date": "2026-11-27"
+        },
+        {
+          "title": "Transformers: The Movie Review | Movie - Empire",
+          "publisher": "Empire",
+          "url": "https://www.empireonline.com/movies/reviews/transformers-movie-review/",
+          "published_date": "2007-05-18",
+          "event_date": null
+        }
+      ],
+      "image_credit": "U-TREASURE / Seiko / © TOMY",
+      "media": {
+        "asset": "assets/transformers-seiko-movie-40th-watch-20261222-fallback.svg",
+        "origin_url": "https://prtimes.com/main/html/rd/p/000001057.000037605.html",
+        "external_image_url": "https://prcdn.freetls.fastly.net/release_image/37605/1057/37605-1057-22b0eec63678717fc73a4d914203e2cd-1080x1080.jpg?width=1950&height=1350&quality=85%2C65&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
+        "credit": "U-TREASURE / Seiko / © TOMY",
+        "origin_authority": "first_party_official",
+        "alt": "银色金属表带腕表正面，表盘两侧分别有红色和紫色小表盘。",
+        "caption": "U-TREASURE 公布的《变形金刚大电影》40 周年 Seiko 联名表。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "kogumachan-shirokumachan-exhibition-20261223",
+      "title": "在东京，把一百块松饼叠进绘本里",
+      "level": "major",
+      "english": {
+        "title": "A hundred pancakes, stacked inside a picture book",
+        "deck": "A Tokyo exhibition turns two small bears' everyday world into a place to walk, play and look closely.",
+        "abstract": "Giant books and pancake cushions lead visitors toward the collaborative craft behind a beloved Japanese picture-book series."
+      },
+      "sources": [
+        {
+          "title": "「こぐまちゃん と しろくまちゃん」展｜PLAY! MUSEUM",
+          "publisher": "PLAY! MUSEUM",
+          "url": "https://play2020.jp/article/kogumachan/",
+          "published_date": null,
+          "event_date": "2026-12-23",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "立川で「こぐまちゃん と しろくまちゃん」展 巨大絵本やホットケーキ遊具も｜立川経済新聞",
+          "publisher": "Tachikawa Keizai Shimbun",
+          "url": "https://tachikawa.keizai.biz/headline/4242/",
+          "published_date": "2026-12-23",
+          "event_date": "2026-12-23"
+        },
+        {
+          "title": "こぐまちゃん | こぐま社",
+          "publisher": "Kogumasha",
+          "url": "https://kogumasha.co.jp/kogumachan",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "しろくまちゃんのほっとけーき | こぐま社",
+          "publisher": "Kogumasha",
+          "url": "https://kogumasha.co.jp/product/152/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "絵本「こぐまちゃん」半世紀 誕生秘話とロングセラーの理由 子どもの本質に向き合う誠実さ | 東京すくすく",
+          "publisher": "Tokyo Shimbun / Tokyo Sukusuku",
+          "url": "https://sukusuku.tokyo-np.co.jp/oyako/58726/",
+          "published_date": "2022-08-13",
+          "event_date": null
+        },
+        {
+          "title": "赤ちゃん絵本を楽しもう！ 「こぐまちゃんえほん」編集者・佐藤英和さん ｜mi:te[ミーテ]",
+          "publisher": "mi:te / Kumon",
+          "url": "https://mi-te.kumon.ne.jp/contents/article/32-4546/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "こぐまちゃんとしろくまちゃん 絵本作家・わかやまけんの世界 | 岐阜県美術館",
+          "publisher": "Museum of Fine Arts, Gifu",
+          "url": "https://kenbi.pref.gifu.lg.jp/events/koguma_wakayama_2023/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "こけしにあみぐるみ、ほっとけーき！ 絵本の世界を持ち帰ろう ─ 「こぐまちゃん と しろくまちゃん」展（グッズ） | レポート | アイエム［インターネットミュージアム］",
+          "publisher": "Internet Museum",
+          "url": "https://www.museum.or.jp/report/128320",
+          "published_date": "2026-12-22",
+          "event_date": null
+        },
+        {
+          "title": "絵本の世界観を体験！PLAY! PARKに「こぐまちゃん と しろくまちゃん」のあそびが登場｜PLAY! PARK | 子どもが自由にあそぶ場所",
+          "publisher": "PLAY! PARK",
+          "url": "https://play2020.jp/article/park-kogumachan/",
+          "published_date": null,
+          "event_date": "2027-01-07"
+        },
+        {
+          "title": "【イベント】ナイトミュージアム｜PLAY! MUSEUM",
+          "publisher": "PLAY! MUSEUM",
+          "url": "https://play2020.jp/article/kogumachan-nightmuseum/",
+          "published_date": null,
+          "event_date": "2027-01-16"
+        }
+      ],
+      "image_credit": "PLAY! MUSEUM / © わかやまけん・こぐま社",
+      "media": {
+        "asset": "assets/kogumachan-shirokumachan-exhibition-20261223-fallback.svg",
+        "origin_url": "https://play2020.jp/article/kogumachan/",
+        "external_image_url": "https://play2020.jp/wp/wp-content/uploads/2026/09/b74a2a6071090cd6ccc08347f59ddd2f.jpg",
+        "credit": "PLAY! MUSEUM / © わかやまけん・こぐま社",
+        "origin_authority": "first_party_official",
+        "alt": "馆方展陈示意图中，三本放大的小熊绘本立在蓝色区域上，旁边是人物剪影。",
+        "caption": "PLAY! MUSEUM 公布的绘本展空间示意图，非现场照片。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    }
+  ]
+}
