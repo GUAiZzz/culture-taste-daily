@@ -12,7 +12,7 @@ const external = (href, content, attributes = '') => `<a href="${esc(href)}" tar
 const number = n => String(n).padStart(2, '0');
 export function christmasSpecialMarkup(date) {
   if(date!=='2026-12-24')return '';
-  return internal('/assets/specials/christmas-eve-2026/',`<img src="/assets/specials/christmas-eve-2026/cover.jpg" alt=""><span class="christmas-special-copy"><small>24 DECEMBER · SPECIAL</small><strong>${pair('平安夜，灯亮着','A Little More Christmas')}</strong><span>${pair('五个节日故事，送给今晚 ↗','Five festive stories for tonight ↗')}</span></span>`,'christmas-special-entry');
+  return internal('/assets/specials/christmas-eve-2026/',`<img src="/assets/specials/christmas-eve-2026/cover.jpg" alt=""><span class="christmas-special-copy"><small>24 DECEMBER · SPECIAL</small><strong>${pair('圣诞，也可以是一头蓝色大象','Christmas can be a blue elephant')}</strong><span>${pair('八个关于圣诞的奇思妙想 ↗','Eight imaginative Christmas stories ↗')}</span></span>`,'christmas-special-entry');
 }
 const storyHref = (story, from = 'issue') => `${story.url}?from=${from}`;
 const pair = (zh, en, html = false) => `<${html ? 'div' : 'span'} data-locale-variant="zh">${html ? zh : esc(zh)}</${html ? 'div' : 'span'}><${html ? 'div' : 'span'} data-locale-variant="en" lang="en">${html ? en : esc(en)}</${html ? 'div' : 'span'}>`;
