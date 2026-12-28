@@ -1,0 +1,1128 @@
+{
+  "schema_version": 2,
+  "issue_id": "2026-12-28",
+  "publication_date": "2026-12-28",
+  "visibility": "published_preview",
+  "timezone": "Asia/Shanghai",
+  "candidate_created_at": "2026-12-28T11:02:44.382+08:00",
+  "research_locked_at": "2026-12-28T12:48:51.182+08:00",
+  "content_locked_at": "2026-12-28T12:48:51.182+08:00",
+  "status": "BLOCKED",
+  "media_required": true,
+  "contract": {
+    "repository": "GUAiZzz/culture-taste-daily",
+    "path": "docs/PRODUCTION_CONTRACT_V3.md",
+    "commit": "83982d543bb845819b3412cd5b10b273ec3fcf25",
+    "activation_commit": "da3842bcd72b6966a35826a38b737f12c9042667"
+  },
+  "core_version": "v2",
+  "content_lock": {
+    "status": "locked",
+    "sha256": "45a45fa6c0b3281123b28246bb7e64e2d58550f36811fbb8e9b7fbab7d9b2de3",
+    "locked_at": "2026-12-28T12:48:51.182+08:00"
+  },
+  "source_hashes": {
+    "content_sha256": "45a45fa6c0b3281123b28246bb7e64e2d58550f36811fbb8e9b7fbab7d9b2de3",
+    "art_direction_sha256": "677300ac4aa35f04d52ea5dff91de29914d4c3f6cab367a8c939946b297333bc",
+    "issue_style_sha256": "ed089ec9e2877dd687df534ec0249bd1a97e4c9c8a0885b2292bc548aad653e1"
+  },
+  "harrytone": {
+    "repository": "GUAiZzz/harry-tone",
+    "branch": "main",
+    "commit": "13cd6b7046bd81be396810d2923f3a5dc818e93f",
+    "loaded_at": "2026-12-28T12:44:59.889+08:00"
+  },
+  "language_mode": "zh-CN_full__en_title_deck_abstract",
+  "editorial_position": "我把这期读成一条从物件到公共现场的移动线。福冈的设备被放大成可走进去的世界，伦敦的展览把下一批声音和艺术家拆出单一展厅，NTS 把音乐节放回公园，东京则直接追问形式如何继续变化。最后落回仙台：一只袋子没有替品牌讲完 45 年，它只是把时间交给下一次使用。",
+  "art_direction": {
+    "dominant_mood": "暖纸上的清醒移动感：物件有触感，现场有距离，结尾留给使用者而不是品牌口号。",
+    "background_logic": "以浅暖纸色承接十张图像的不同密度，让黑色文字像展签和产品说明一样稳定，局部深色块只承担转场。",
+    "palette_logic": "背景 #F1E9DB 对应帆布、纸张和展览墙面；前景 #1F2421 保证长文阅读；朱红 #D94F3D 只用于入口线、页码和少量动作标记，形成从物件到现场的视觉牵引。",
+    "type_scale_logic": "中文标题大而短，英文 deck 收窄为旁注；正文保持舒适行长，故事之间用明显的字号和留白差异制造节奏，不让十篇变成一张均匀表格。",
+    "image_behavior": "官方图作为证据和入口，不做装饰性拼贴；封面保留袋子的轮廓与留白，正文图按人物、物件、场地、海报和材料交替出现，图注说明观看位置。",
+    "page_density_and_tempo": "开头两篇轻快且具识别度，中段以伦敦和东京的密度拉开，音乐稿件提供横向呼吸，最后两篇回到材料和使用；每三篇留一次空场。",
+    "core_visual_action": "让一条朱红细线从封面袋形的提手出发，穿过页面中的局部标记，最后在末尾停成一个可继续使用的开口。",
+    "cover_composition": "以右下偏置的米白帆布袋几何轮廓作为主体，左上放一块朱红色的窄切面，深墨细线模拟提手和缝线；主体不压住标题区域，留下足够的暖纸空白。",
+    "desktop_interaction_mechanic": "桌面端以横向目录和可展开图注组织十篇阅读，点击故事只改变阅读位置和图像状态，不把信息藏进 hover；封面细线只做轻微位移。",
+    "behance_viewing_arc": "先看一个能被带走的物件，再进入展厅、舞台、公园和材料档案，最后回到一只袋子；视觉弧线从可握持到可共享，再回到可持续使用。",
+    "mobile_translation": "移动端保持单列和明确的故事锚点，图像先于长段落出现，朱红线条缩成边缘标记，不让装饰挤压标题、图注和来源入口。",
+    "mobbin_usability_constraint": "所有故事入口、图注、来源和返回位置都必须可见且可触达；不依赖 hover，不用低对比度文字，不让封面动画影响首屏阅读。",
+    "quiet_ending": "末尾不再叠加新图，保留暖纸底、深墨短句和朱红开口，让读者停在「被使用」这个动作上。",
+    "closing_quotation": {
+      "id": "ct-en-005",
+      "language": "en",
+      "text": "A release begins only when someone can truly enter it.",
+      "credit": "Culture & Taste Editorial"
+    },
+    "closing_palette": {
+      "background": "#F1E9DB",
+      "foreground": "#1F2421",
+      "accent": "#D94F3D",
+      "rationale": "暖纸底承接帆布、展墙和纸张的触感，深墨支撑长文，朱红只保留入口与动作标记；与前七期的深蓝、松绿、梅褐、紫灰组合不同。"
+    }
+  },
+  "variation_review": {
+    "comparison_mode": "prior_issues",
+    "compared_issue_dates": [
+      "2026-12-24",
+      "2026-12-19",
+      "2026-12-17",
+      "2026-12-11",
+      "2026-12-10",
+      "2026-11-27",
+      "2026-11-25"
+    ],
+    "repeated_mechanisms": [
+      "Shared reading system",
+      "Linked first-party media with local fallbacks"
+    ],
+    "exception_reason": "相较前七期，本期把封面由鞋或展览主视觉切换为可持续使用的包，图像节奏从密集活动海报转成设备、人物、场地与材料的交替，结尾使用未在前七期出现的暖纸底与朱红强调色；公共性不是统一主题，而是由每篇的进入方式自然形成。"
+  },
+  "rights_summary": {
+    "required_assets": 10,
+    "unknown_required_assets": 10,
+    "status": "blocked"
+  },
+  "artifact_digests": {
+    "issue_payload_sha256": null
+  },
+  "evidence_refs": {
+    "technical": [],
+    "editorial_visual": [],
+    "gate": []
+  },
+  "qa": {
+    "html_parse": "unavailable",
+    "assets": "unavailable",
+    "internal_links": "unavailable",
+    "no_js_reading": "unavailable",
+    "desktop_render": "unavailable",
+    "mobile_render": "unavailable",
+    "reduced_motion": "unavailable"
+  },
+  "limitations": [
+    "Preview only. Official images are linked externally. Reuse rights remain unconfirmed."
+  ],
+  "stories": [
+    {
+      "id": "tamagotchi-30th-exhibition-fukuoka-20261229",
+      "title": "福冈明天开一扇液晶窗：大たまごっち展把小设备变成了可走进去的世界",
+      "level": "major",
+      "english": {
+        "title": "Fukuoka Opens a Window into Tamagotchi",
+        "deck": "A 30th-anniversary exhibition turns a palm-sized device into a walk-in world.",
+        "abstract": "The Tamagotchi 30th-anniversary exhibition arrives in Fukuoka on December 29. Its strongest idea is spatial: instead of displaying the device from the outside, it lets visitors enter its point of view, experience growth and care, and keep death in the story."
+      },
+      "sources": [
+        {
+          "title": "大たまごっち展",
+          "publisher": "大たまごっち展実行委員会",
+          "url": "https://www.tmgc-ten.jp/",
+          "published_date": null,
+          "event_date": "2026-12-29",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "展示内容 | 大たまごっち展",
+          "publisher": "大たまごっち展実行委員会",
+          "url": "https://www.tmgc-ten.jp/features",
+          "published_date": null,
+          "event_date": "2026-12-29"
+        },
+        {
+          "title": "大たまごっち展",
+          "publisher": "大たまごっち展実行委員会",
+          "url": "https://www.tmgc-ten.jp/ticket",
+          "published_date": null,
+          "event_date": "2026-12-29"
+        },
+        {
+          "title": "たまごっち30周年がいよいよスタート！！",
+          "publisher": "たまごっち公式サイト",
+          "url": "https://tamagotchi-official.com/jp/news/01_1242",
+          "published_date": null,
+          "event_date": "2026-11-23"
+        },
+        {
+          "title": "特集 | ニュースレターNo.82",
+          "publisher": "株式会社バンダイナムコホールディングス",
+          "url": "https://www.bandainamco.co.jp/ir/library/newsletter82_special.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Tamagotchi Collectibles 30th Anniversary Vol.1",
+          "publisher": "BANDAI TOYS",
+          "url": "https://toy.bandai.co.jp/ja/item/01_20452/",
+          "published_date": "2026-07-11",
+          "event_date": "2026-07-11"
+        },
+        {
+          "title": "発売30年、世代を超える魅力 ― 「大たまごっち展」",
+          "publisher": "インターネットミュージアム",
+          "url": "https://www.museum.or.jp/report/124228",
+          "published_date": "2026-01-13",
+          "event_date": "2026-01-06"
+        },
+        {
+          "title": "「30周年記念 大たまごっち展」が六本木ミュージアムで開幕",
+          "publisher": "Tokyo Art Beat",
+          "url": "https://www.tokyoartbeat.com/articles/-/tamagotchi-30th-anniversary-exhibition-news-202601",
+          "published_date": "2026-01-07",
+          "event_date": "2026-01-07"
+        },
+        {
+          "title": "大たまごっち展 たまごっちの液晶内にダイブ",
+          "publisher": "オソトイコ",
+          "url": "https://osotoiko.com/area-info/outdoorspotreport-647",
+          "published_date": "2026-01-07",
+          "event_date": "2026-01-06"
+        },
+        {
+          "title": "大たまごっち展",
+          "publisher": "レッツエンジョイ東京",
+          "url": "https://www.enjoytokyo.jp/event/2050235/",
+          "published_date": null,
+          "event_date": "2026-01-07"
+        },
+        {
+          "title": "大たまごっち展 | 福岡三越",
+          "publisher": "福岡三越",
+          "url": "https://www.iwataya-mitsukoshi.mistore.jp/mitsukoshi/event_calendar/TAMAGOTCHI.html",
+          "published_date": "2026-12-21",
+          "event_date": "2026-12-29"
+        },
+        {
+          "title": "「大たまごっち展」福岡三越で、“たまごっちの中”へ入り込むような体験",
+          "publisher": "ファッションプレス",
+          "url": "https://www.fashion-press.net/news/154352",
+          "published_date": "2026-12-07",
+          "event_date": "2026-12-29"
+        }
+      ],
+      "image_credit": "© BANDAI / 大たまごっち展公式",
+      "media": {
+        "asset": "assets/tamagotchi-30th-exhibition-fukuoka-20261229-fallback.svg",
+        "origin_url": "https://www.tmgc-ten.jp/",
+        "external_image_url": "https://www.tmgc-ten.jp/images/home/mv_img_2.jpg",
+        "credit": "© BANDAI / 大たまごっち展公式",
+        "origin_authority": "first_party_official",
+        "alt": "浅蓝色展览主视觉中，一只白色蛋形たまごっち设备占据画面下方，液晶里显示像素角色，左上角写着大たまごっち展。",
+        "caption": "《大たまごっち展》的官方主视觉。文章关注它如何把掌心里的液晶屏做成可以走进去的展览空间。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "emerging-london-ica-20261228",
+      "title": "伦敦的下一批人，不再被装进一个展厅里",
+      "level": "major",
+      "english": {
+        "title": "London's next voices are not being packed into one gallery",
+        "deck": "The ICA's Emerging London turns a seasonal programme into a working route across exhibitions, music, film and artist-led space.",
+        "abstract": "For its 80th anniversary, the ICA is launching Emerging London, a January-to-March 2027 season that connects CURRENTS with live music, film, talks and artist-run programming. The important shift is structural: emerging practice is treated as a condition that needs rooms, time and audiences, not as a visual label."
+      },
+      "sources": [
+        {
+          "title": "ICA | EMERGING LONDON",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://www.ica.art/exhibitions/emerging-london",
+          "published_date": "2026-12-28",
+          "event_date": "2027-01-15",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "ICA | CURRENTS: Ana Viktoria Dzinic, Existers, Louis Morlæ, Ruoru Mou and Claudia Williams",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://ica.art/currents",
+          "published_date": null,
+          "event_date": "2027-01-15"
+        },
+        {
+          "title": "ICA | Exhibitions",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://ica.art/exhibitions",
+          "published_date": null,
+          "event_date": "2027-01-15"
+        },
+        {
+          "title": "ICA | Press",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://www.ica.art/press",
+          "published_date": "2026-11-18",
+          "event_date": "2027-01-15"
+        },
+        {
+          "title": "ICA | Live",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://ica.art/live",
+          "published_date": null,
+          "event_date": "2027-01-15"
+        },
+        {
+          "title": "In the Round (Young x ICA): 1000 Rabbits, Murex, Tommy Barlow + more acts TBA",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://ica.art/live/young-x-ica-1",
+          "published_date": null,
+          "event_date": "2027-02-25"
+        },
+        {
+          "title": "In the Round (Young x ICA): Becky and the Birds, Isaiah Hull & Black Fondu + more TBA",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://www.ica.art/live/young-x-ica-2",
+          "published_date": null,
+          "event_date": "2027-02-26"
+        },
+        {
+          "title": "In the Round: Conjuring ft. Alif Hilal, Loraine James, Rainy Miller, Valentina Magaletti",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://ica.art/live/in-the-round-conjuring",
+          "published_date": null,
+          "event_date": "2027-02-03"
+        },
+        {
+          "title": "ICA | Films",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://ica.art/films",
+          "published_date": null,
+          "event_date": "2027-01-01"
+        },
+        {
+          "title": "ICA | PULSE: Zein Majali",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://www.ica.art/talks/pulse-zein-majali",
+          "published_date": null,
+          "event_date": "2027-02-18"
+        },
+        {
+          "title": "ICA | Talks & Events",
+          "publisher": "Institute of Contemporary Arts",
+          "url": "https://ica.art/talks",
+          "published_date": null,
+          "event_date": "2027-01-01"
+        },
+        {
+          "title": "CURRENTS: Ana Viktoria Dzinic, Existers, Louis Morlæ, Ruoru Mou and Claudia Williams - ActionSpace",
+          "publisher": "ActionSpace",
+          "url": "https://actionspace.org/exhibition/currents-ana-viktoria-dzinic-existers-louis-morlae-ruoru-mou-and-claudia-williams/",
+          "published_date": "2026-12-10",
+          "event_date": "2027-01-15"
+        }
+      ],
+      "image_credit": "Institute of Contemporary Arts",
+      "media": {
+        "asset": "assets/emerging-london-ica-20261228-fallback.svg",
+        "origin_url": "https://www.ica.art/exhibitions/emerging-london",
+        "external_image_url": "https://www.ica.art/media/14630.jpg",
+        "credit": "Institute of Contemporary Arts",
+        "origin_authority": "first_party_official",
+        "alt": "黑色画面上，一条荧黄色和灰色的弧线从左上方折入画面，组成 ICA Emerging London 的抽象视觉图形",
+        "caption": "ICA 的 Emerging London 视觉图形。2027 年的计划把 CURRENTS 展览与现场音乐、电影论坛和艺术家组织放在同一条文化动线上。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "celtic-connections-2027",
+      "title": "格拉斯哥的冬天，不再只在一个大厅里听民谣",
+      "level": "major",
+      "english": {
+        "title": "Glasgow’s Winter Festival Is No Longer Listening in One Room",
+        "deck": "Celtic Connections 2027 spreads traditional music across venues, communities and unexpected collaborations.",
+        "abstract": "The 34th edition of Celtic Connections turns Glasgow into a moving listening route, combining major orchestral collaborations with community-led events and small acoustic rooms."
+      },
+      "sources": [
+        {
+          "title": "“Here Comes the Fun”: Celtic Connections presents 2027 programme powered by spirit of discovery",
+          "publisher": "Glasgow Life",
+          "url": "https://www.glasgowlife.org.uk/celtic-connections-news/here-comes-the-fun-celtic-connections-presents-2027-programme-powered-by-spirit-of-discovery",
+          "published_date": "2026-10-06",
+          "event_date": "2027-01-14"
+        },
+        {
+          "title": "Multicultural Celtic Connections in the Community programme to return in 2027",
+          "publisher": "Glasgow Life",
+          "url": "https://www.glasgowlife.org.uk/news/multicultural-celtic-connections-in-the-community-programme-to-return-in-2027",
+          "published_date": "2026-12-22",
+          "event_date": "2027-01-17"
+        },
+        {
+          "title": "Celtic Connections bill fills with star-studded tributes and even greater global reach",
+          "publisher": "Glasgow Life",
+          "url": "https://www.glasgowlife.org.uk/news/celtic-connections-bill-fills-with-star-studded-tributes-and-even-greater-global-reach",
+          "published_date": "2026-11-30",
+          "event_date": "2027-01-14"
+        },
+        {
+          "title": "Six gigs I’m going to at Celtic Connections",
+          "publisher": "Strathclyde Telegraph",
+          "url": "https://strathclydetelegraph.com/2026/12/10/six-gigs-im-going-to-at-celtic-connections/",
+          "published_date": "2026-12-10",
+          "event_date": "2027-01-14"
+        },
+        {
+          "title": "Shetland music takes centre stage at Celtic Connections",
+          "publisher": "Shetland.org",
+          "url": "https://www.shetland.org/blog/shetland-music-celtic-connections-2027",
+          "published_date": "2026-12-10",
+          "event_date": "2027-01-17"
+        },
+        {
+          "title": "Celtic Connections - Glasgow Life",
+          "publisher": "Glasgow Life",
+          "url": "https://www.glasgowlife.org.uk/celtic-connections?t=m",
+          "published_date": null,
+          "event_date": "2027-01-15",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Celtic Connections - Glasgow Life | All",
+          "publisher": "Glasgow Life",
+          "url": "https://www.glasgowlife.org.uk/celtic-connections?curPage=1&eventtype=All",
+          "published_date": null,
+          "event_date": "2027-01-14"
+        },
+        {
+          "title": "Celtic Connections - Glasgow Life | All",
+          "publisher": "Glasgow Life",
+          "url": "https://www.glasgowlife.org.uk/celtic-connections?curPage=2&eventtype=All",
+          "published_date": null,
+          "event_date": "2027-01-15"
+        },
+        {
+          "title": "Celtic Connections - Glasgow Life | World",
+          "publisher": "Glasgow Life",
+          "url": "https://www.glasgowlife.org.uk/celtic-connections?curPage=1&eventtype=World",
+          "published_date": null,
+          "event_date": "2027-01-15"
+        },
+        {
+          "title": "Celtic Connections - Glasgow Life | Orchestral",
+          "publisher": "Glasgow Life",
+          "url": "https://www.glasgowlife.org.uk/celtic-connections?curPage=1&eventtype=Orchestral",
+          "published_date": null,
+          "event_date": "2027-01-14"
+        },
+        {
+          "title": "Celtic Connections - Glasgow Life | Indie",
+          "publisher": "Glasgow Life",
+          "url": "https://www.glasgowlife.org.uk/celtic-connections?curPage=1&eventtype=Indie",
+          "published_date": null,
+          "event_date": "2027-01-15"
+        }
+      ],
+      "image_credit": "Glasgow Life / Celtic Connections",
+      "media": {
+        "asset": "assets/celtic-connections-2027-fallback.svg",
+        "origin_url": "https://www.glasgowlife.org.uk/celtic-connections?t=m",
+        "external_image_url": "https://www.glasgowlife.org.uk/media/b2qp1aah/kesiak-cc-orkney-jan26-042-2.jpg?width=1200&height=600&v=1dd54dc01b60fb0",
+        "credit": "Glasgow Life / Celtic Connections",
+        "origin_authority": "first_party_official",
+        "alt": "昏暗现场中，舞台被暖色灯光照亮，前景是举起手臂的观众剪影",
+        "caption": "Celtic Connections 的现场照：这届节庆把传统音乐从单一大厅分配到格拉斯哥的多座场馆与社区。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "keith-haring-simply-haring-london-20261228",
+      "title": "Keith Haring 画过的那条线，为什么还要进伦敦商场",
+      "level": "major",
+      "english": {
+        "title": "Why Keith Haring's Line Still Has to Leave the Gallery",
+        "deck": "Simply Haring in London brings subway drawings, posters and objects together, but the exhibition also exposes what is lost when public communication becomes a collectible.",
+        "abstract": "Moco Museum London's Simply Haring traces Keith Haring's visual language from temporary subway panels to posters, objects and the Pop Shop. The show is most useful when read as a tension between free, fast public communication and the slow, preserved object of the museum."
+      },
+      "sources": [
+        {
+          "title": "Simply Haring | Moco Museum",
+          "publisher": "Moco Museum",
+          "url": "https://www.mocomuseum.com/exhibitions/london/simply-haring-keith-haring-exhibition/",
+          "published_date": "2026-09-29",
+          "event_date": "2026-10-02",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Artist | Keith Haring Foundation",
+          "publisher": "Keith Haring Foundation",
+          "url": "https://haring.com/artist/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Keith Haring | Ignorance = Fear / Silence = Death",
+          "publisher": "Whitney Museum of American Art",
+          "url": "https://whitney.org/collection/works/46387",
+          "published_date": null,
+          "event_date": "1989"
+        },
+        {
+          "title": "Untitled (Subway Drawing)",
+          "publisher": "Museum Brandhorst",
+          "url": "https://www.museum-brandhorst.de/en/collection/untitled-subway-drawing/",
+          "published_date": null,
+          "event_date": "1983-1984"
+        },
+        {
+          "title": "Keith Haring, Ignorance = Fear, ca. 1980",
+          "publisher": "San Francisco Museum of Modern Art",
+          "url": "https://www.sfmoma.org/artwork/2017.217/",
+          "published_date": "2026-08-18",
+          "event_date": "1980"
+        },
+        {
+          "title": "Keith Haring - Bio | The Broad",
+          "publisher": "The Broad",
+          "url": "https://www.thebroad.org/art/keith-haring",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Keith Haring: Art Is for Everybody",
+          "publisher": "The Broad",
+          "url": "https://www.thebroad.org/art/special-exhibitions/keith-haring-art-everybody",
+          "published_date": null,
+          "event_date": "2023-05-27"
+        },
+        {
+          "title": "Keith Haring and Pop Shop: A New Network for Sharing Art",
+          "publisher": "Nakamura Keith Haring Collection",
+          "url": "https://www.nakamura-haring.com/en/exhibition/14436/",
+          "published_date": null,
+          "event_date": "1986"
+        },
+        {
+          "title": "Keith Haring: Grace House Mural",
+          "publisher": "Museum of Contemporary Art Denver",
+          "url": "https://mcadenver.org/exhibitions/keith-haring",
+          "published_date": null,
+          "event_date": "1983-1984"
+        },
+        {
+          "title": "Keith Haring: 31 subway drawings",
+          "publisher": "Rijksmuseum",
+          "url": "https://www.rijksmuseum.nl/en/collection/publication/Keith-Haring-31-subway-drawings--c7f5d360e87ad544ae840373087e7597",
+          "published_date": null,
+          "event_date": "1980-1985"
+        },
+        {
+          "title": "Collection | Nakamura Keith Haring Collection",
+          "publisher": "Nakamura Keith Haring Collection",
+          "url": "https://www.nakamura-haring.com/en/collection/",
+          "published_date": null,
+          "event_date": "2007"
+        }
+      ],
+      "image_credit": "Moco Museum / DART Milano",
+      "media": {
+        "asset": "assets/keith-haring-simply-haring-london-20261228-fallback.svg",
+        "origin_url": "https://www.mocomuseum.com/exhibitions/london/simply-haring-keith-haring-exhibition/",
+        "external_image_url": "https://www.mocomuseum.com/app/uploads/2026/09/2022-03-07-DARTMILANO-VIESSEAUTO2480-scaled.jpg",
+        "credit": "Moco Museum / DART Milano",
+        "origin_authority": "first_party_official",
+        "alt": "伦敦 Moco Museum 展厅中，一张 Keith Haring 的彩色抗议海报挂在白墙上，画面有三个黄色人物和蓝色文字横幅",
+        "caption": "Moco Museum《Simply Haring》展厅中的 Keith Haring 海报。画面里的线条原本属于公共传播，今天被重新放进可停留观看的展厅。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "kapital-2027ss-taisho-denim-20261228",
+      "title": "KAPITAL 把大正、牛仔和 Dude 放在同一顶草帽下",
+      "level": "major",
+      "english": {
+        "title": "KAPITAL Puts Taishō, Denim and the Dude Under One Boater Hat",
+        "deck": "A 2027 spring lookbook keeps history, repair and laid-back dressing slightly out of sync.",
+        "abstract": "KAPITAL’s TAISYO DENIM DUDEISM collection joins Taishō-era modernity, Kojima denim craft and Dudeist ease. Its boater hats, patched denim and loose proportions work because the references never settle into a tidy costume."
+      },
+      "sources": [
+        {
+          "title": "2027 S/S TAISYO 大正 DENIM DUDEISM",
+          "publisher": "KAPITAL",
+          "url": "https://www.kapital.jp/info/detail/3344",
+          "published_date": "2026-12-11",
+          "event_date": "2026-12-11"
+        },
+        {
+          "title": "2027SS ~TAISYO 大正 DUDEISM DENIM ~ 初夏 Womens",
+          "publisher": "KAPITAL",
+          "url": "https://www.kapital.jp/collection/detail/86",
+          "published_date": null,
+          "event_date": "2026-12-11",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "2027SS ~TAISYO 大正 DUDEISM DENIM ~ 初夏 Mens",
+          "publisher": "KAPITAL",
+          "url": "https://www.kapital.jp/collection/detail/87",
+          "published_date": null,
+          "event_date": "2026-12-11"
+        },
+        {
+          "title": "Kapital - History, Philosophy, and Iconic Products",
+          "publisher": "Heddels",
+          "url": "https://www.heddels.com/2018/05/kapital-history-philosophy-and-iconic-products/",
+          "published_date": "2018-05-05",
+          "event_date": null
+        },
+        {
+          "title": "Yes, you can kankan: boater hats go with everything",
+          "publisher": "The Japan Times",
+          "url": "https://www.japantimes.co.jp/life/2010/04/16/style/yes-you-can-kankan-boater-hats-go-with-everything/",
+          "published_date": "2010-04-16",
+          "event_date": null
+        },
+        {
+          "title": "Frequently Asked Questions - Dudeism",
+          "publisher": "Dudeism",
+          "url": "https://dudeism.com/faq/",
+          "published_date": "2012-07-07",
+          "event_date": null
+        },
+        {
+          "title": "Get Ordained for Free at the Religion of Dudeism",
+          "publisher": "Dudeism",
+          "url": "https://dudeism.com/",
+          "published_date": "2010-02-16",
+          "event_date": null
+        },
+        {
+          "title": "Kapital (brand)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kapital_(brand)",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Denim",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Denim",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Boro (textile)",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Boro_(textile)",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Sashiko",
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sashiko",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "KAPITAL",
+      "media": {
+        "asset": "assets/kapital-2027ss-taisho-denim-20261228-fallback.svg",
+        "origin_url": "https://www.kapital.jp/collection/detail/86",
+        "external_image_url": "https://www.kapital.jp/cache/thumb/667x1000/29/29672.jpg",
+        "credit": "KAPITAL",
+        "origin_authority": "first_party_official",
+        "alt": "KAPITAL 初夏女装造型：模特穿黑色露腰上衣与宽腿牛仔裤，站在深蓝背景前",
+        "caption": "KAPITAL 2027 春夏 TAISYO 大正 DENIM DUDEISM 初夏女装造型。草帽与宽腿牛仔把大正摩登感拉进品牌的修补工艺。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "yuri-suzuki-onomatopia-20261228",
+      "title": "伦敦这座小游乐园，先把声音做成了建筑",
+      "level": "major",
+      "english": {
+        "title": "London's miniature amusement park is built to be heard",
+        "deck": "Yuri Suzuki turns five familiar fairground rides into moving sound sculptures, using the model as a prototype for more public, more audible space.",
+        "abstract": "At Osh Gallery, Onomatopia treats movement as a musical trigger. The exhibition is less a finished theme park than a precise argument for designing cities through listening, participation and time."
+      },
+      "sources": [
+        {
+          "title": "Yuri Suzuki | Onomatopia",
+          "publisher": "Yuri Suzuki",
+          "url": "https://www.yurisuzuki.com/jp/projects/onomatopia",
+          "published_date": null,
+          "event_date": "2026-11-10",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Yuri Suzuki has made a miniature sonic fairground inspired by Epcot and utopian cities",
+          "publisher": "It's Nice That",
+          "url": "https://www.itsnicethat.com/articles/yuri-suzuki-onomatopia-art-project-081226",
+          "published_date": "2026-12-08",
+          "event_date": "2026-11-10"
+        },
+        {
+          "title": "Sound of Play",
+          "publisher": "Design Indaba",
+          "url": "https://www.designindaba.com/articles/creative-work/sound-play",
+          "published_date": "2026-12-10",
+          "event_date": "2026-11-10"
+        },
+        {
+          "title": "Designer builds a miniature amusement park where the rides are musical instruments",
+          "publisher": "Oddity Central",
+          "url": "https://www.odditycentral.com/news/designer-builds-a-miniature-amusement-park-where-the-rides-are-musical-instruments-ia82.html",
+          "published_date": "2026-12-02",
+          "event_date": "2026-11-10"
+        },
+        {
+          "title": "Yuri Suzuki: Onomatopia",
+          "publisher": "Art Vibes",
+          "url": "https://www.art-vibes.com/art/yuri-suzuki-onomatopia-osh-gallery/",
+          "published_date": "2026-11-05",
+          "event_date": "2026-11-10"
+        },
+        {
+          "title": "Onomatopia de Yuri Suzuki. Et si la ville devenait un instrument de musique ?",
+          "publisher": "Unidivers",
+          "url": "https://unidivers.fr/yuri-suzuki-onomatopia-parc-sonore/",
+          "published_date": "2026-12-15",
+          "event_date": "2026-11-10"
+        },
+        {
+          "title": "ICC | SUZUKI Yuri",
+          "publisher": "NTT InterCommunication Center",
+          "url": "https://www.ntticc.or.jp/en/archive/participants/suzuki-yuri/",
+          "published_date": null,
+          "event_date": "2017-07-15"
+        },
+        {
+          "title": "ABOUT",
+          "publisher": "Yuri Suzuki",
+          "url": "https://www.yurisuzuki.com/archive/about/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Yuri Suzuki | UTOOTO",
+          "publisher": "Yuri Suzuki",
+          "url": "https://www.yurisuzuki.com/projects/utooto",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Yuri Suzuki | OTOTNOMORI - Sound Forest",
+          "publisher": "Yuri Suzuki",
+          "url": "https://www.yurisuzuki.com/projects/ototnomori",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Yuri Suzuki | Sonic Bloom",
+          "publisher": "Yuri Suzuki",
+          "url": "https://www.yurisuzuki.com/projects/sonic-bloom",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "© Yuri Suzuki",
+      "media": {
+        "asset": "assets/yuri-suzuki-onomatopia-20261228-fallback.svg",
+        "origin_url": "https://www.yurisuzuki.com/jp/projects/onomatopia",
+        "external_image_url": "https://www.yurisuzuki.com/content/2-projects/2-onomatopia/yurisuzuki-onomatopia1.jpg",
+        "credit": "© Yuri Suzuki",
+        "origin_authority": "first_party_official",
+        "alt": "白色背景上摆着五组彩色游乐设施模型，喇叭、管道和圆轮组成一座缩小的声学游乐园",
+        "caption": "Yuri Suzuki 的《Onomatopia》把过山车、摩天轮和碰碰车变成会发声的模型，展览将它们作为声学公共空间的原型。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "jjjjound-virgil-abloh-archive-20261228",
+      "title": "JJJJound 把 Virgil 的档案，做成一间可以带走的商店",
+      "level": "major",
+      "english": {
+        "title": "JJJJound Turns Virgil’s Archive into a Shop You Can Carry Away",
+        "deck": "At The Shed, a retail layer makes the archive usable, purchasable and still open to revision.",
+        "abstract": "Virgil Abloh: The Codes places nearly 1,000 objects beside prototypes, raw files and a retail experience co-curated by JJJJound. The shop is not a footnote: it tests whether an archive can move from display into everyday use without losing the methods that made it meaningful."
+      },
+      "sources": [
+        {
+          "title": "Projects – JJJJound",
+          "publisher": "JJJJound",
+          "url": "https://www.jjjjound.com/blogs/projects",
+          "published_date": "2026-12-26",
+          "event_date": "2026-12-10",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "The Codes - Virgil Abloh Foundation",
+          "publisher": "Virgil Abloh Foundation",
+          "url": "https://virgilablohfoundation.com/the-codes",
+          "published_date": "2026-10-19",
+          "event_date": "2026-12-10"
+        },
+        {
+          "title": "Virgil Abloh: The Codes | The Virgil Abloh Archive",
+          "publisher": "The Virgil Abloh Archive",
+          "url": "https://www.virgilabloh.com/codes",
+          "published_date": "2026-12-10",
+          "event_date": "2026-12-10"
+        },
+        {
+          "title": "McIntosh x Virgil Abloh: Beyond Convention",
+          "publisher": "McIntosh Laboratory",
+          "url": "https://mcintoshlabs.com/about/news/mcintosh-x-virgil-abloh-beyond-convention",
+          "published_date": "2026-12-10",
+          "event_date": "2026-12-10"
+        },
+        {
+          "title": "Virgil Abloh: The Codes | Hudson Yards New York",
+          "publisher": "Hudson Yards New York",
+          "url": "https://www.hudsonyardsnewyork.com/events/virgil-abloh-the-codes-2/",
+          "published_date": "2026-12-04",
+          "event_date": "2026-12-10"
+        },
+        {
+          "title": "Virgil Abloh’s world of creative possibilities at The Shed",
+          "publisher": "Hube Magazine",
+          "url": "https://hubemag.com/virgil-ablohs-boundless-practice-at-the-shed",
+          "published_date": "2026-12-09",
+          "event_date": "2026-12-10"
+        },
+        {
+          "title": "Virgil Abloh: The Codes 展示会アイテムがオンライン発売開始",
+          "publisher": "Yakkun StreetFashion Media",
+          "url": "https://yakkun-fashion.jp/virgil-abloh-the-codes-26-27/",
+          "published_date": "2026-12-19",
+          "event_date": "2026-12-19"
+        },
+        {
+          "title": "Nike Honors Virgil Abloh’s Creative Legacy at ‘The Codes’ Exhibit in New York City",
+          "publisher": "NIKE, Inc.",
+          "url": "https://about.nike.com/en/newsroom/releases/nike-honors-virgil-abloh-creative-legacy-at-the-codes-exhibit-in-new-york-city",
+          "published_date": "2026-10-19",
+          "event_date": "2026-12-10"
+        },
+        {
+          "title": "Nike feiert Virgil Abloh mit The Codes, Europas erster Ausstellung aus dem Virgil Abloh Archive™",
+          "publisher": "NIKE, Inc.",
+          "url": "https://about.nike.com/de/newsroom/releases/nike-honors-virgil-ablohs-legacy-at-codes-europes-first-exhibit-from-the-virgil-abloh-archive",
+          "published_date": "2025-09-25",
+          "event_date": "2025-09-30"
+        },
+        {
+          "title": "Street SNKRS Virgil Abloh: The Codes",
+          "publisher": "Nike SNKRS",
+          "url": "https://www.nike.com/launch/s/street-snkrs-virgil-abloh-the-codes/1",
+          "published_date": null,
+          "event_date": "2026-12-10"
+        }
+      ],
+      "image_credit": "JJJJound / Lucas Creighton",
+      "media": {
+        "asset": "assets/jjjjound-virgil-abloh-archive-20261228-fallback.svg",
+        "origin_url": "https://www.jjjjound.com/blogs/projects",
+        "external_image_url": "https://cdn.shopify.com/s/files/1/0562/9737/files/LLC_VAA-spatial_0082.jpg?v=1798327319&width=2000",
+        "credit": "JJJJound / Lucas Creighton",
+        "origin_authority": "first_party_official",
+        "alt": "The JJJJound retail and exhibition space for Virgil Abloh: The Codes, with blue metal frames, clothing racks, shelves and objects arranged inside The Shed in New York.",
+        "caption": "JJJJound 为 Virgil Abloh: The Codes 策划的零售与展览空间。它让档案从展柜进入可购买、可使用的对象关系中。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "nts-rally-2027",
+      "title": "RALLY 2027 先把音乐节放回公园：NTS 的现场还要继续长出来",
+      "level": "major",
+      "english": {
+        "title": "RALLY 2027 puts the festival back in the park",
+        "deck": "NTS, Kelela and a one-day South London event leave the art programme deliberately unfinished",
+        "abstract": "RALLY 2027 brings Kelela, an electronic programme and visual interventions back to Southwark Park. The announcement is more interesting as a plan for how radio discovery, live music, art and local access might share one public park than as a lineup alone."
+      },
+      "sources": [
+        {
+          "title": "NTS x RALLY 2027 | NTS",
+          "publisher": "NTS",
+          "url": "https://www.nts.live/events/rally-2027",
+          "published_date": null,
+          "event_date": "2027-08-28",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Information | RALLY",
+          "publisher": "RALLY",
+          "url": "https://rallyrallyrally.co.uk/page/information",
+          "published_date": null,
+          "event_date": "2027-08-28"
+        },
+        {
+          "title": "London festival RALLY unveils first names for 2027",
+          "publisher": "Resident Advisor",
+          "url": "https://ra.co/news/86366",
+          "published_date": "2026-11-10",
+          "event_date": "2027-08-28"
+        },
+        {
+          "title": "RALLY Festival Announces First Artists for 2027",
+          "publisher": "InternetDJ",
+          "url": "https://internetdj.co/articles/rally-festival-announces-first-artists-for-2027-kelela-shanti-celeste-loidis-rhadoo-and-more",
+          "published_date": "2026-11-11",
+          "event_date": "2027-08-28"
+        },
+        {
+          "title": "RALLY announces first wave of artists for summer '27",
+          "publisher": "Aa Magazine",
+          "url": "https://doubleamagazine.com/rally-festival-2027/",
+          "published_date": "2026-11-16",
+          "event_date": "2027-08-28"
+        },
+        {
+          "title": "Events | NTS",
+          "publisher": "NTS",
+          "url": "https://www.nts.live/events",
+          "published_date": null,
+          "event_date": "2027-08-28"
+        },
+        {
+          "title": "NTS x RALLY | NTS",
+          "publisher": "NTS",
+          "url": "https://www.nts.live/events/nts-x-rally-2026",
+          "published_date": null,
+          "event_date": "2026-08-29"
+        },
+        {
+          "title": "Southwark Park | Southwark Council",
+          "publisher": "Southwark Council",
+          "url": "https://www.southwark.gov.uk/culture-and-sport/parks-and-open-spaces/find-park/southwark-park",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Kelela | Listen on NTS",
+          "publisher": "NTS",
+          "url": "https://www.nts.live/artists/3211-kelela",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "new avatar | Kelela",
+          "publisher": "Kelela / Warp Records",
+          "url": "https://kelela.bandcamp.com/album/new-avatar-2",
+          "published_date": "2026-07-10",
+          "event_date": null
+        }
+      ],
+      "image_credit": "© RALLY / NTS, official event artwork",
+      "media": {
+        "asset": "assets/nts-rally-2027-fallback.svg",
+        "origin_url": "https://www.nts.live/events/rally-2027",
+        "external_image_url": "https://media2.ntslive.co.uk/resize/1600x1600/e428e56f-76dd-46fc-9def-9e2041caf484_1794268800.jpeg",
+        "credit": "© RALLY / NTS, official event artwork",
+        "origin_authority": "first_party_official",
+        "alt": "NTS 与 RALLY 2027 的方形阵容海报，灰色底面上有绿色抽象形状和黑色文字",
+        "caption": "NTS 官方发布的 RALLY 2027 阵容图，首批名单把 Kelela、电子音乐和 Southwark Park 放进同一张预告里。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "designing-connections-tokyo-20261228",
+      "title": "东京这场设计展，展示的不是形状，而是形状怎么继续变",
+      "level": "major",
+      "english": {
+        "title": "In Tokyo, a design show asks how forms can keep changing",
+        "deck": "Fifteen projects connect inflatable structures, Walkman, Transformers, archives, and posters through one practical question: what survives a redesign?",
+        "abstract": "At Tokyo Midtown Design Hub, Designing Connections treats continuity as the ability to change again. Foldflatables, Walkman, Transformers, Hiroshima Appeals posters, and digital archives show different ways a form can carry its purpose forward without freezing it in place."
+      },
+      "sources": [
+        {
+          "title": "つなぐデザイン かたち、素材、記憶。作ることで本質を未来へつなぐ15の試み",
+          "publisher": "Tokyo Midtown Design Hub",
+          "url": "https://www.designhub.jp/exhibitions/designingconnections",
+          "published_date": null,
+          "event_date": "2026-12-01",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Designing Connections Form, Material, Memory: 15 Acts of Making That Carry Their Essence into the Future",
+          "publisher": "Tokyo Midtown Design Hub",
+          "url": "https://www.designhub.jp/en/exhibitions/designingconnections",
+          "published_date": null,
+          "event_date": "2026-12-01"
+        },
+        {
+          "title": "Designing Connections Form, Material, Memory: 15 Acts of Making That Carry Their Essence into the Future",
+          "publisher": "Japan Institute of Design Promotion",
+          "url": "https://www.jidp.or.jp/en/2026/11/10/designingconnections",
+          "published_date": "2026-11-10",
+          "event_date": "2026-12-01"
+        },
+        {
+          "title": "Gallery closed for winter holidays: 28 Dec to 5 Jan",
+          "publisher": "Tokyo Midtown Design Hub",
+          "url": "https://www.designhub.jp/en/topics/2026winterholidayen",
+          "published_date": "2026-12-18",
+          "event_date": "2026-12-28"
+        },
+        {
+          "title": "Designing Connections Form, Material, Memory: 15 Acts of Making That Carry Their Essence into the Future",
+          "publisher": "Tokyo Art Beat",
+          "url": "https://www.tokyoartbeat.com/en/events/-/Designing-Connections-Form-Material-Memory-15-Acts-of-Making-That-Carry-Their-Essence-into-the-Future/E23684-A2/2026-12-01",
+          "published_date": null,
+          "event_date": "2026-12-01"
+        },
+        {
+          "title": "Foldflatables - Material Experience Design",
+          "publisher": "Yasuaki Kakehi Laboratory, The University of Tokyo",
+          "url": "https://xlab.iii.u-tokyo.ac.jp/projects/foldflatables/",
+          "published_date": "2026-05-28",
+          "event_date": null
+        },
+        {
+          "title": "xlab Showcase 2026 Foldflatables",
+          "publisher": "Yasuaki Kakehi Laboratory, The University of Tokyo",
+          "url": "https://xlab.iii.u-tokyo.ac.jp/showcase2026/works/foldflatables/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "TRANSFORMERS | Search for toys by brand",
+          "publisher": "TOMY Company, Ltd.",
+          "url": "https://www.takaratomy.co.jp/english/products/brand/tf.html",
+          "published_date": null,
+          "event_date": "1984-01-01"
+        },
+        {
+          "title": "Designing Connections: Form, Material, Memory",
+          "publisher": "ArchUp",
+          "url": "https://archup.net/event/designing-connections-tokyo-2026-2027/",
+          "published_date": null,
+          "event_date": "2026-12-01"
+        },
+        {
+          "title": "Designing Connections | Tokyo Midtown Design Hub",
+          "publisher": "Tokyo Art Anthology",
+          "url": "https://anthology-art.org/en/exhibitions/tokyo-tokyo-midtown-design-hub-tsunagu-design-2026",
+          "published_date": null,
+          "event_date": "2026-12-01"
+        },
+        {
+          "title": "Tokyo Midtown Design Hub",
+          "publisher": "Tokyo Midtown Design Hub",
+          "url": "https://www.designhub.jp/en",
+          "published_date": null,
+          "event_date": "2026-12-01"
+        }
+      ],
+      "image_credit": "Tokyo Midtown Design Hub / Kaho Matsuura",
+      "media": {
+        "asset": "assets/designing-connections-tokyo-20261228-fallback.svg",
+        "origin_url": "https://www.designhub.jp/exhibitions/designingconnections",
+        "external_image_url": "https://www.designhub.jp/_next/image?url=https%3A%2F%2Fimages.microcms-assets.io%2Fassets%2F4ac70ff2708344f78370e5656cf7eba2%2F0619d9eda6bf4ac9a6f782fe6da69682%2Fdesign%2520hub_MV3.png&w=3840&q=75",
+        "credit": "Tokyo Midtown Design Hub / Kaho Matsuura",
+        "origin_authority": "first_party_official",
+        "alt": "东京 Midtown Design Hub《つなぐデザイン》展览主视觉，白底上排列照片、文字、植物、纸片和多条彩色线条",
+        "caption": "东京 Midtown Design Hub《つなぐデザイン》展览主视觉。文章从这组把材料、记忆和线路放在一起的构图，进入展览关于「继续改变」的判断。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    },
+    {
+      "id": "revolution-45th-rime-tote-20261228",
+      "title": "仙台一家老店，把 45 年印在一只还要用旧的袋子上",
+      "level": "cover",
+      "english": {
+        "title": "Sendai’s 45-year shop gets a tote made to be used",
+        "deck": "A small anniversary object connects ReVoLuTioN’s local history with visvim’s interest in materials that gain character through wear.",
+        "abstract": "visvim has announced a limited RIME TOTE (M) for Sendai select shop ReVoLuTioN’s 45th anniversary. The official release confirms custom cotton canvas, special finishing and a stencil-style anniversary mark, but not a price or quantity. The tote matters less as a trophy than as a practical object carrying the memory of a local shop into daily use."
+      },
+      "sources": [
+        {
+          "title": "REVOLUTION 45TH ANNIVERSARY | visvim",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/topics/information/topic_26122501.html",
+          "published_date": "2026-12-25",
+          "event_date": "2027-01-01",
+          "relationship": "first_party_official"
+        },
+        {
+          "title": "Press Release | visvim",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/jp/pr/press/index.html",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "visvim | Search Result | visvim",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/jp/visvim/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Stockist | visvim",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/jp/stockist_visvim/",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "【ビズビム】大人が買うべき「トートバッグ」BEST30｜イタリアの老舗リモンタ社製を使用。違いがわかる男のキャンバストート【visvim】",
+          "publisher": "UOMO",
+          "url": "https://www.webuomo.jp/uomolist/totebag30-2026ss/Uqi2PQ/",
+          "published_date": "2026-04-11",
+          "event_date": null
+        },
+        {
+          "title": "リヴォルーション : ReVoLuTioN - ショップ・店舗・取り扱い情報",
+          "publisher": "Fashion Press",
+          "url": "https://www.fashion-press.net/shops/3542",
+          "published_date": null,
+          "event_date": null
+        },
+        {
+          "title": "Natural-Dyeing | Dissertation | visvim",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/dissertation/processing/natural-dyeing.html",
+          "published_date": "2026-08-26",
+          "event_date": null
+        },
+        {
+          "title": "VISVIM HARMONIOUS PROCESS",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/pr/press/pr_26082601.html",
+          "published_date": "2026-08-26",
+          "event_date": "2026-09-02"
+        },
+        {
+          "title": "others VISVIM HARMONIOUS PROCESS 2026 | Lookbook | visvim",
+          "publisher": "visvim",
+          "url": "https://www.visvim.tv/jp/lookbook/others/visvim_harmonious_process_2026.html",
+          "published_date": null,
+          "event_date": "2026-09-02"
+        },
+        {
+          "title": "visvim -The Gallery- | Experience the product roots of Hiroki Nakamura.",
+          "publisher": "ISETAN MEN'S net",
+          "url": "https://www.imn.jp/en/post/108057193956?page=1",
+          "published_date": "2015-04-01",
+          "event_date": "2015-04-08"
+        },
+        {
+          "title": "Common threads: Hiroki and Kelsi Nakamura’s textile collection",
+          "publisher": "Herman Miller",
+          "url": "https://store.hermanmiller.com/features-hiroki-kelsi-nakamura-textiles.html?lang=en_US",
+          "published_date": null,
+          "event_date": null
+        }
+      ],
+      "image_credit": "visvim",
+      "media": {
+        "asset": "assets/revolution-45th-rime-tote-20261228-fallback.svg",
+        "origin_url": "https://www.visvim.tv/topics/information/topic_26122501.html",
+        "external_image_url": "https://www.visvim.tv/jp/topics/img/img261225_1.jpg",
+        "credit": "visvim",
+        "origin_authority": "first_party_official",
+        "alt": "米白色帆布托特包平放在浅色背景上，正面印有环形周年 stencil 字样和小字标记",
+        "caption": "visvim 为仙台 ReVoLuTioN 45 周年制作的 RIME TOTE（M）。它的纪念方式不是把袋子封存起来，而是把店铺名字交给日常使用。",
+        "kind": "source_image",
+        "rights_basis": "preview_user_authorized_external"
+      }
+    }
+  ]
+}
